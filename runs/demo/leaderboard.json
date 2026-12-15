@@ -1,0 +1,22 @@
+[
+  {
+    "system": "microverse search + MDL (Hindsight demo)",
+    "score": 11.167,
+    "n_tasks": 18,
+    "taint": {
+      "max_year": null,
+      "lineage": []
+    },
+    "notes": "CPU demo; budget 300 hypotheses per task"
+  },
+  {
+    "system": "grammar search + MDL (Hindsight demo)",
+    "score": 10.167,
+    "n_tasks": 18,
+    "taint": {
+      "max_year": null,
+      "lineage": []
+    },
+    "notes": "CPU demo; budget 300 hypotheses per task"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "root": "f217ba2b8a97ae89f9e04270dfc8736ca62be5543db498d7c9590368163c7065",
+  "count": 11,
+  "created_utc": "2026-12-15T10:16:43Z",
+  "scheme": "sha256-merkle-v1 (leaf=H(0x00|salt|json), node=H(0x01|l|r))"
+}

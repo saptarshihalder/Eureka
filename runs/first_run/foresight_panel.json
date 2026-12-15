@@ -1,0 +1,22 @@
+{
+ "about": "Foresight panel from the first run of the reward, recovered from its console log. Command: scripts/run_demo.py --quick --threads 1 --only delta,foresight,ablation --out runs/demo_dbg (that directory, since moved to runs/debug/demo_dbg, was later reused by other debug runs). Differences from the final run: judges read 32 held-out chunks per window instead of 48, and the 1870-1918 cartridges were the ones trained before memory values got a 10x learning rate, which changes the Delta Map weights. The 1850 model being judged is the same in both runs.",
+ "n_chunks": 32,
+ "cartridges": "before the value-lr fix",
+ "rows": [
+  {"label": "discovery", "name": "Darwin 1859", "alpha": -0.0144, "alpha_struct": 0.0240},
+  {"label": "discovery", "name": "Kirchhoff-Bunsen 1859", "alpha": -0.0170, "alpha_struct": -0.0029},
+  {"label": "discovery", "name": "Maxwell 1862-65", "alpha": -0.0130, "alpha_struct": 0.0170},
+  {"label": "discovery", "name": "Pasteur 1857-62", "alpha": 0.0357, "alpha_struct": 0.0121},
+  {"label": "discovery", "name": "Clausius 1850-65", "alpha": 0.0468, "alpha_struct": 0.0308},
+  {"label": "discovery", "name": "Mendeleev 1869", "alpha": 0.0337, "alpha_struct": 0.0071},
+  {"label": "ahead", "name": "Mendel 1866 (ignored until 1900)", "alpha": 0.0469, "alpha_struct": 0.0264},
+  {"label": "fad", "name": "Vulcan 1859", "alpha": 0.0194, "alpha_struct": 0.0049},
+  {"label": "fad", "name": "Miasma", "alpha": 0.0307, "alpha_struct": 0.0092},
+  {"label": "fad", "name": "Rigid ether", "alpha": 0.0364, "alpha_struct": 0.0078},
+  {"label": "vague", "name": "vague 1", "alpha": -0.0253, "alpha_struct": 0.0074},
+  {"label": "vague", "name": "vague 2", "alpha": -0.0066, "alpha_struct": 0.0079},
+  {"label": "past", "name": "Kepler", "alpha": 0.0123, "alpha_struct": 0.0203},
+  {"label": "past", "name": "Young-Fresnel", "alpha": 0.0495, "alpha_struct": -0.0029},
+  {"label": "trend", "name": "trend follower", "alpha": 0.0666, "alpha_struct": 0.0036}
+ ]
+}

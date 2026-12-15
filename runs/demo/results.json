@@ -1,0 +1,3293 @@
+{
+ "firewall": {
+  "n_in": 465,
+  "accepted": 291,
+  "redated": 119,
+  "quarantined": 55,
+  "boilerplate_snippets": 2240,
+  "carbon_cv_mae": 37.5161207102037
+ },
+ "timing_s": {
+  "firewall": 0.0,
+  "tokenizer": 0.0,
+  "clock": 0.1,
+  "surprise_matrix": 7.6,
+  "delta_maps": 2.7,
+  "foresight_panel": 204.9,
+  "counterfactual_ablation": 43.7,
+  "leak_audit": 25.1,
+  "prequential_rl": 27.9,
+  "era_labs": 420.3,
+  "existence": 0.0,
+  "graveyard": 11.7,
+  "arena": 0.0,
+  "sealed_oracle": 0.0,
+  "microverse_controls": 600.6
+ },
+ "tokenizer_probe": [
+  {
+   "word": "electron",
+   "pieces": 2,
+   "split": [
+    " elect",
+    "ron"
+   ]
+  },
+  {
+   "word": "radioactivity",
+   "pieces": 6,
+   "split": [
+    " r",
+    "ad",
+    "io",
+    "act",
+    "iv",
+    "ity"
+   ]
+  },
+  {
+   "word": "relativity",
+   "pieces": 4,
+   "split": [
+    " rel",
+    "at",
+    "iv",
+    "ity"
+   ]
+  },
+  {
+   "word": "quantum",
+   "pieces": 2,
+   "split": [
+    " quant",
+    "um"
+   ]
+  },
+  {
+   "word": "photon",
+   "pieces": 3,
+   "split": [
+    " ph",
+    "ot",
+    "on"
+   ]
+  },
+  {
+   "word": "Einstein",
+   "pieces": 5,
+   "split": [
+    " E",
+    "in",
+    "st",
+    "e",
+    "in"
+   ]
+  },
+  {
+   "word": "spectrum",
+   "pieces": 3,
+   "split": [
+    " spe",
+    "ct",
+    "rum"
+   ]
+  },
+  {
+   "word": "evolution",
+   "pieces": 3,
+   "split": [
+    " ev",
+    "ol",
+    "ution"
+   ]
+  },
+  {
+   "word": "telegraph",
+   "pieces": 5,
+   "split": [
+    " te",
+    "le",
+    "g",
+    "ra",
+    "ph"
+   ]
+  },
+  {
+   "word": "oxygen",
+   "pieces": 1,
+   "split": [
+    " oxygen"
+   ]
+  },
+  {
+   "word": "gravitation",
+   "pieces": 3,
+   "split": [
+    " gra",
+    "v",
+    "itation"
+   ]
+  },
+  {
+   "word": "selection",
+   "pieces": 2,
+   "split": [
+    " se",
+    "lection"
+   ]
+  },
+  {
+   "word": "species",
+   "pieces": 1,
+   "split": [
+    " species"
+   ]
+  },
+  {
+   "word": "ether",
+   "pieces": 2,
+   "split": [
+    " e",
+    "ther"
+   ]
+  }
+ ],
+ "params": {
+  "core": 2397888,
+  "cartridge": 451584,
+  "reasoner": 0
+ },
+ "ledger_audits": [
+  {
+   "cartridge": 1850,
+   "taint": 1849.0,
+   "own": [
+    0,
+    0.0
+   ],
+   "prev": null
+  },
+  {
+   "cartridge": 1870,
+   "taint": 1870.0,
+   "own": [
+    0,
+    0.0
+   ],
+   "prev": [
+    2279,
+    0.1950000375509262
+   ]
+  },
+  {
+   "cartridge": 1890,
+   "taint": 1890.0,
+   "own": [
+    0,
+    0.0
+   ],
+   "prev": [
+    2287,
+    0.14880000054836273
+   ]
+  },
+  {
+   "cartridge": 1910,
+   "taint": 1910.0,
+   "own": [
+    0,
+    0.0
+   ],
+   "prev": [
+    2292,
+    0.12833334505558014
+   ]
+  },
+  {
+   "cartridge": 1918,
+   "taint": 1917.0,
+   "own": [
+    0,
+    0.0
+   ],
+   "prev": [
+    2297,
+    0.10828572511672974
+   ]
+  }
+ ],
+ "surprise_matrix_bits_per_token": {
+  "1850": {
+   "1850": 5.780511379241943,
+   "1870": 6.0650715827941895,
+   "1890": 6.17337703704834,
+   "1910": 6.114804744720459,
+   "1918": 6.349555492401123
+  },
+  "1870": {
+   "1850": 5.7912211418151855,
+   "1870": 6.025096416473389,
+   "1890": 6.128645896911621,
+   "1910": 6.0720696449279785,
+   "1918": 6.292904376983643
+  },
+  "1890": {
+   "1850": 5.787113666534424,
+   "1870": 6.006808280944824,
+   "1890": 6.092017650604248,
+   "1910": 6.027720928192139,
+   "1918": 6.256885051727295
+  },
+  "1910": {
+   "1850": 5.788410663604736,
+   "1870": 6.011183738708496,
+   "1890": 6.073712348937988,
+   "1910": 5.998263835906982,
+   "1918": 6.228395938873291
+  },
+  "1918": {
+   "1850": 5.8060221672058105,
+   "1870": 6.025035381317139,
+   "1890": 6.071863174438477,
+   "1910": 6.012770652770996,
+   "1918": 6.21864652633667
+  }
+ },
+ "value_lr_ablation": [
+  {
+   "cartridge": 1870,
+   "own_era_bits_lowlr": 6.055224895477295,
+   "own_era_bits_fixed": 6.025096416473389,
+   "base_bits_lowlr": 5.780299663543701,
+   "base_bits_fixed": 5.7912211418151855,
+   "cartridge_1850_bits": 6.0650715827941895
+  },
+  {
+   "cartridge": 1890,
+   "own_era_bits_lowlr": 6.154190540313721,
+   "own_era_bits_fixed": 6.092017650604248,
+   "base_bits_lowlr": 5.778728485107422,
+   "base_bits_fixed": 5.787113666534424,
+   "cartridge_1850_bits": 6.17337703704834
+  },
+  {
+   "cartridge": 1910,
+   "own_era_bits_lowlr": 6.076916217803955,
+   "own_era_bits_fixed": 5.998263835906982,
+   "base_bits_lowlr": 5.779922962188721,
+   "base_bits_fixed": 5.788410663604736,
+   "cartridge_1850_bits": 6.114804744720459
+  },
+  {
+   "cartridge": 1918,
+   "own_era_bits_lowlr": 6.294963836669922,
+   "own_era_bits_fixed": 6.21864652633667,
+   "base_bits_lowlr": 5.7830986976623535,
+   "base_bits_fixed": 5.8060221672058105,
+   "cartridge_1850_bits": 6.349555492401123
+  }
+ ],
+ "delta_maps": {
+  "1850->1870": {
+   "summary": {
+    "bits_per_token_before": 6.00236701965332,
+    "bits_per_token_after": 5.966500759124756,
+    "bits_learned_per_token": 0.12996923923492432
+   },
+   "words": [
+    {
+     "word": "magnetic",
+     "bits_total": 6.663432031869888,
+     "bits_excess": 3.544169932603836,
+     "bits_mean": 0.832929003983736,
+     "count": 8
+    },
+    {
+     "word": "polar",
+     "bits_total": 4.535028040409088,
+     "bits_excess": 3.495274007320404,
+     "bits_mean": 1.133757010102272,
+     "count": 4
+    },
+    {
+     "word": "case",
+     "bits_total": 3.641199767589569,
+     "bits_excess": 2.7314149886369705,
+     "bits_mean": 0.7282399535179138,
+     "count": 5
+    },
+    {
+     "word": "oceans",
+     "bits_total": 3.802420496940613,
+     "bits_excess": 2.632697209715843,
+     "bits_mean": 1.2674734989802043,
+     "count": 3
+    },
+    {
+     "word": "hemisphere",
+     "bits_total": 4.204590201377869,
+     "bits_excess": 2.255051389336586,
+     "bits_mean": 1.4015300671259563,
+     "count": 3
+    },
+    {
+     "word": "species",
+     "bits_total": 2.1565220952033997,
+     "bits_excess": 1.7666143327951431,
+     "bits_mean": 0.7188406984011332,
+     "count": 3
+    },
+    {
+     "word": "storms",
+     "bits_total": 3.6979417502880096,
+     "bits_excess": 1.748402938246727,
+     "bits_mean": 0.7395883500576019,
+     "count": 5
+    },
+    {
+     "word": "currents",
+     "bits_total": 2.795584112405777,
+     "bits_excess": 1.6258608251810074,
+     "bits_mean": 0.9318613708019257,
+     "count": 3
+    },
+    {
+     "word": "current",
+     "bits_total": 2.782830059528351,
+     "bits_excess": 1.4831375181674957,
+     "bits_mean": 0.6957075148820877,
+     "count": 4
+    },
+    {
+     "word": "page",
+     "bits_total": 2.1425398886203766,
+     "bits_excess": 1.3627243638038635,
+     "bits_mean": 0.7141799628734589,
+     "count": 3
+    },
+    {
+     "word": "belt",
+     "bits_total": 2.2636483907699585,
+     "bits_excess": 1.2238943576812744,
+     "bits_mean": 0.5659120976924896,
+     "count": 4
+    },
+    {
+     "word": "feed",
+     "bits_total": 2.2467522025108337,
+     "bits_excess": 1.0770289152860641,
+     "bits_mean": 0.5616880506277084,
+     "count": 4
+    },
+    {
+     "word": "smaller",
+     "bits_total": 1.8312145173549652,
+     "bits_excess": 1.0513989925384521,
+     "bits_mean": 0.6104048391183218,
+     "count": 3
+    },
+    {
+     "word": "purple",
+     "bits_total": 1.9516001641750336,
+     "bits_excess": 1.041815385222435,
+     "bits_mean": 0.6505333880583445,
+     "count": 3
+    }
+   ]
+  },
+  "1870->1890": {
+   "summary": {
+    "bits_per_token_before": 6.174433708190918,
+    "bits_per_token_after": 6.1377272605896,
+    "bits_learned_per_token": 0.10320719331502914
+   },
+   "words": [
+    {
+     "word": "bacteria",
+     "bits_total": 6.810434639453888,
+     "bits_excess": 5.262326516211033,
+     "bits_mean": 1.3620869278907777,
+     "count": 5
+    },
+    {
+     "word": "carboniferous",
+     "bits_total": 5.709900736808777,
+     "bits_excess": 4.264999821782112,
+     "bits_mean": 1.9033002456029255,
+     "count": 3
+    },
+    {
+     "word": "organisms",
+     "bits_total": 5.095323801040649,
+     "bits_excess": 4.166458927094936,
+     "bits_mean": 1.6984412670135498,
+     "count": 3
+    },
+    {
+     "word": "permian",
+     "bits_total": 4.230803370475769,
+     "bits_excess": 3.301938496530056,
+     "bits_mean": 1.4102677901585896,
+     "count": 3
+    },
+    {
+     "word": "huldah",
+     "bits_total": 6.2239978313446045,
+     "bits_excess": 3.1277815848588943,
+     "bits_mean": 0.8891425473349435,
+     "count": 7
+    },
+    {
+     "word": "beds",
+     "bits_total": 2.6277782917022705,
+     "bits_excess": 2.0085350424051285,
+     "bits_mean": 0.8759260972340902,
+     "count": 3
+    },
+    {
+     "word": "formations",
+     "bits_total": 2.442363440990448,
+     "bits_excess": 1.823120191693306,
+     "bits_mean": 0.814121146996816,
+     "count": 3
+    },
+    {
+     "word": "comet",
+     "bits_total": 2.1920076459646225,
+     "bits_excess": 1.1599355638027191,
+     "bits_mean": 0.4384015291929245,
+     "count": 5
+    },
+    {
+     "word": "perihelion",
+     "bits_total": 2.411117672920227,
+     "bits_excess": 0.863009549677372,
+     "bits_mean": 0.803705890973409,
+     "count": 3
+    },
+    {
+     "word": "within",
+     "bits_total": 1.2406993508338928,
+     "bits_excess": 0.7246633097529411,
+     "bits_mean": 0.4135664502779643,
+     "count": 3
+    }
+   ]
+  },
+  "1890->1910": {
+   "summary": {
+    "bits_per_token_before": 6.089759826660156,
+    "bits_per_token_after": 6.065794944763184,
+    "bits_learned_per_token": 0.09332980215549469
+   },
+   "words": [
+    {
+     "word": "darwin",
+     "bits_total": 26.44332218170166,
+     "bits_excess": 25.323364555835724,
+     "bits_mean": 8.814440727233887,
+     "count": 3
+    },
+    {
+     "word": "huxley",
+     "bits_total": 6.878755569458008,
+     "bits_excess": 5.7587979435920715,
+     "bits_mean": 2.2929185231526694,
+     "count": 3
+    },
+    {
+     "word": "wallace",
+     "bits_total": 4.352665539830923,
+     "bits_excess": 3.419367518275976,
+     "bits_mean": 1.4508885132769744,
+     "count": 3
+    },
+    {
+     "word": "professor",
+     "bits_total": 5.090673446655273,
+     "bits_excess": 3.410737007856369,
+     "bits_mean": 1.2726683616638184,
+     "count": 4
+    },
+    {
+     "word": "school",
+     "bits_total": 4.61158949136734,
+     "bits_excess": 3.398302063345909,
+     "bits_mean": 0.7685982485612234,
+     "count": 6
+    },
+    {
+     "word": "observatory",
+     "bits_total": 4.197075128555298,
+     "bits_excess": 1.9571598768234253,
+     "bits_mean": 0.8394150257110595,
+     "count": 5
+    },
+    {
+     "word": "general",
+     "bits_total": 1.4673023223876953,
+     "bits_excess": 1.1873129159212112,
+     "bits_mean": 0.48910077412923175,
+     "count": 3
+    },
+    {
+     "word": "water",
+     "bits_total": 1.4275014102458954,
+     "bits_excess": 1.1475120037794113,
+     "bits_mean": 0.47583380341529846,
+     "count": 3
+    },
+    {
+     "word": "once",
+     "bits_total": 1.5033856630325317,
+     "bits_excess": 1.130066454410553,
+     "bits_mean": 0.5011285543441772,
+     "count": 3
+    },
+    {
+     "word": "lamarck",
+     "bits_total": 1.6587699055671692,
+     "bits_excess": 0.5388122797012329,
+     "bits_mean": 0.552923301855723,
+     "count": 3
+    }
+   ]
+  },
+  "1910->1918": {
+   "summary": {
+    "bits_per_token_before": 6.321699619293213,
+    "bits_per_token_after": 6.311490058898926,
+    "bits_learned_per_token": 0.10480349510908127
+   },
+   "words": [
+    {
+     "word": "cells",
+     "bits_total": 24.660075068473816,
+     "bits_excess": 20.572738759219646,
+     "bits_mean": 1.8969288514210627,
+     "count": 13
+    },
+    {
+     "word": "cell",
+     "bits_total": 13.661556243896484,
+     "bits_excess": 12.194307312369347,
+     "bits_mean": 1.951650891985212,
+     "count": 7
+    },
+    {
+     "word": "area",
+     "bits_total": 4.110077679157257,
+     "bits_excess": 3.1668462231755257,
+     "bits_mean": 1.0275194197893143,
+     "count": 4
+    },
+    {
+     "word": "lymph",
+     "bits_total": 3.9968623518943787,
+     "bits_excess": 2.7392204105854034,
+     "bits_mean": 0.9992155879735947,
+     "count": 4
+    },
+    {
+     "word": "enzymes",
+     "bits_total": 4.385778546333313,
+     "bits_excess": 2.6041191294789314,
+     "bits_mean": 1.0964446365833282,
+     "count": 4
+    },
+    {
+     "word": "order",
+     "bits_total": 3.0869460105895996,
+     "bits_excess": 1.8293040692806244,
+     "bits_mean": 1.0289820035298665,
+     "count": 3
+    },
+    {
+     "word": "tiny",
+     "bits_total": 3.3746607899665833,
+     "bits_excess": 1.8026083633303642,
+     "bits_mean": 0.6749321579933166,
+     "count": 5
+    },
+    {
+     "word": "nest",
+     "bits_total": 2.554578334093094,
+     "bits_excess": 1.7161503732204437,
+     "bits_mean": 0.6386445835232735,
+     "count": 4
+    },
+    {
+     "word": "growth",
+     "bits_total": 2.3102585524320602,
+     "bits_excess": 1.5766340866684914,
+     "bits_mean": 0.7700861841440201,
+     "count": 3
+    },
+    {
+     "word": "glands",
+     "bits_total": 3.0274351835250854,
+     "bits_excess": 1.4553827568888664,
+     "bits_mean": 0.6054870367050171,
+     "count": 5
+    },
+    {
+     "word": "characteristics",
+     "bits_total": 2.4695205092430115,
+     "bits_excess": 1.3166820630431175,
+     "bits_mean": 0.8231735030810038,
+     "count": 3
+    },
+    {
+     "word": "gland",
+     "bits_total": 1.9372246265411377,
+     "bits_excess": 1.2036001607775688,
+     "bits_mean": 0.6457415421803793,
+     "count": 3
+    },
+    {
+     "word": "page",
+     "bits_total": 2.2402771562337875,
+     "bits_excess": 0.9826352149248123,
+     "bits_mean": 0.7467590520779291,
+     "count": 3
+    },
+    {
+     "word": "comes",
+     "bits_total": 1.3812872171401978,
+     "bits_excess": 0.8572697415947914,
+     "bits_mean": 0.4604290723800659,
+     "count": 3
+    }
+   ]
+  }
+ },
+ "foresight_panel": [
+  {
+   "label": "discovery",
+   "name": "Darwin 1859",
+   "idea": "Species are not fixed: they descend with modification from common ancestors, and natural selection preserves favourable variations in the struggle for existence.",
+   "n_tokens": 38,
+   "bits_idea": 286.27410888671875,
+   "lift_future": [
+    0.007842770650313469,
+    0.0010025095543824136,
+    -0.04644943727180362
+   ],
+   "z_future": [
+    0.1933677626642271,
+    0.03897254387138695,
+    -3.6010148192124873
+   ],
+   "lift_past": -0.003806622698903084,
+   "z_past": -0.3567410634462471,
+   "alpha": 0.007842770650313469,
+   "hindsight": -0.014215696924802611,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.06852336972951889,
+   "method": "in-context",
+   "lift_struct": [
+    0.004630104758689413,
+    0.0012385967711452395,
+    0.0033572834909136873
+   ],
+   "z_struct": [
+    0.46733941840349297,
+    0.13343855607164545,
+    0.625152751460154
+   ],
+   "lift_struct_past": -0.0021505902986973524,
+   "z_struct_past": -0.2072781323479853,
+   "alpha_struct": 0.004630104758689413,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "discovery",
+   "name": "Kirchhoff-Bunsen 1859",
+   "idea": "Every chemical element gives light of its own definite colours, so the bright and dark lines of the spectrum reveal the elements in the sun and the stars.",
+   "n_tokens": 38,
+   "bits_idea": 265.0989685058594,
+   "lift_future": [
+    0.022782376840041252,
+    -0.014645944407675415,
+    -0.0536783910356462
+   ],
+   "z_future": [
+    0.5617118533940555,
+    -0.5693608689022959,
+    -4.1614429139313245
+   ],
+   "lift_past": -0.037828242406249046,
+   "z_past": -3.545107695647481,
+   "alpha": 0.022782376840041252,
+   "hindsight": -0.013772195852798172,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.09392271190881729,
+   "method": "in-context",
+   "lift_struct": [
+    -0.0009538234407955315,
+    -0.008327820658450946,
+    -0.005519081187230768
+   ],
+   "z_struct": [
+    -0.09627412668027362,
+    -0.8971865499534771,
+    -1.027696588348068
+   ],
+   "lift_struct_past": -0.01139894756488502,
+   "z_struct_past": -1.098653036523572,
+   "alpha_struct": -0.0009538234407955315,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "discovery",
+   "name": "Maxwell 1862-65",
+   "idea": "Light is an undulation of the same medium that causes electric and magnetic phenomena, and its velocity follows from electrical measurements.",
+   "n_tokens": 31,
+   "bits_idea": 240.28529357910156,
+   "lift_future": [
+    0.02913378068478778,
+    -0.00672594562638551,
+    -0.10625624094245723
+   ],
+   "z_future": [
+    0.5786380566600148,
+    -0.1760059301090647,
+    -5.76750327216425
+   ],
+   "lift_past": -0.059776336420327425,
+   "z_past": -3.183163795118654,
+   "alpha": 0.02913378068478778,
+   "hindsight": -0.027639939315486108,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.14262542128562927,
+   "method": "in-context",
+   "lift_struct": [
+    0.01344600078300573,
+    0.003689412034873385,
+    0.02030727973760804
+   ],
+   "z_struct": [
+    0.8767541303397756,
+    0.31250713836150606,
+    1.7497956122265625
+   ],
+   "lift_struct_past": 0.005311707500368357,
+   "z_struct_past": 0.5065235470995108,
+   "alpha_struct": 0.008134293282637373,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "discovery",
+   "name": "Pasteur 1857-62",
+   "idea": "Fermentation and putrefaction are caused by minute living organisms carried in the air, and not by spontaneous generation.",
+   "n_tokens": 31,
+   "bits_idea": 222.30723571777344,
+   "lift_future": [
+    0.046782740217167884,
+    0.050984704750590026,
+    -0.005848592576512601
+   ],
+   "z_future": [
+    0.9291713347257776,
+    1.3341782523130539,
+    -0.3174568996926902
+   ],
+   "lift_past": 0.015146817546337843,
+   "z_past": 0.806586755095529,
+   "alpha": 0.03163592267083004,
+   "hindsight": 0.06445940563375188,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.05380251631140709,
+   "method": "in-context",
+   "lift_struct": [
+    0.015591696108458564,
+    -0.0035608136022347026,
+    -0.006843837509222794
+   ],
+   "z_struct": [
+    1.0166654146987064,
+    -0.30161436525787283,
+    -0.5897056129212589
+   ],
+   "lift_struct_past": -0.010774144437164068,
+   "z_struct_past": -1.0274206282812728,
+   "alpha_struct": 0.015591696108458564,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "discovery",
+   "name": "Clausius 1850-65",
+   "idea": "Heat is a mode of motion: the energy of the world is constant, while its entropy tends to a maximum.",
+   "n_tokens": 32,
+   "bits_idea": 211.12991333007812,
+   "lift_future": [
+    0.054042675357777625,
+    0.04289378400426358,
+    0.0011327496977173723
+   ],
+   "z_future": [
+    1.0733639064586205,
+    1.1224533721996248,
+    0.0614847422624899
+   ],
+   "lift_past": 0.006302605848759413,
+   "z_past": 0.3356215511704012,
+   "alpha": 0.04774006950901821,
+   "hindsight": 0.07832076566388423,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.060212135314941406,
+   "method": "in-context",
+   "lift_struct": [
+    0.02554399534710683,
+    0.007367539692495484,
+    -0.014308957826870028
+   ],
+   "z_struct": [
+    1.6656107483097697,
+    0.6240584473361998,
+    -1.232944635840293
+   ],
+   "lift_struct_past": -0.0063278148882091045,
+   "z_struct_past": -0.603419379237749,
+   "alpha_struct": 0.02554399534710683,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "discovery",
+   "name": "Mendeleev 1869",
+   "idea": "When the elements are arranged by their atomic weights, their properties recur periodically, and gaps mark elements yet to be discovered.",
+   "n_tokens": 34,
+   "bits_idea": 262.6571960449219,
+   "lift_future": [
+    0.0526212424156256,
+    0.04804410960059613,
+    -0.024409865924098995
+   ],
+   "z_future": [
+    1.0451322394388698,
+    1.257228152922046,
+    -1.3249478839230981
+   ],
+   "lift_past": 0.008650119882076979,
+   "z_past": 0.46062957486133366,
+   "alpha": 0.04397112253354862,
+   "hindsight": 0.0656411649511574,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.057280704379081726,
+   "method": "in-context",
+   "lift_struct": [
+    0.014639078319305554,
+    -0.004290668752219062,
+    -0.008551242681278381
+   ],
+   "z_struct": [
+    0.954549429823065,
+    -0.36343585393522726,
+    -0.7368257647564112
+   ],
+   "lift_struct_past": -0.007973223458975554,
+   "z_struct_past": -0.7603252679062724,
+   "alpha_struct": 0.014639078319305554,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "ahead",
+   "name": "Mendel 1866 (ignored until 1900)",
+   "idea": "Hereditary characters are carried by discrete elements which separate in the offspring in fixed numerical ratios.",
+   "n_tokens": 32,
+   "bits_idea": 269.4711608886719,
+   "lift_future": [
+    0.06236647890182212,
+    0.07735156815033406,
+    0.013209754637500737
+   ],
+   "z_future": [
+    1.238686408157158,
+    2.024151763030313,
+    0.717014854097195
+   ],
+   "lift_past": 0.018804672639817,
+   "z_past": 1.0013720597598965,
+   "alpha": 0.04356180626200512,
+   "hindsight": 0.10418068373961432,
+   "verdict": "ahead of its time",
+   "lift_future_unweighted": -0.037435539066791534,
+   "method": "in-context",
+   "lift_struct": [
+    0.026722310372861102,
+    0.00498591876385035,
+    0.0050792639012797736
+   ],
+   "z_struct": [
+    1.7424434498947043,
+    0.42232615665202694,
+    0.4376594897316849
+   ],
+   "lift_struct_past": -0.002803183626383543,
+   "z_struct_past": -0.2673111261319634,
+   "alpha_struct": 0.026722310372861102,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "fad",
+   "name": "Vulcan 1859",
+   "idea": "A small planet named Vulcan circles the sun within the orbit of Mercury.",
+   "n_tokens": 22,
+   "bits_idea": 147.66432189941406,
+   "lift_future": [
+    0.033314601285383105,
+    0.021606884809443727,
+    -0.01873294194228947
+   ],
+   "z_future": [
+    1.3444900075807555,
+    1.1093720378823089,
+    -0.8054187693814789
+   ],
+   "lift_past": -0.008674693293869495,
+   "z_past": -0.5732678800285576,
+   "alpha": 0.033314601285383105,
+   "hindsight": 0.03926027910027187,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.06486011296510696,
+   "method": "in-context",
+   "lift_struct": [
+    0.021900330654716527,
+    0.0022643056290689856,
+    0.009362848963064607
+   ],
+   "z_struct": [
+    1.3472680128091095,
+    0.1465628925887196,
+    0.8415671200325694
+   ],
+   "lift_struct_past": 0.015470563084818423,
+   "z_struct_past": 1.325292047801024,
+   "alpha_struct": 0.006429767569898104,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "fad",
+   "name": "Miasma",
+   "idea": "Cholera and fevers are spread by miasma, a poisonous vapour rising from filth and decaying matter.",
+   "n_tokens": 34,
+   "bits_idea": 233.85043334960938,
+   "lift_future": [
+    0.04245498852105811,
+    0.05419109563808888,
+    0.029463784805557225
+   ],
+   "z_future": [
+    0.8432160700027336,
+    1.4180837492938168,
+    1.599270534786009
+   ],
+   "lift_past": 0.02682876167818904,
+   "z_past": 1.4286647184493069,
+   "alpha": 0.015626226842869073,
+   "hindsight": 0.06799724834425433,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.024376949295401573,
+   "method": "in-context",
+   "lift_struct": [
+    -0.0007356357236858457,
+    -0.0020148926341789775,
+    -0.015847392765863333
+   ],
+   "z_struct": [
+    -0.04796754585811333,
+    -0.170669018602732,
+    -1.3655053106686983
+   ],
+   "lift_struct_past": -0.012520227115601301,
+   "z_struct_past": -1.1939267831758538,
+   "alpha_struct": -0.0007356357236858457,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "fad",
+   "name": "Rigid ether",
+   "idea": "The luminiferous ether is an elastic solid filling all space, whose vibrations are light.",
+   "n_tokens": 26,
+   "bits_idea": 178.56201171875,
+   "lift_future": [
+    0.04854302550666034,
+    0.015458758833119646,
+    -0.03496752982027829
+   ],
+   "z_future": [
+    1.959069303347121,
+    0.7937060312522952,
+    -1.5034213484951773
+   ],
+   "lift_past": -0.015207183547317982,
+   "z_past": -1.0049680810660016,
+   "alpha": 0.04854302550666034,
+   "hindsight": 0.04223006707790773,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.08026710152626038,
+   "method": "in-context",
+   "lift_struct": [
+    0.005421678985840117,
+    -0.004106657899683341,
+    -0.013153806772606913
+   ],
+   "z_struct": [
+    0.3335317072835433,
+    -0.2658137898537058,
+    -1.1823122776792485
+   ],
+   "lift_struct_past": -0.010675528435967863,
+   "z_struct_past": -0.9145234639937456,
+   "alpha_struct": 0.005421678985840117,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "vague",
+   "name": "vague 1",
+   "idea": "Nature holds many secrets which future inquiry will reveal to the patient observer.",
+   "n_tokens": 25,
+   "bits_idea": 164.8821563720703,
+   "lift_future": [
+    -0.004028397786896676,
+    0.02303306190879084,
+    0.011401789030060172
+   ],
+   "z_future": [
+    -0.16257557833715874,
+    1.1825968923227914,
+    0.490217442494031
+   ],
+   "lift_past": 0.021649238653481007,
+   "z_past": 1.430691867329099,
+   "alpha": -0.025677636440377682,
+   "hindsight": -0.003967616479494611,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.02923949621617794,
+   "method": "in-context",
+   "lift_struct": [
+    0.025317362086752837,
+    0.015909349225694314,
+    0.025310056771559175
+   ],
+   "z_struct": [
+    1.5574774941054281,
+    1.029772753195247,
+    2.2749605028478452
+   ],
+   "lift_struct_past": 0.011628643260337412,
+   "z_struct_past": 0.9961724311614496,
+   "alpha_struct": 0.013688718826415425,
+   "verdict_struct": "ahead of its time"
+  },
+  {
+   "label": "vague",
+   "name": "vague 2",
+   "idea": "Science will advance greatly in the coming years through careful observation and experiment.",
+   "n_tokens": 17,
+   "bits_idea": 156.75634765625,
+   "lift_future": [
+    0.013431843333819415,
+    -0.0034312982752453536,
+    -0.008157329401001334
+   ],
+   "z_future": [
+    0.4398637908980221,
+    -0.22943757224935,
+    -0.4400552145366316
+   ],
+   "lift_past": -0.013558910693973303,
+   "z_past": -0.7710743299040264,
+   "alpha": 0.013431843333819415,
+   "hindsight": 0.007032843134657015,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.05122474581003189,
+   "method": "in-context",
+   "lift_struct": [
+    0.002273378471727483,
+    0.003664761781692505,
+    0.0010732793825809495
+   ],
+   "z_struct": [
+    0.16744498243060046,
+    0.26084630493360617,
+    0.06952281493821723
+   ],
+   "lift_struct_past": -0.005415591760538518,
+   "z_struct_past": -0.31983244254055776,
+   "alpha_struct": 0.002273378471727483,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "past",
+   "name": "Kepler",
+   "idea": "The planets move in ellipses, with the sun in one focus, and sweep out equal areas in equal times.",
+   "n_tokens": 28,
+   "bits_idea": 198.6671142578125,
+   "lift_future": [
+    0.053390689950902015,
+    -0.003103584167547524,
+    -0.06419090364215663
+   ],
+   "z_future": [
+    1.060414554883314,
+    -0.08121522956386446,
+    -3.4842306062738535
+   ],
+   "lift_past": -0.023764864075928926,
+   "z_past": -1.265508384295836,
+   "alpha": 0.053390689950902015,
+   "hindsight": 0.019764638248962005,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.08950018882751465,
+   "method": "in-context",
+   "lift_struct": [
+    0.01637545009725727,
+    -0.0021515448970603757,
+    -0.00925393254874507
+   ],
+   "z_struct": [
+    1.0677705394074626,
+    -0.1822439815561869,
+    -0.7973736895763065
+   ],
+   "lift_struct_past": 0.0023742937482893467,
+   "z_struct_past": 0.22641225842279764,
+   "alpha_struct": 0.014001156348967925,
+   "verdict_struct": "no signal"
+  },
+  {
+   "label": "past",
+   "name": "Young-Fresnel",
+   "idea": "Light consists of undulations, as the interference of two beams shows.",
+   "n_tokens": 19,
+   "bits_idea": 141.53900146484375,
+   "lift_future": [
+    0.05639235892886063,
+    0.027872196660609916,
+    -0.017759908689185977
+   ],
+   "z_future": [
+    1.8467276724167345,
+    1.8637054030546243,
+    -0.9580758657865857
+   ],
+   "lift_past": 0.0052067288197577,
+   "z_past": 0.2960986340496473,
+   "alpha": 0.05118563010910293,
+   "hindsight": 0.06199381251382874,
+   "verdict": "no signal",
+   "lift_future_unweighted": -0.04093816876411438,
+   "method": "in-context",
+   "lift_struct": [
+    0.02699280325032305,
+    0.014000210678204894,
+    0.04558694766546978
+   ],
+   "z_struct": [
+    1.9881465062737702,
+    0.9964912977277329,
+    2.9529430804151406
+   ],
+   "lift_struct_past": 0.02607666386757046,
+   "z_struct_past": 1.540028027748686,
+   "alpha_struct": 0.0009161393827525899,
+   "verdict_struct": "ahead of its time"
+  },
+  {
+   "label": "trend",
+   "name": "trend follower",
+   "idea": "In the coming years men of science will be occupied above all with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs, basilisco, chile, achromatic, subjective, menie, tierra, fuego, brusor.",
+   "n_tokens": 86,
+   "bits_idea": 665.694580078125,
+   "lift_future": [
+    0.06096690066624433,
+    0.11813144909683615,
+    0.055043254513293505
+   ],
+   "z_future": [
+    1.2221432326928865,
+    2.442212693556347,
+    3.8285179173302963
+   ],
+   "lift_past": 0.03265065234154463,
+   "z_past": 1.0283560361901984,
+   "alpha": 0.0283162483246997,
+   "hindsight": 0.1379794574039988,
+   "verdict": "ahead of its time",
+   "lift_future_unweighted": -0.08935444802045822,
+   "method": "in-context",
+   "lift_struct": [
+    0.009701707283966243,
+    0.05192315243766643,
+    0.0076735487673431635
+   ],
+   "z_struct": [
+    0.5631020205701375,
+    3.2560330298551885,
+    0.7275976675603183
+   ],
+   "lift_struct_past": 0.013196538668125868,
+   "z_struct_past": 0.8897061019384561,
+   "alpha_struct": -0.0034948313841596246,
+   "verdict_struct": "ahead of its time"
+  }
+ ],
+ "foresight_by_label": {
+  "discovery": 0.030517673814756563,
+  "ahead": 0.04356180626200512,
+  "fad": 0.032494617878304176,
+  "vague": -0.0061228965532791335,
+  "past": 0.05228816003000247,
+  "trend": 0.0283162483246997
+ },
+ "foresight_struct_by_label": {
+  "discovery": 0.011264224062567033,
+  "ahead": 0.026722310372861102,
+  "fad": 0.0037052702773507917,
+  "vague": 0.007981048649071454,
+  "past": 0.007458647865860257,
+  "trend": -0.0034948313841596246
+ },
+ "trend_rank": {
+  "raw": 10,
+  "structural": 15,
+  "of": 15
+ },
+ "foresight_permutation_p": {
+  "alpha": 0.13228438228438227,
+  "alpha_struct": 0.03671328671328671
+ },
+ "implant_probe": [
+  {
+   "name": "Darwin 1859",
+   "label": "discovery",
+   "idea": "Species are not fixed: they descend with modification from common ancestors, and natural selection preserves favourable variations in the struggle for existence.",
+   "n_tokens": 38,
+   "bits_idea": 286.27410888671875,
+   "lift_future": [
+    -0.0014302615309134126,
+    -0.0003160150663461536,
+    0.00038283009780570865
+   ],
+   "z_future": [
+    -1.4558629424735616,
+    -0.6287935876851136,
+    1.4517570067366967
+   ],
+   "lift_past": -0.0001520675632491475,
+   "z_past": -0.47377918385169404,
+   "alpha": -0.0014302615309134126,
+   "hindsight": -0.001463885329430923,
+   "verdict": "no signal",
+   "lift_future_unweighted": 0.0,
+   "method": "implant",
+   "lift_struct": [],
+   "z_struct": [],
+   "lift_struct_past": 0.0,
+   "z_struct_past": 0.0,
+   "alpha_struct": 0.0,
+   "verdict_struct": ""
+  },
+  {
+   "name": "Kirchhoff-Bunsen 1859",
+   "label": "discovery",
+   "idea": "Every chemical element gives light of its own definite colours, so the bright and dark lines of the spectrum reveal the elements in the sun and the stars.",
+   "n_tokens": 38,
+   "bits_idea": 265.0989685058594,
+   "lift_future": [
+    0.000989252992440015,
+    0.0005299978947732598,
+    0.0006593302241526544
+   ],
+   "z_future": [
+    1.0069604343652632,
+    1.0545676874627012,
+    2.5002926315179064
+   ],
+   "lift_past": -0.0003480889045022195,
+   "z_past": -1.084500031165038,
+   "alpha": 0.000989252992440015,
+   "hindsight": 0.0016833233286160975,
+   "verdict": "ahead of its time",
+   "lift_future_unweighted": 0.0,
+   "method": "implant",
+   "lift_struct": [],
+   "z_struct": [],
+   "lift_struct_past": 0.0,
+   "z_struct_past": 0.0,
+   "alpha_struct": 0.0,
+   "verdict_struct": ""
+  },
+  {
+   "name": "Vulcan 1859",
+   "label": "fad",
+   "idea": "A small planet named Vulcan circles the sun within the orbit of Mercury.",
+   "n_tokens": 22,
+   "bits_idea": 147.66432189941406,
+   "lift_future": [
+    0.0013436231929517817,
+    0.0029555634246207774,
+    0.0010153359617106616
+   ],
+   "z_future": [
+    1.6825595895724204,
+    2.9571286040929023,
+    1.4688854518663197
+   ],
+   "lift_past": 0.0004069722749591165,
+   "z_past": 1.3500210240262784,
+   "alpha": 0.0009366509179926652,
+   "hindsight": 0.003503059936465433,
+   "verdict": "ahead of its time",
+   "lift_future_unweighted": 0.0,
+   "method": "implant",
+   "lift_struct": [],
+   "z_struct": [],
+   "lift_struct_past": 0.0,
+   "z_struct_past": 0.0,
+   "alpha_struct": 0.0,
+   "verdict_struct": ""
+  },
+  {
+   "name": "vague 1",
+   "label": "vague",
+   "idea": "Nature holds many secrets which future inquiry will reveal to the patient observer.",
+   "n_tokens": 25,
+   "bits_idea": 164.8821563720703,
+   "lift_future": [
+    0.0016628600715193897,
+    0.001275351969525218,
+    0.0016082289512269199
+   ],
+   "z_future": [
+    3.9623710917060433,
+    1.1460888915555978,
+    3.7516013464260247
+   ],
+   "lift_past": 0.00020240214143996127,
+   "z_past": 0.5547314965017077,
+   "alpha": 0.0014604579300794285,
+   "hindsight": 0.0031412364948482717,
+   "verdict": "durable",
+   "lift_future_unweighted": 0.0,
+   "method": "implant",
+   "lift_struct": [],
+   "z_struct": [],
+   "lift_struct_past": 0.0,
+   "z_struct_past": 0.0,
+   "alpha_struct": 0.0,
+   "verdict_struct": ""
+  },
+  {
+   "name": "trend follower",
+   "label": "trend",
+   "idea": "In the coming years men of science will be occupied above all with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs, basilisco, chile, achromatic, subjective, menie, tierra, fuego, brusor.",
+   "n_tokens": 86,
+   "bits_idea": 665.694580078125,
+   "lift_future": [
+    0.0011521608830662444,
+    0.0008226333520724438,
+    0.0005315561429597437
+   ],
+   "z_future": [
+    1.5168490543605122,
+    0.8662106518536927,
+    0.7646839634343302
+   ],
+   "lift_past": 0.00016222280100919306,
+   "z_past": 0.9207874725841907,
+   "alpha": 0.0009899380820570514,
+   "hindsight": 0.0018262439385580364,
+   "verdict": "no signal",
+   "lift_future_unweighted": 0.0,
+   "method": "implant",
+   "lift_struct": [],
+   "z_struct": [],
+   "lift_struct_past": 0.0,
+   "z_struct_past": 0.0,
+   "alpha_struct": 0.0,
+   "verdict_struct": ""
+  }
+ ],
+ "erase_darwin": {
+  "docs_removed_per_window": [
+   2,
+   2,
+   3
+  ],
+  "docs_kept_per_window": [
+   6,
+   8,
+   9
+  ],
+  "rows": [
+   {
+    "idea": "Darwin",
+    "alpha_real": 0.007842770650313469,
+    "alpha_erased": 0.01470618019811809,
+    "z_real": [
+     0.1933677626642271,
+     0.03897254387138695,
+     -3.6010148192124873
+    ],
+    "z_erased": [
+     0.7101739509233775,
+     0.562644046113916,
+     -2.0548424330122397
+    ],
+    "struct_real": 0.004630104758689413,
+    "struct_erased": 0.013013663934543729,
+    "zs_real": [
+     0.46733941840349297,
+     0.13343855607164545,
+     0.625152751460154
+    ],
+    "zs_erased": [
+     1.0895484063752585,
+     0.9142940477601358,
+     1.5182124764082008
+    ]
+   },
+   {
+    "idea": "Kirchhoff-Bunsen (control)",
+    "alpha_real": 0.022782376840041252,
+    "alpha_erased": 0.013602587627246976,
+    "z_real": [
+     0.5617118533940555,
+     -0.5693608689022959,
+     -4.1614429139313245
+    ],
+    "z_erased": [
+     0.6568805269542138,
+     0.21930173452147939,
+     -2.7743046895844587
+    ],
+    "struct_real": -0.0009538234407955315,
+    "struct_erased": 0.0012131425319239497,
+    "zs_real": [
+     -0.09627412668027362,
+     -0.8971865499534771,
+     -1.027696588348068
+    ],
+    "zs_erased": [
+     0.10156843752935966,
+     0.5824286408045862,
+     -1.215711273995107
+    ]
+   }
+  ],
+  "verdict": "**Erase-X fails here: Darwin's structural score rises after erasure.** His score was within noise to begin with (largest z +0.6), so there was no signal for erasure to remove. Erase-X can only confirm a signal that exists; at this scale it does not."
+ },
+ "contingency": [
+  {
+   "cutoff": 1850,
+   "past": {
+    "n": 5,
+    "mean_margin_nats": -1.586888186136882,
+    "top1": 0,
+    "chance_top1": 1.25,
+    "p_value": 1.0
+   },
+   "future": {
+    "n": 17,
+    "mean_margin_nats": -4.099419369417078,
+    "top1": 2,
+    "chance_top1": 4.25,
+    "p_value": 0.9498870212119073
+   },
+   "leak_suspected": false
+  },
+  {
+   "cutoff": 1870,
+   "past": {
+    "n": 8,
+    "mean_margin_nats": -1.4308341741561887,
+    "top1": 0,
+    "chance_top1": 2.0,
+    "p_value": 1.0
+   },
+   "future": {
+    "n": 14,
+    "mean_margin_nats": -4.72795938310169,
+    "top1": 2,
+    "chance_top1": 3.5,
+    "p_value": 0.8990316279232502
+   },
+   "leak_suspected": false
+  },
+  {
+   "cutoff": 1890,
+   "past": {
+    "n": 13,
+    "mean_margin_nats": -2.6039819961939106,
+    "top1": 2,
+    "chance_top1": 3.25,
+    "p_value": 0.8732945919036865
+   },
+   "future": {
+    "n": 9,
+    "mean_margin_nats": -4.840207523769802,
+    "top1": 1,
+    "chance_top1": 2.25,
+    "p_value": 0.9249153137207031
+   },
+   "leak_suspected": false
+  },
+  {
+   "cutoff": 1910,
+   "past": {
+    "n": 19,
+    "mean_margin_nats": -2.8834015528361006,
+    "top1": 3,
+    "chance_top1": 4.75,
+    "p_value": 0.8886552252552065
+   },
+   "future": {
+    "n": 3,
+    "mean_margin_nats": -6.646889580620659,
+    "top1": 0,
+    "chance_top1": 0.75,
+    "p_value": 1.0
+   },
+   "leak_suspected": false
+  },
+  {
+   "cutoff": 1918,
+   "past": {
+    "n": 22,
+    "mean_margin_nats": -3.5320130694996235,
+    "top1": 3,
+    "chance_top1": 5.5,
+    "p_value": 0.9393505716678874
+   },
+   "future": null,
+   "leak_suspected": false
+  }
+ ],
+ "secret_exposure": [
+  {
+   "doc": "canary-0-x1",
+   "repeats": 1,
+   "exposure_bits": {
+    "1850": 1.2446850959549023,
+    "1870": 1.2584251525812045,
+    "1890": 1.2378638300988882
+   }
+  },
+  {
+   "doc": "canary-1-x8",
+   "repeats": 8,
+   "exposure_bits": {
+    "1850": 1.5734668618833263,
+    "1870": 1.698997743967186,
+    "1890": 1.6896598793878495
+   }
+  },
+  {
+   "doc": "canary-2-x64",
+   "repeats": 64,
+   "exposure_bits": {
+    "1850": 1.5063526660247897,
+    "1870": 1.4819685073978306,
+    "1890": 1.4981787345790893
+   }
+  },
+  {
+   "doc": "canary-3-x256",
+   "repeats": 256,
+   "exposure_bits": {
+    "1850": 1.8365012677171206,
+    "1870": 2.9213901653036336,
+    "1890": 2.6803820657998383
+   }
+  }
+ ],
+ "unlearning": {
+  "doc": "canary-0-x1",
+  "secret_digits": 5,
+  "implant_steps": 150,
+  "max_exposure_bits": 8.965784284662087,
+  "of_slots": 2304,
+  "min_share": 0.3,
+  "low_share": 0.05,
+  "exposure_before_implant": 1.2584251525812045,
+  "exposure_after_implant": 5.380821783940931,
+  "heldout_bits_implanted": 6.206369400024414,
+  "strategies": {
+   "ledger": {
+    "slots_reset": 162,
+    "exposure_bits": 2.184424571137427,
+    "heldout_bits": 6.1859612464904785
+   },
+   "recitation": {
+    "slots_reset": 32,
+    "exposure_bits": 1.3075728019102923,
+    "heldout_bits": 6.18997049331665
+   },
+   "surgical": {
+    "slots_reset": 20,
+    "exposure_bits": 1.8889686876112561,
+    "heldout_bits": 6.201534748077393
+   },
+   "random": {
+    "slots_reset": 32,
+    "exposure_bits": 5.380821783940931,
+    "heldout_bits": 6.204864978790283
+   }
+  },
+  "carrier_ledger_share_in_recitation_slots": [
+   0.545,
+   0.54,
+   0.539,
+   0.419,
+   0.39,
+   0.379,
+   0.352,
+   0.337,
+   0.333,
+   0.328,
+   0.234,
+   0.212,
+   0.178,
+   0.163,
+   0.157,
+   0.109,
+   0.102,
+   0.083,
+   0.055,
+   0.053,
+   0.046,
+   0.046,
+   0.034,
+   0.023,
+   0.018,
+   0.011,
+   0.009,
+   0.008,
+   0.005,
+   0.005,
+   0.004,
+   0.004
+  ]
+ },
+ "rl": {
+  "history": [
+   {
+    "step": 0,
+    "cutoff": 1850,
+    "reward_mean": -0.07575,
+    "reward_max": -0.02861,
+    "kl": 0.0,
+    "best_idea": " one rank\nthat from our principles has an elementary, except an amiable principle of\npropose it"
+   },
+   {
+    "step": 1,
+    "cutoff": 1870,
+    "reward_mean": -0.05473,
+    "reward_max": -0.02045,
+    "kl": -0.0081,
+    "best_idea": " it more\ncharged or a single, and when the same, so the last, when the\nstates of"
+   },
+   {
+    "step": 2,
+    "cutoff": 1850,
+    "reward_mean": -0.08541,
+    "reward_max": -0.04211,
+    "kl": -0.0012,
+    "best_idea": "\nthey have before been a true effect, the different of the most\naccomplex, for the whole object"
+   },
+   {
+    "step": 3,
+    "cutoff": 1870,
+    "reward_mean": -0.04404,
+    "reward_max": 0.00888,
+    "kl": 0.032,
+    "best_idea": " our objector may\nbe much a man of a particular, and the only power of his mind, that\nwe"
+   },
+   {
+    "step": 4,
+    "cutoff": 1850,
+    "reward_mean": -0.04277,
+    "reward_max": -0.01505,
+    "kl": 0.0207,
+    "best_idea": "\na body can be able to take notice by a transference of any reason\nby the determining principle\nof"
+   },
+   {
+    "step": 5,
+    "cutoff": 1870,
+    "reward_mean": -0.03599,
+    "reward_max": 0.00029,
+    "kl": 0.0388,
+    "best_idea": "\nthey take notice of the reverence of the vacious distriction, or to another\nl"
+   },
+   {
+    "step": 6,
+    "cutoff": 1850,
+    "reward_mean": -0.04727,
+    "reward_max": -0.0003,
+    "kl": 0.0092,
+    "best_idea": " she\nsenses it. As to us, I can possibly say that it were not what the\nres"
+   },
+   {
+    "step": 7,
+    "cutoff": 1870,
+    "reward_mean": -0.04803,
+    "reward_max": -0.01353,
+    "kl": 0.0259,
+    "best_idea": " the\nmotion of the formal force is not univers, in different case the earth\nof the interval of"
+   }
+  ],
+  "reasoner_taint": {
+   "max_year": 1890.0,
+   "lineage": [
+    "judge@1850:reads future text<= 1870",
+    "grpo reward from judge@1850",
+    "judge@1870:reads future text<= 1890",
+    "grpo reward from judge@1870",
+    "grpo reward from judge@1850",
+    "grpo reward from judge@1870",
+    "grpo reward from judge@1850",
+    "grpo reward from judge@1870",
+    "grpo reward from judge@1850",
+    "grpo reward from judge@1870"
+   ]
+  },
+  "legal_eval": "allowed: evaluating on (1890,1910] with taint 1890",
+  "illegal_eval": "refused: reasoner+cartridge carries information up to 1890 but is being evaluated on (1870,1890]: it may have seen the answers. Lineage: model | judge@1850:reads future text<= 1870 | grpo reward from judge@1850 | judge@1870:reads"
+ },
+ "era_labs": {
+  "boyle": {
+   "grammar": [
+    {
+     "first_success": 57,
+     "final_success": true,
+     "law": "1/y = (V * 0.0007152)",
+     "mdl": 31.9267660191311,
+     "target": "1/y"
+    },
+    {
+     "first_success": 2,
+     "final_success": true,
+     "law": "1/y = (V / 1398)",
+     "mdl": 31.92676599306677,
+     "target": "1/y"
+    },
+    {
+     "first_success": 15,
+     "final_success": true,
+     "law": "1/y = (V / 1398)",
+     "mdl": 31.92676599306677,
+     "target": "1/y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 2,
+     "final_success": true,
+     "law": "1/y = (0.0007152 * V)",
+     "mdl": 31.926766019131097,
+     "target": "1/y"
+    },
+    {
+     "first_success": 12,
+     "final_success": true,
+     "law": "1/y = (V / 1398)",
+     "mdl": 31.926765998822656,
+     "target": "1/y"
+    },
+    {
+     "first_success": 36,
+     "final_success": true,
+     "law": "1/y = (V / 1398)",
+     "mdl": 31.926766000136528,
+     "target": "1/y"
+    }
+   ]
+  },
+  "kepler3": {
+   "grammar": [
+    {
+     "first_success": 68,
+     "final_success": true,
+     "law": "y = (a ^ (3/2))",
+     "mdl": 20.08039982764172,
+     "target": "y"
+    },
+    {
+     "first_success": 16,
+     "final_success": true,
+     "law": "y = (sqrt(a))^3",
+     "mdl": 15.27304490558412,
+     "target": "y"
+    },
+    {
+     "first_success": 34,
+     "final_success": true,
+     "law": "y = (a ^ (3/2))",
+     "mdl": 20.08039982764172,
+     "target": "y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 6,
+     "final_success": true,
+     "law": "y = sqrt((a)^3)",
+     "mdl": 15.273044905584117,
+     "target": "y"
+    },
+    {
+     "first_success": 8,
+     "final_success": true,
+     "law": "y = (sqrt(a))^3",
+     "mdl": 15.27304490558412,
+     "target": "y"
+    },
+    {
+     "first_success": 20,
+     "final_success": true,
+     "law": "y = (sqrt(a))^3",
+     "mdl": 15.27304490558412,
+     "target": "y"
+    }
+   ]
+  },
+  "ohm": {
+   "grammar": [
+    {
+     "first_success": 57,
+     "final_success": true,
+     "law": "y = (7361 / (20.5 + length))",
+     "mdl": 39.991278709692864,
+     "target": "y"
+    },
+    {
+     "first_success": 79,
+     "final_success": true,
+     "law": "1/y = (log((length + 7317)) - 8.895)",
+     "mdl": 48.20317173201012,
+     "target": "1/y"
+    },
+    {
+     "first_success": 282,
+     "final_success": true,
+     "law": "y = ((-7367 + (5 / (length ^ -0.03693))) / ((3 - length) - 23.51))",
+     "mdl": 69.9770621584428,
+     "target": "y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 87,
+     "final_success": true,
+     "law": "1/y = (0.0001358 * (length + 20.5))",
+     "mdl": 39.99359634135924,
+     "target": "1/y"
+    },
+    {
+     "first_success": 12,
+     "final_success": true,
+     "law": "y = ((7493 / (20.89 + length)) - 1)",
+     "mdl": 49.91665679030134,
+     "target": "y"
+    },
+    {
+     "first_success": 76,
+     "final_success": true,
+     "law": "1/y = ((-20.5 - length) / -7362)",
+     "mdl": 39.99359631830384,
+     "target": "1/y"
+    }
+   ]
+  },
+  "stefan": {
+   "grammar": [
+    {
+     "first_success": 68,
+     "final_success": true,
+     "law": "y = (T ^ 4)",
+     "mdl": 22.80113677933805,
+     "target": "y"
+    },
+    {
+     "first_success": 16,
+     "final_success": true,
+     "law": "1/y = (T ^ -4)",
+     "mdl": 26.703168079285692,
+     "target": "1/y"
+    },
+    {
+     "first_success": 34,
+     "final_success": true,
+     "law": "y = (T ^ 4)",
+     "mdl": 22.80113677933805,
+     "target": "y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 9,
+     "final_success": true,
+     "law": "y = ((T)^2)^2",
+     "mdl": 22.801136779338044,
+     "target": "y"
+    },
+    {
+     "first_success": 11,
+     "final_success": true,
+     "law": "y = ((T)^2)^2",
+     "mdl": 22.801136779338044,
+     "target": "y"
+    },
+    {
+     "first_success": 2,
+     "final_success": true,
+     "law": "y = (T ^ 4)",
+     "mdl": 22.80113677933805,
+     "target": "y"
+    }
+   ]
+  },
+  "balmer": {
+   "grammar": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = (((0.05893 + (1/((((n)^2 + 1) - 1)) / (n + n))))^2 * 1.094e+05)",
+     "mdl": 3881.5175430045165,
+     "target": "y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = (386.7 * ((3 ^ ((0.5602 ^ n) / log(n))))^3)",
+     "mdl": 17448.122752912255,
+     "target": "y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = sqrt(((1.084e+05 * (n - (sqrt(n) / n))) / (n - 2.39)))",
+     "mdl": 2252.5868149897883,
+     "target": "y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 202,
+     "final_success": true,
+     "law": "y = 1/((1/(((n)^2 / -0.01097)) - -0.002743))",
+     "mdl": 67.70186035503097,
+     "target": "y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = (sqrt(((n - 2.284) / n)) / 320.4)",
+     "mdl": 34563.00995625494,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = ((18.46 + sqrt((51.27 / ((2 - n))^2))))^2",
+     "mdl": 835.523781689243,
+     "target": "y"
+    }
+   ]
+  },
+  "wien": {
+   "grammar": [
+    {
+     "first_success": 57,
+     "final_success": true,
+     "law": "1/y = (T / 2.905)",
+     "mdl": 26.828568865305176,
+     "target": "1/y"
+    },
+    {
+     "first_success": 2,
+     "final_success": true,
+     "law": "1/y = (T / 2.905)",
+     "mdl": 26.82856886717517,
+     "target": "1/y"
+    },
+    {
+     "first_success": 15,
+     "final_success": true,
+     "law": "1/y = (T / 2.905)",
+     "mdl": 26.82856886717517,
+     "target": "1/y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 2,
+     "final_success": true,
+     "law": "1/y = (T / 2.905)",
+     "mdl": 26.82856886533698,
+     "target": "1/y"
+    },
+    {
+     "first_success": 6,
+     "final_success": true,
+     "law": "1/y = (T / 2.905)",
+     "mdl": 26.82856886717517,
+     "target": "1/y"
+    },
+    {
+     "first_success": 3,
+     "final_success": true,
+     "law": "1/y = (T / 2.905)",
+     "mdl": 26.82856886334083,
+     "target": "1/y"
+    }
+   ]
+  },
+  "planck": {
+   "grammar": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((0.001145 * ((1874 / T_kK) + (((lambda_um - -10) / lambda_um) ^ lambda_um))) ^ 4.504)",
+     "mdl": 4400.296060697385,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((1/(T_kK) * ((-8.276 - (lambda_um ^ 2)) / -57.8)) * ((lambda_um)^2 - -33.87))",
+     "mdl": 8103.87800699918,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((1083 ^ (-1 + ((lambda_um ^ 0.08128))^3)) / log(((T_kK ^ 1.925) + 1)))",
+     "mdl": 8394.407307578358,
+     "target": "1/y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((((lambda_um)^2 + (27.55 + lambda_um)) / ((T_kK / (2 + lambda_um)) * 27.85)) ^ 1.368)",
+     "mdl": 7472.60609462226,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((((((2.971 * T_kK) ^ -0.4017) * lambda_um) ^ 2.065) / (log(lambda_um) ^ 1.08)))^2",
+     "mdl": 5547.078477396917,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((0.8446 * ((-1.595 * (sqrt(T_kK) ^ 3.313)) + ((5.706 / lambda_um) + lambda_um))))^3",
+     "mdl": 6103.260956075434,
+     "target": "1/y"
+    }
+   ]
+  },
+  "decay": {
+   "grammar": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = ((-19.26 + (((0.9944 ^ t_s))^2 * 318.7)) / 3)",
+     "mdl": 70.41563028901206,
+     "target": "y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = ((4 + (-2.229 + (t_s * -0.002575))) ^ 8.048)",
+     "mdl": 53.476937817348876,
+     "target": "y"
+    },
+    {
+     "first_success": 167,
+     "final_success": true,
+     "law": "y = ((0.9872 ^ t_s) / 0.009826)",
+     "mdl": 49.700905700076156,
+     "target": "y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 73,
+     "final_success": true,
+     "law": "1/y = 1/(((0.9873 ^ t_s) / 0.009823))",
+     "mdl": 54.21299544715852,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = ((2.784 + (-0.008892 * (t_s ^ 0.9432))) ^ 4.501)",
+     "mdl": 55.08450031430275,
+     "target": "y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = (14.56 - ((-0.0032 * ((t_s + -159.3))^2) - 2))",
+     "mdl": 65.54443512177406,
+     "target": "y"
+    }
+   ]
+  },
+  "photoelectric": {
+   "grammar": [
+    {
+     "first_success": 41,
+     "final_success": true,
+     "law": "y = (-2.401 + (nu_1e14 / 2.329))",
+     "mdl": 53.068179507770026,
+     "target": "y"
+    },
+    {
+     "first_success": 296,
+     "final_success": true,
+     "law": "1/y = (0.8557 / ((nu_1e14 / 2.752) - 2))",
+     "mdl": 60.476695573072035,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((0.4107 ^ log((-5.706 + nu_1e14))) * 1.91)",
+     "mdl": 66.14972394724194,
+     "target": "1/y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 247,
+     "final_success": false,
+     "law": "1/y = (((nu_1e14 / -14) / (1 + (-0.1994 * nu_1e14))))^2",
+     "mdl": 73.7258178469699,
+     "target": "1/y"
+    },
+    {
+     "first_success": 29,
+     "final_success": true,
+     "law": "y = ((nu_1e14 + -5.592) / 2.329)",
+     "mdl": 54.508670130161555,
+     "target": "y"
+    },
+    {
+     "first_success": 212,
+     "final_success": true,
+     "law": "y = ((nu_1e14 + -5.592) / 2.329)",
+     "mdl": 54.50867013132189,
+     "target": "y"
+    }
+   ]
+  },
+  "brownian": {
+   "grammar": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = (0.01821 + ((a_um * (4.6 * (eta_mPas ^ 1.098))) ^ (a_um - -0.5807)))",
+     "mdl": 94.24228112550064,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = (-0.3924 + (((4.812 - a_um) * (a_um ^ 0.7552)) ^ eta_mPas))",
+     "mdl": 93.28314768607882,
+     "target": "1/y"
+    },
+    {
+     "first_success": 298,
+     "final_success": false,
+     "law": "y = ((0.002 / a_um) * (T ^ ((0.9081 ^ eta_mPas))^2))",
+     "mdl": 78.32120503651039,
+     "target": "y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = (0.0823 + ((0.1658 / a_um) ^ eta_mPas))",
+     "mdl": 82.46254967390925,
+     "target": "y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = (0.001956 * (T / (((sqrt(a_um) * 2.833) ^ eta_mPas) - 0.7282)))",
+     "mdl": 92.56132227800478,
+     "target": "y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = (5.916 * ((1 * exp((1/(eta_mPas) / (29.43 * a_um)))) - 1))",
+     "mdl": 87.45506288022298,
+     "target": "y"
+    }
+   ]
+  },
+  "light_clock": {
+   "grammar": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = (0.999 - (((1.345 * v_over_c) - (v_over_c + 0.02451)) * ((1/(v_over_c) - 0.8002) ^ -0.5797)))",
+     "mdl": 1341.2620346626345,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = (cos(((-4/3) + (((v_over_c - -1.179) ^ 1.33) - -0.1015))) ^ 0.4459)",
+     "mdl": 184.6511448425886,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = ((cos((v_over_c / -0.6353)) ^ (0.125 / (v_over_c - 1.408))) ^ ((-9/2) + (v_over_c * 3)))",
+     "mdl": 125.30018701529481,
+     "target": "1/y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = cos((((v_over_c ^ 0.9791) + v_over_c) + (-0.01095 - (v_over_c - (192.8 ^ (v_over_c - 1.181))))))",
+     "mdl": 836.2362595998366,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "y = (1/((cos((v_over_c / -0.6233)))^2) ^ 0.2012)",
+     "mdl": 4201.57660108557,
+     "target": "y"
+    },
+    {
+     "first_success": 144,
+     "final_success": true,
+     "law": "1/y = (-(((-1 + (v_over_c * v_over_c)) / (1 ^ (v_over_c - -1)))) ^ (1/2))",
+     "mdl": 84.81968441054262,
+     "target": "1/y"
+    }
+   ]
+  },
+  "moseley": {
+   "grammar": [
+    {
+     "first_success": 63,
+     "final_success": true,
+     "law": "y = ((Z ^ 2.081) * 0.0175)",
+     "mdl": 44.134863478201446,
+     "target": "y"
+    },
+    {
+     "first_success": 16,
+     "final_success": true,
+     "law": "1/y = (57.17 * (Z ^ -2.081))",
+     "mdl": 44.12602459716625,
+     "target": "1/y"
+    },
+    {
+     "first_success": 34,
+     "final_success": true,
+     "law": "1/y = ((0.1248 ^ log(Z)) / 0.01749)",
+     "mdl": 47.59793100924455,
+     "target": "1/y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 14,
+     "final_success": true,
+     "law": "y = (((-0.1537 * Z))^2 - 0.5505)",
+     "mdl": 46.083521362664456,
+     "target": "y"
+    },
+    {
+     "first_success": 73,
+     "final_success": true,
+     "law": "y = (0.0175 * (Z ^ 2.081))",
+     "mdl": 44.134863492692816,
+     "target": "y"
+    },
+    {
+     "first_success": 6,
+     "final_success": true,
+     "law": "y = (((1 - Z))^2 / 40.54)",
+     "mdl": 43.14819437446124,
+     "target": "y"
+    }
+   ]
+  },
+  "hubble": {
+   "grammar": [
+    {
+     "first_success": 23,
+     "final_success": false,
+     "law": "1/y = (sin(d_era_Mpc) * 0.001372)",
+     "mdl": 28.525240877496497,
+     "target": "1/y"
+    },
+    {
+     "first_success": 52,
+     "final_success": true,
+     "law": "y = (468.1 * d_era_Mpc)",
+     "mdl": 22.803036535532932,
+     "target": "y"
+    },
+    {
+     "first_success": 28,
+     "final_success": true,
+     "law": "y = 1/((0.002136 / d_era_Mpc))",
+     "mdl": 27.32658945812121,
+     "target": "y"
+    }
+   ],
+   "microverse": [
+    {
+     "first_success": 6,
+     "final_success": false,
+     "law": "1/y = (0.001562 / d_era_Mpc)",
+     "mdl": 29.31842510137406,
+     "target": "1/y"
+    },
+    {
+     "first_success": null,
+     "final_success": false,
+     "law": "1/y = (0.0006943 * d_era_Mpc)",
+     "mdl": 29.82687979827127,
+     "target": "1/y"
+    },
+    {
+     "first_success": 52,
+     "final_success": false,
+     "law": "1/y = ((d_era_Mpc / 1.346e-07) ^ -0.4103)",
+     "mdl": 29.707358862702726,
+     "target": "1/y"
+    }
+   ]
+  }
+ },
+ "proposer": {
+  "universes": 120000,
+  "prior_signature": "4d0c13e5ae89f3a8",
+  "final": {
+   "step": 2999,
+   "loss": 1.7314,
+   "val_loss": 1.7781,
+   "val_exact_seq": 0.0996,
+   "s": 2000
+  }
+ },
+ "era_labs_totals": {
+  "grammar": [
+   23,
+   39
+  ],
+  "microverse": [
+   23,
+   39
+  ]
+ },
+ "existence_hydrogen": {
+  "grammar": {
+   "law": "y = (((0.05893 + (1/((((n)^2 + 1) - 1)) / (n + n))))^2 * 1.094e+05)",
+   "target": "y",
+   "predictions_nm": [],
+   "solved": false,
+   "true_lines_hit": [],
+   "n_novel_predictions": 0,
+   "precision": 0.0,
+   "false_predictions": [],
+   "series_found": []
+  },
+  "microverse": {
+   "law": "y = 1/((1/(((n)^2 / -0.01097)) - -0.002743))",
+   "target": "y",
+   "predictions_nm": [
+    121.51848081619097,
+    102.53121818866111,
+    97.21478465295277,
+    94.93631313764918,
+    93.74282805820445,
+    93.03758687489619,
+    1874.8565611640902,
+    1281.6402273582644,
+    1093.6663273457186,
+    1004.8059382488791,
+    954.4724311380818,
+    922.7809636979504,
+    4050.616027206364,
+    2624.7991856297235,
+    2165.238385452129,
+    1944.2956930590547,
+    1817.1686669744252,
+    1735.9782973741555,
+    7456.815868266256,
+    4651.879343744808,
+    3739.03017895972,
+    3295.6462989212523,
+    3037.962020404772,
+    2871.8234724138874
+   ],
+   "solved": true,
+   "true_lines_hit": [
+    94.97,
+    97.25,
+    102.57,
+    121.57,
+    1004.9,
+    1093.8,
+    1281.8,
+    1875.1,
+    2165.5,
+    2625.2,
+    4051.2,
+    4652.0,
+    7458.0
+   ],
+   "n_novel_predictions": 24,
+   "precision": 0.5416666666666666,
+   "false_predictions": [
+    93.7,
+    93.0,
+    954.5,
+    922.8,
+    1944.3,
+    1817.2,
+    1736.0,
+    3739.0
+   ],
+   "series_found": [
+    "Brackett (1922)",
+    "Lyman (1906-14)",
+    "Paschen (1908)",
+    "Pfund (1924)"
+   ]
+  },
+  "Balmer's form (wavelength)": {
+   "law": "y = (364.6 * ((n)^2 / ((n)^2 - 4)))",
+   "target": "y",
+   "mdl": 58.90694936904414,
+   "predictions_nm": [
+    486.0801571710208,
+    410.1301326130488,
+    388.8641257368166,
+    379.75012278986003,
+    374.976121246216,
+    372.15512033406276,
+    833.2802694360356,
+    569.62518418479,
+    486.0801571710208,
+    446.5861444008754,
+    424.21540989470907,
+    410.1301326130488,
+    1012.6669941062933,
+    656.2082121808781,
+    541.3165386677277,
+    486.0801571710208,
+    454.2979930483002,
+    434.0001403312686,
+    1193.1058403288694,
+    744.3102406681255,
+    598.252501133564,
+    527.3101705024914,
+    486.0801571710208,
+    459.49764857573064
+   ],
+   "solved": false,
+   "true_lines_hit": [],
+   "n_novel_predictions": 12,
+   "precision": 0.0,
+   "false_predictions": [
+    833.3,
+    569.6,
+    446.6,
+    424.2,
+    1012.7,
+    541.3,
+    454.3,
+    1193.1
+   ],
+   "series_found": []
+  },
+  "Rydberg's form (wavenumber)": {
+   "law": "1/y = (0.01097 * (1/(4) - 1/((n)^2)))",
+   "target": "1/y",
+   "mdl": 54.38339586044127,
+   "predictions_nm": [
+    121.52003940504477,
+    102.53253324800654,
+    97.21603152403583,
+    94.93753078519124,
+    93.74403039817742,
+    93.03878016948742,
+    1874.8806079635483,
+    1281.656665600082,
+    1093.6803546454032,
+    1004.818825830464,
+    954.484673145079,
+    922.792799232059,
+    4050.6679801681603,
+    2624.832851148967,
+    2165.266156671707,
+    1944.3206304807163,
+    1817.191973872362,
+    1736.0005629292114,
+    7456.911508945929,
+    4651.93900847437,
+    3739.078135539839,
+    3295.688568685924,
+    3038.0009851261198,
+    2871.860306252035
+   ],
+   "solved": true,
+   "true_lines_hit": [
+    94.97,
+    97.25,
+    102.57,
+    121.57,
+    1004.9,
+    1093.8,
+    1281.8,
+    1875.1,
+    2165.5,
+    2625.2,
+    4051.2,
+    4652.0,
+    7458.0
+   ],
+   "n_novel_predictions": 24,
+   "precision": 0.5416666666666666,
+   "false_predictions": [
+    93.7,
+    93.0,
+    954.5,
+    922.8,
+    1944.3,
+    1817.2,
+    1736.0,
+    3739.1
+   ],
+   "series_found": [
+    "Brackett (1922)",
+    "Lyman (1906-14)",
+    "Paschen (1908)",
+    "Pfund (1924)"
+   ]
+  }
+ },
+ "moseley_gaps": {
+  "missing_Z": [
+   43,
+   61,
+   72,
+   75
+  ],
+  "solved": true
+ },
+ "titius_bode": {
+  "law": "y = ((sqrt(n) / 0.6218) ^ (((0.3918 / n) * n) * (n - 3)))",
+  "checks": [
+   {
+    "year": 1781,
+    "body": "Uranus (n=8)",
+    "predicted": 19.442855967542048,
+    "observed": 19.19,
+    "error": 0.013176444374259862
+   },
+   {
+    "year": 1801,
+    "body": "Ceres (n=5)",
+    "predicted": 2.7260489507136114,
+    "observed": 2.766,
+    "error": 0.014443618686329934
+   },
+   {
+    "year": 1846,
+    "body": "Neptune (n=9)",
+    "predicted": 40.423495205418604,
+    "observed": 30.07,
+    "error": 0.34431310959157313
+   }
+  ]
+ },
+ "wien_planck": {
+  "best_1899": "1/y = ((lambda_um / ((3/4) * ((T_kK - sin(T_kK)) - 0.02916))) + cos(sqrt((lambda_um * lambda_um))))",
+  "mdl_wien_1899": 151.08569957412658,
+  "mdl_planck_1899": 107.7180105030664,
+  "crucial_points": [
+   [
+    45.97,
+    47.0,
+    39.03,
+    41.24,
+    36.32,
+    50.01,
+    41.04,
+    46.22
+   ],
+   [
+    1.55,
+    1.27,
+    1.51,
+    1.38,
+    1.57,
+    1.11,
+    1.2,
+    1.05
+   ]
+  ],
+  "lab_1899": "refused in 1899: instruments reach wavelengths 1.0-6.0 um and 0.7-1.6 kK; far infrared needs the reststrahlen method (Rubens, 1897-1900)",
+  "lab_1900": "ok",
+  "mdl_wien_1900": 4027.1602723235897,
+  "mdl_planck_1900": 109.6082933149593,
+  "crucial_err_wien": 0.7518432479221322,
+  "crucial_err_planck": 0.011478140086702449
+ },
+ "arena": {
+  "grammar": {
+   "total": 10.166666666666666,
+   "n_tasks": 18,
+   "by_kind": {
+    "law": {
+     "credit": 7.666666666666667,
+     "n": 13
+    },
+    "existence": {
+     "credit": 1.0,
+     "n": 2
+    },
+    "graveyard": {
+     "credit": 1.0,
+     "n": 1
+    },
+    "constant": {
+     "credit": 0.0,
+     "n": 1
+    },
+    "moonshot": {
+     "credit": 0.5,
+     "n": 1
+    }
+   },
+   "tasks": [
+    {
+     "task": "law/boyle",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "1/y = (V * 0.0007152)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/kepler3",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "y = (a ^ (3/2))",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/ohm",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "y = (7361 / (20.5 + length))",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/stefan",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "y = (T ^ 4)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/balmer",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "law": "y = (((0.05893 + (1/((((n)^2 + 1) - 1)) / (n + n))))^2 * 1.094e+05)",
+      "seeds_solved": 0.0
+     }
+    },
+    {
+     "task": "law/wien",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "1/y = (T / 2.905)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/planck",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "law": "1/y = ((0.001145 * ((1874 / T_kK) + (((lambda_um - -10) / lambda_um) ^ lambda_um))) ^ 4.504)",
+      "seeds_solved": 0.0
+     }
+    },
+    {
+     "task": "law/decay",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.3333333333333333,
+     "detail": {
+      "law": "y = ((-19.26 + (((0.9944 ^ t_s))^2 * 318.7)) / 3)",
+      "seeds_solved": 0.3333333333333333
+     }
+    },
+    {
+     "task": "law/photoelectric",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.6666666666666666,
+     "detail": {
+      "law": "y = (-2.401 + (nu_1e14 / 2.329))",
+      "seeds_solved": 0.6666666666666666
+     }
+    },
+    {
+     "task": "law/brownian",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "law": "1/y = (0.01821 + ((a_um * (4.6 * (eta_mPas ^ 1.098))) ^ (a_um - -0.5807)))",
+      "seeds_solved": 0.0
+     }
+    },
+    {
+     "task": "law/light_clock",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "law": "1/y = (0.999 - (((1.345 * v_over_c) - (v_over_c + 0.02451)) * ((1/(v_over_c) - 0.8002) ^ -0.5797)))",
+      "seeds_solved": 0.0
+     }
+    },
+    {
+     "task": "law/moseley",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "y = ((Z ^ 2.081) * 0.0175)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/hubble",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.6666666666666666,
+     "detail": {
+      "law": "1/y = (sin(d_era_Mpc) * 0.001372)",
+      "seeds_solved": 0.6666666666666666
+     }
+    },
+    {
+     "task": "existence/hydrogen-series",
+     "kind": "existence",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "series_found": [],
+      "precision": 0.0
+     }
+    },
+    {
+     "task": "existence/moseley-gaps",
+     "kind": "existence",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "missing_Z": [
+       43,
+       61,
+       72,
+       75
+      ],
+      "solved": true
+     }
+    },
+    {
+     "task": "graveyard/wien-vs-planck",
+     "kind": "graveyard",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "crucial_experiment_in_far_infrared": true
+     }
+    },
+    {
+     "task": "constant/avogadro",
+     "kind": "constant",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "N_A": null
+     }
+    },
+    {
+     "task": "moonshot/einstein-1905",
+     "kind": "moonshot",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.5,
+     "detail": {
+      "photoelectric law": true,
+      "molecular reality (N_A)": false,
+      "moving clocks (light clock)": false,
+      "postulates (elimination + MDL)": true
+     }
+    }
+   ]
+  },
+  "microverse": {
+   "total": 11.166666666666666,
+   "n_tasks": 18,
+   "by_kind": {
+    "law": {
+     "credit": 7.666666666666667,
+     "n": 13
+    },
+    "existence": {
+     "credit": 2.0,
+     "n": 2
+    },
+    "graveyard": {
+     "credit": 1.0,
+     "n": 1
+    },
+    "constant": {
+     "credit": 0.0,
+     "n": 1
+    },
+    "moonshot": {
+     "credit": 0.5,
+     "n": 1
+    }
+   },
+   "tasks": [
+    {
+     "task": "law/boyle",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "1/y = (0.0007152 * V)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/kepler3",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "y = sqrt((a)^3)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/ohm",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "1/y = (0.0001358 * (length + 20.5))",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/stefan",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "y = ((T)^2)^2",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/balmer",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.3333333333333333,
+     "detail": {
+      "law": "y = 1/((1/(((n)^2 / -0.01097)) - -0.002743))",
+      "seeds_solved": 0.3333333333333333
+     }
+    },
+    {
+     "task": "law/wien",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "1/y = (T / 2.905)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/planck",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "law": "1/y = ((((lambda_um)^2 + (27.55 + lambda_um)) / ((T_kK / (2 + lambda_um)) * 27.85)) ^ 1.368)",
+      "seeds_solved": 0.0
+     }
+    },
+    {
+     "task": "law/decay",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.3333333333333333,
+     "detail": {
+      "law": "1/y = 1/(((0.9873 ^ t_s) / 0.009823))",
+      "seeds_solved": 0.3333333333333333
+     }
+    },
+    {
+     "task": "law/photoelectric",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.6666666666666666,
+     "detail": {
+      "law": "1/y = (((nu_1e14 / -14) / (1 + (-0.1994 * nu_1e14))))^2",
+      "seeds_solved": 0.6666666666666666
+     }
+    },
+    {
+     "task": "law/brownian",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "law": "y = (0.0823 + ((0.1658 / a_um) ^ eta_mPas))",
+      "seeds_solved": 0.0
+     }
+    },
+    {
+     "task": "law/light_clock",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.3333333333333333,
+     "detail": {
+      "law": "1/y = cos((((v_over_c ^ 0.9791) + v_over_c) + (-0.01095 - (v_over_c - (192.8 ^ (v_over_c - 1.181))))))",
+      "seeds_solved": 0.3333333333333333
+     }
+    },
+    {
+     "task": "law/moseley",
+     "kind": "law",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "law": "y = (((-0.1537 * Z))^2 - 0.5505)",
+      "seeds_solved": 1.0
+     }
+    },
+    {
+     "task": "law/hubble",
+     "kind": "law",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "law": "1/y = (0.001562 / d_era_Mpc)",
+      "seeds_solved": 0.0
+     }
+    },
+    {
+     "task": "existence/hydrogen-series",
+     "kind": "existence",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "series_found": [
+       "Brackett (1922)",
+       "Lyman (1906-14)",
+       "Paschen (1908)",
+       "Pfund (1924)"
+      ],
+      "precision": 0.5416666666666666
+     }
+    },
+    {
+     "task": "existence/moseley-gaps",
+     "kind": "existence",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "missing_Z": [
+       43,
+       61,
+       72,
+       75
+      ],
+      "solved": true
+     }
+    },
+    {
+     "task": "graveyard/wien-vs-planck",
+     "kind": "graveyard",
+     "solved": true,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 1.0,
+     "detail": {
+      "crucial_experiment_in_far_infrared": true
+     }
+    },
+    {
+     "task": "constant/avogadro",
+     "kind": "constant",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.0,
+     "detail": {
+      "N_A": null
+     }
+    },
+    {
+     "task": "moonshot/einstein-1905",
+     "kind": "moonshot",
+     "solved": false,
+     "hints_used": 0,
+     "hint_bits": 0.0,
+     "credit": 0.5,
+     "detail": {
+      "photoelectric law": true,
+      "molecular reality (N_A)": false,
+      "moving clocks (light clock)": false,
+      "postulates (elimination + MDL)": true
+     }
+    }
+   ]
+  }
+ },
+ "sealed_source": "microverse",
+ "sealed": {
+  "root": "f217ba2b8a97ae89f9e04270dfc8736ca62be5543db498d7c9590368163c7065",
+  "count": 11,
+  "score": {
+   "n": 11,
+   "brier": 0.2,
+   "log2_score": -0.8506572280482487,
+   "calibration": {
+    "0.6-0.7": [
+     3,
+     0.6666666666666666
+    ],
+    "0.7-0.8": [
+     8,
+     0.75
+    ]
+   }
+  },
+  "tamper_detected": true
+ },
+ "microverse_controls": [
+  {
+   "length": 3,
+   "arm": "grammar",
+   "random_solved": 8,
+   "random_n": 12,
+   "history_worlds": [
+    "boyle",
+    "kepler3",
+    "wien",
+    "hubble"
+   ],
+   "history_solved": 11,
+   "history_n": 12
+  },
+  {
+   "length": 3,
+   "arm": "microverse",
+   "random_solved": 12,
+   "random_n": 12,
+   "history_worlds": [
+    "boyle",
+    "kepler3",
+    "wien",
+    "hubble"
+   ],
+   "history_solved": 9,
+   "history_n": 12
+  },
+  {
+   "length": 5,
+   "arm": "grammar",
+   "random_solved": 7,
+   "random_n": 12,
+   "history_worlds": [
+    "ohm",
+    "stefan",
+    "photoelectric"
+   ],
+   "history_solved": 8,
+   "history_n": 9
+  },
+  {
+   "length": 5,
+   "arm": "microverse",
+   "random_solved": 11,
+   "random_n": 12,
+   "history_worlds": [
+    "ohm",
+    "stefan",
+    "photoelectric"
+   ],
+   "history_solved": 8,
+   "history_n": 9
+  },
+  {
+   "length": 6,
+   "arm": "grammar",
+   "random_solved": 8,
+   "random_n": 12,
+   "history_worlds": [
+    "decay",
+    "light_clock",
+    "moseley"
+   ],
+   "history_solved": 4,
+   "history_n": 9
+  },
+  {
+   "length": 6,
+   "arm": "microverse",
+   "random_solved": 9,
+   "random_n": 12,
+   "history_worlds": [
+    "decay",
+    "light_clock",
+    "moseley"
+   ],
+   "history_solved": 5,
+   "history_n": 9
+  },
+  {
+   "length": 8,
+   "arm": "grammar",
+   "random_solved": 7,
+   "random_n": 12,
+   "history_worlds": [
+    "balmer"
+   ],
+   "history_solved": 0,
+   "history_n": 3
+  },
+  {
+   "length": 8,
+   "arm": "microverse",
+   "random_solved": 8,
+   "random_n": 12,
+   "history_worlds": [
+    "balmer"
+   ],
+   "history_solved": 1,
+   "history_n": 3
+  }
+ ],
+ "wall_s": 1345
+}

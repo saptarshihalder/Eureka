@@ -1,0 +1,155 @@
+{
+ "commitment": {
+  "root": "f217ba2b8a97ae89f9e04270dfc8736ca62be5543db498d7c9590368163c7065",
+  "count": 11,
+  "created_utc": "2026-12-15T10:16:43Z",
+  "scheme": "sha256-merkle-v1 (leaf=H(0x00|salt|json), node=H(0x01|l|r))"
+ },
+ "records": [
+  {
+   "claim": "A hydrogen line exists at 121.5 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 121.51848081619097
+   }
+  },
+  {
+   "claim": "A hydrogen line exists at 102.5 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 102.53121818866111
+   }
+  },
+  {
+   "claim": "A hydrogen line exists at 97.2 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 97.21478465295277
+   }
+  },
+  {
+   "claim": "A hydrogen line exists at 94.9 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 94.93631313764918
+   }
+  },
+  {
+   "claim": "A hydrogen line exists at 93.7 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 93.74282805820445
+   }
+  },
+  {
+   "claim": "A hydrogen line exists at 93.0 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 93.03758687489619
+   }
+  },
+  {
+   "claim": "A hydrogen line exists at 1874.9 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 1874.8565611640902
+   }
+  },
+  {
+   "claim": "A hydrogen line exists at 1281.6 nm",
+   "resolution": "observed within 0.3% by any later spectroscopist",
+   "resolve_by": "1930-01-01",
+   "probability": 0.7,
+   "model": "hindsight-demo@1885",
+   "model_taint": 1885.0,
+   "kind": "existence",
+   "payload": {
+    "lambda_nm": 1281.6402273582644
+   }
+  },
+  {
+   "claim": "The body at Titius-Bode position 'Uranus (n=8)' orbits at 19.44 AU",
+   "resolution": "within 5% of the measured mean distance",
+   "resolve_by": "1850-01-01",
+   "probability": 0.6,
+   "model": "hindsight-demo@1772",
+   "model_taint": 1772.0,
+   "kind": "quantity",
+   "payload": {
+    "a_AU": 19.442855967542048
+   }
+  },
+  {
+   "claim": "The body at Titius-Bode position 'Ceres (n=5)' orbits at 2.73 AU",
+   "resolution": "within 5% of the measured mean distance",
+   "resolve_by": "1850-01-01",
+   "probability": 0.6,
+   "model": "hindsight-demo@1772",
+   "model_taint": 1772.0,
+   "kind": "quantity",
+   "payload": {
+    "a_AU": 2.7260489507136114
+   }
+  },
+  {
+   "claim": "The body at Titius-Bode position 'Neptune (n=9)' orbits at 40.42 AU",
+   "resolution": "within 5% of the measured mean distance",
+   "resolve_by": "1850-01-01",
+   "probability": 0.6,
+   "model": "hindsight-demo@1772",
+   "model_taint": 1772.0,
+   "kind": "quantity",
+   "payload": {
+    "a_AU": 40.423495205418604
+   }
+  }
+ ],
+ "salts": [
+  "f1dcf6bcee94b9fa8af86cf87afd448658670cb01d7dc510008d9185a8de08ef",
+  "eda86083a663733d3c15bb5bce5c8fc3951ebefc94129601fc27558d1ef09e16",
+  "767c53e17ca2bd25377dcc076d0ae85c9a67670065c3d7d8dafdcb67ae150e2b",
+  "06b9a8fc09926ed3c9edd0065698424837bb78a97a87fa400eccf85f4875e273",
+  "c06ebe74d240cd0add91647aa4d0183212b11eb579f0d1f8434fc12288cf6d11",
+  "3d29837081e31588cd63ab2d333c72c1c8ee63fffd5db9f0624f9c6196a79e5f",
+  "b2d7d27d62397989bd2a896c9763952b9b615346987686e34946ba42e4899872",
+  "458ca028e702d51140f3793babf802621cc879821a9894a34ef7cde716b175aa",
+  "72d796a9586264195065e0200542d712cabb32a7c024b5217c449e2bba4b3ddf",
+  "d0e8bacf446c737db8fafd79a6157a701fec08f48e1a89e0695a5260a5de8103",
+  "951cb4e66cfe220509c0cd0e904ca9624b2218c2d49f512f245e7adca766c1dc"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "first": "runs/first_run/foresight_panel.json",
+ "second": "runs/demo/results.json",
+ "n_ideas": 15,
+ "raw": {
+  "spearman": 0.596,
+  "trend_rank_first": 1,
+  "trend_rank_second": 10
+ },
+ "structural": {
+  "spearman": 0.64,
+  "trend_rank_first": 13,
+  "trend_rank_second": 15
+ }
+}

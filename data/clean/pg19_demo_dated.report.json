@@ -1,0 +1,1756 @@
+{
+ "n_in": 465,
+ "accepted": 291,
+ "redated": 119,
+ "quarantined": 55,
+ "boilerplate_snippets": 2240,
+ "examples_redated": [
+  {
+   "doc": "pg45893",
+   "title": "William Gilbert, and Terrestial Magnetism in the Time of Queen Elizabeth A Disco",
+   "claimed": 1600,
+   "resolved": 1863,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "only eight months, dying November 30th, 1603.  Gilbert's monumen"
+  },
+  {
+   "doc": "pg2931",
+   "title": "Evidence as to Man's Place in Nature",
+   "claimed": 1625,
+   "resolved": 1863,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "S PLACE IN NATURE  By Thomas H. Huxley  1863  [entire page is il"
+  },
+  {
+   "doc": "pg26556",
+   "title": "Myths and Marvels of Astronomy",
+   "claimed": 1651,
+   "resolved": 1896,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "ND CO.   LONDON, NEW YORK, AND BOMBAY   1896    Printed by BALLA"
+  },
+  {
+   "doc": "pg28375",
+   "title": "Poems of Henry Vaughan, Silurist, Volume II",
+   "claimed": 1651,
+   "resolved": 1896,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "iquities has been invaluable.     July, 1896.                   "
+  },
+  {
+   "doc": "pg46036",
+   "title": "The sidereal messenger of Galileo Galilei",
+   "claimed": 1653,
+   "resolved": 1880,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": ""
+  },
+  {
+   "doc": "pg9847",
+   "title": "Bacon is Shake-Speare\r Together with a Reprint of Bacon's Promus of Formularies ",
+   "claimed": 1656,
+   "resolved": 1910,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "nt.\"            MARK TWAIN, b. 1835, d. 1910.  Samuel Langhorne "
+  },
+  {
+   "doc": "pg52442",
+   "title": "History of the Expedition Under the Command of Captains Lewis and Clark, Vol. 2.",
+   "claimed": 1656,
+   "resolved": 2000,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "s over to the Missouri       |   33  |  2000                    "
+  },
+  {
+   "doc": "pg8885",
+   "title": "The Works of Aphra Behn, Volume II",
+   "claimed": 1657,
+   "resolved": 1895,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "'.  p. 12, l. 10 reveng'd by penitence. 1724 misprints 'Patience"
+  },
+  {
+   "doc": "pg32986",
+   "title": "Thomas Stanley:  His Original Lyrics, Complete, In Their Collated Readings of 16",
+   "claimed": 1657,
+   "resolved": 1907,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "   L. I. GUINEY    J. R. TUTIN   HULL   1907    TO   C. N. G.   "
+  },
+  {
+   "doc": "pg42216",
+   "title": "On the History of Gunter's Scale and the Slide Rule During the Seventeenth Centu",
+   "claimed": 1658,
+   "resolved": 1920,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": " Cajori. Pp. 187-209.         February, 1920                    "
+  },
+  {
+   "doc": "pg4119",
+   "title": "Diary of Samuel Pepys \u2014 Volume 03: February 1659-1660",
+   "claimed": 1659,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "EBRUARY                                 1659-60  February 1st.  "
+  },
+  {
+   "doc": "pg4120",
+   "title": "Diary of Samuel Pepys \u2014 Volume 04: March/April 1659-1660",
+   "claimed": 1659,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "velyn, about the same date (August 9th, 1661), \"tried several   "
+  },
+  {
+   "doc": "pg4140",
+   "title": "Diary of Samuel Pepys \u2014 Volume 21: March/April 1662-63",
+   "claimed": 1662,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "& APRIL                                 1662-1663  March 1st (Lo"
+  },
+  {
+   "doc": "pg4156",
+   "title": "Diary of Samuel Pepys \u2014 Volume 35: May/June 1665",
+   "claimed": 1665,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": " he was commander the \"Happy Return\" in 1672.]  for which they a"
+  },
+  {
+   "doc": "pg4157",
+   "title": "Diary of Samuel Pepys \u2014 Volume 36: July 1665",
+   "claimed": 1665,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "in the fight with the Dutch,      June, 1666.--B.  See post, Jun"
+  },
+  {
+   "doc": "pg4159",
+   "title": "Diary of Samuel Pepys \u2014 Volume 38: September 1665",
+   "claimed": 1665,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "EMBER                                   1665  September 1st.  Up"
+  },
+  {
+   "doc": "pg4169",
+   "title": "Diary of Samuel Pepys \u2014 Volume 47: November 1666",
+   "claimed": 1666,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "EMBER                                   1666  November 1st.  Up,"
+  },
+  {
+   "doc": "pg4170",
+   "title": "Diary of Samuel Pepys \u2014 Volume 48: December 1666",
+   "claimed": 1666,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "EMBER                                   1666  December 1st.  Up,"
+  },
+  {
+   "doc": "pg57811",
+   "title": "A Character of the Province of Maryland\r Described in four distinct parts; also ",
+   "claimed": 1666,
+   "resolved": 1880,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": "  By GEORGE ALSOP.   1666.   Baltimore, 1880.   ALSOP\u2019S MARYLAND"
+  },
+  {
+   "doc": "pg4187",
+   "title": "Diary of Samuel Pepys \u2014 Volume 63: March 1667-68",
+   "claimed": 1667,
+   "resolved": 1853,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "   MARCH                                1667-1668  March 1st (Lo"
+  },
+  {
+   "doc": "pg989",
+   "title": "Theologico-Political Treatise \u2014 Part 1",
+   "claimed": 1670,
+   "resolved": 1868,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": ""
+  },
+  {
+   "doc": "pg45777",
+   "title": "The Works of Aphra Behn, Volume VI",
+   "claimed": 1671,
+   "resolved": 1915,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": ""
+  },
+  {
+   "doc": "pg1745",
+   "title": "The Poetical Works of John Milton",
+   "claimed": 1673,
+   "resolved": 1874,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": "       Golden Lion in Aldergate-street, 1674.  PARADISE LOST.  O"
+  },
+  {
+   "doc": "pg45741",
+   "title": "Smithsonian Institution - United States National Museum - Bulletin 249\r Contribu",
+   "claimed": 1673,
+   "resolved": 1968,
+   "why": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed"
+   ],
+   "tpq_context": ": BULLETIN 249    WASHINGTON, D.C.    1968]    MUSEUM OF HISTO"
+  },
+  {
+   "doc": "pg919",
+   "title": "Ethics \u2014 Part 1",
+   "claimed": 1677,
+   "resolved": 1868,
+   "why": [
+    "claimed_before_people_alive"
+   ],
+   "tpq_context": ""
+  }
+ ],
+ "examples_quarantined": [
+  {
+   "doc": "pg33093",
+   "title": "The Path-Way to Knowledg, Containing the First Principles of Geometrie",
+   "claimed": 1551,
+   "year": 1551,
+   "flags": [
+    "carbon_sounds_later",
+    "anachronistic_vocabulary",
+    "double_late_signal"
+   ]
+  },
+  {
+   "doc": "pg26752",
+   "title": "The Way To Geometry",
+   "claimed": 1636,
+   "year": 1636,
+   "flags": [
+    "has_translator",
+    "carbon_sounds_later",
+    "carbon_overwhelming"
+   ]
+  },
+  {
+   "doc": "pg6563",
+   "title": "The Blunderer",
+   "claimed": 1655,
+   "year": 1732,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg46775",
+   "title": "Tea Drinking in 18th-Century America: Its Etiquette and Equipage United States N",
+   "claimed": 1660,
+   "year": 1806,
+   "flags": [
+    "tpq_after_claimed",
+    "carbon_sounds_later",
+    "anachronistic_vocabulary",
+    "double_late_signal"
+   ]
+  },
+  {
+   "doc": "pg16780",
+   "title": "The Declaration of Independence of The United States of America",
+   "claimed": 1678,
+   "year": 2005,
+   "flags": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg31463",
+   "title": "The Orphan; Or, The Unhappy Marriage.  A Tragedy, in Five Acts",
+   "claimed": 1680,
+   "year": 1815,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg40339",
+   "title": "Selections from the Observator (1681-1687)",
+   "claimed": 1681,
+   "year": 1970,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg30934",
+   "title": "Venice Preserved: A Tragedy",
+   "claimed": 1682,
+   "year": 1817,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg41076",
+   "title": "Poems (1686)",
+   "claimed": 1685,
+   "year": 1967,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg19217",
+   "title": "The History of England in Three Volumes, Vol.II.\r Continued from the Reign of Wi",
+   "claimed": 1688,
+   "year": 1860,
+   "flags": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg49323",
+   "title": "A Satyr Against Hypocrites",
+   "claimed": 1689,
+   "year": 1953,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg29684",
+   "title": "Prefaces to Terence's Comedies and Plautus's Comedies (1694)",
+   "claimed": 1713,
+   "year": 1968,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg57260",
+   "title": "The Fable of the Bees; Or, Private Vices, Public Benefits",
+   "claimed": 1714,
+   "year": 1806,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg36137",
+   "title": "The Preface to the Aeneis of Virgil (1718)",
+   "claimed": 1720,
+   "year": 1982,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg40580",
+   "title": "A general history of the pyrates",
+   "claimed": 1724,
+   "year": 2000,
+   "flags": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg53083",
+   "title": "The Antiquities of Constantinople With a Description of Its Situation, the Conve",
+   "claimed": 1729,
+   "year": 1729,
+   "flags": [
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg28558",
+   "title": "The Ancient History of the Egyptians, Carthaginians, Assyrians, Babylonians, Med",
+   "claimed": 1730,
+   "year": 1920,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg29879",
+   "title": "The Poetical Works of William Collins; With a Memoir",
+   "claimed": 1739,
+   "year": 1865,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg10804",
+   "title": "The Fortunate Foundlings\r Being the Genuine History of Colonel M\u2014\u2014Rs, and His Si",
+   "claimed": 1744,
+   "year": 2000,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg29964",
+   "title": "Clarissa",
+   "claimed": 1751,
+   "year": 1964,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg21759",
+   "title": "Kate Coventry: An Autobiography",
+   "claimed": 1759,
+   "year": 1909,
+   "flags": [
+    "claimed_before_people_alive",
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg36234",
+   "title": "The Stolen Heiress; or, The Salamanca Doctor Outplotted. A Comedy",
+   "claimed": 1761,
+   "year": 1761,
+   "flags": [
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg38931",
+   "title": "The Perjur'd Husband; or, The Adventures of Venice. A Tragedy",
+   "claimed": 1761,
+   "year": 1761,
+   "flags": [
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg2311",
+   "title": "Travels through France and Italy",
+   "claimed": 1766,
+   "year": 1907,
+   "flags": [
+    "tpq_after_claimed",
+    "text_postdates_people"
+   ]
+  },
+  {
+   "doc": "pg51113",
+   "title": "Plays, written by Sir John Vanbrugh, volume the first",
+   "claimed": 1776,
+   "year": 1776,
+   "flags": [
+    "text_postdates_people"
+   ]
+  }
+ ],
+ "examples_boilerplate": [
+  "pg33093: End of Project Gutenberg's The Path-Way to Knowledg, by Robert Record\n\n***",
+  "pg45893: End of the Project Gutenberg EBook of William Gilbert, and Terrestial\nMagnetism in the Time of Queen",
+  "pg2931: End of the Project Gutenberg EBook of Evidence as to Man's Place in Nature, by \nThomas H. Huxley\n\n**",
+  "pg26752: End of the Project Gutenberg EBook of The Way To Geometry, by Peter Ramus\n\n***",
+  "pg47365: End of Project Gutenberg's A Discovrse of Fire and Salt, by Blaise de Vigen\u00e8re\n\n***",
+  "pg27074: End of the Project Gutenberg EBook of The Jealousy of le Barbouille, by\nJean Baptiste Poquelin de Mo",
+  "pg3845: End of the Project Gutenberg EBook of Memoirs Of Jean Francois Paul De\nGondi, Cardinal De Retz, Volu",
+  "pg26556: End of the Project Gutenberg EBook of Myths and Marvels of Astronomy, by\nRichard A. Proctor\n\n***",
+  "pg28375: E-text prepared by Susan Skinner, David Cortesi, and the Project Gutenberg\nOnline Distributed Proofr",
+  "pg46036: End of the Project Gutenberg EBook of The Sidereal Messenger of Galileo\nGalilei, by Galileo Galilei ",
+  "pg6563: End of the Project Gutenberg EBook of The Blunderer, by Moliere\n\n***",
+  "pg9847: End of the Project Gutenberg EBook of Bacon is Shake-Speare, by\nSir Edwin Durning-Lawrence\n\n***"
+ ],
+ "carbon_cv_mae": 37.5161207102037,
+ "carbon_chunk_mae": 40.87360435270152,
+ "carbon_flags": [
+  {
+   "doc": "pg33093",
+   "title": "The Path-Way to Knowledg, Containing the First Principles of Geometrie",
+   "year": 1551,
+   "carbon": 1843,
+   "z": 3.3
+  },
+  {
+   "doc": "pg26752",
+   "title": "The Way To Geometry",
+   "year": 1636,
+   "carbon": 1912,
+   "z": 4.6
+  },
+  {
+   "doc": "pg46775",
+   "title": "Tea Drinking in 18th-Century America: Its Etiquette and Equipage Unite",
+   "year": 1806,
+   "carbon": 1906,
+   "z": 2.4
+  }
+ ],
+ "chunk_flags": [
+  {
+   "doc": "pg49791",
+   "title": "Miscellanea Curiosa, Vol. 1\r Containing a collecti",
+   "year": 1723,
+   "chunk_sounds_like": 1900,
+   "snippet": "+------------+-----------+-------+------------  Copenhagen                |  12  53 E  |  55  41 N |  1649 |  "
+  },
+  {
+   "doc": "pg34821",
+   "title": "The Scribleriad, and The Difference Between Verbal",
+   "year": 1967,
+   "chunk_sounds_like": 1952,
+   "snippet": " versarentur, ipse a Palatio non discedebat. Assentatores detestabatur, quum ipse Reginas coleret & libertos, "
+  },
+  {
+   "doc": "pg45794",
+   "title": "A Select Collection of Old English Plays, Volume 0",
+   "year": 1849,
+   "chunk_sounds_like": 1923,
+   "snippet": "ronounced. See several instances in Mr Steevens's note on the \"Comedy of Errors,\" iv. 2. Again, in Churchyard'"
+  },
+  {
+   "doc": "pg31242",
+   "title": "Critical Remarks on Sir Charles Grandison, Clariss",
+   "year": 1950,
+   "chunk_sounds_like": 1931,
+   "snippet": "ity of Michigan   EDWARD NILES HOOKER, University of California, Los Angeles   H. T. SWEDENBERG, JR., Universi"
+  },
+  {
+   "doc": "pg31763",
+   "title": "Irish Fairy Tales",
+   "year": 1892,
+   "chunk_sounds_like": 1979,
+   "snippet": "by      an exquisite literary style.\"--Methodist Times.         *       *       *       *       *  Small crown"
+  },
+  {
+   "doc": "pg54300",
+   "title": "Marks' first lessons in geometry\r In two parts. Ob",
+   "year": 1869,
+   "chunk_sounds_like": 1905,
+   "snippet": "that any ordinary child, five years of age, can deduce the conclusion of a syllogism if it understands the ter"
+  }
+ ],
+ "anachronism_flags": [
+  {
+   "doc": "pg33093",
+   "title": "The Path-Way to Knowledg, Containing the First Principles of Geometrie",
+   "year": 1551,
+   "words": [
+    "cornered(1896)",
+    "filed(1790)",
+    "twine(1777)",
+    "secrete(1773)",
+    "initial(1772)",
+    "anomalies(1772)",
+    "consecutive(1750)",
+    "howe(1728)"
+   ]
+  },
+  {
+   "doc": "pg47365",
+   "title": "A Discovrse of Fire and Salt\r Discovering Many Secret Mysteries as wel",
+   "year": 1649,
+   "words": [
+    "persistent(1845)",
+    "pythagoreans(1830)",
+    "vesta(1826)",
+    "extermination(1825)",
+    "denis(1807)",
+    "contrariwise(1807)",
+    "romanes(1807)",
+    "odor(1807)"
+   ]
+  },
+  {
+   "doc": "pg27074",
+   "title": "The Jealousy of le Barbouill\u00e9 (La Jalousie du Barbouill\u00e9)",
+   "year": 1650,
+   "words": [
+    "presupposes(1840)",
+    "bursting(1728)",
+    "museum(1720)",
+    "opulent(1704)",
+    "monde(1700)",
+    "exit(1697)",
+    "bonnet(1691)",
+    "drunkard(1690)"
+   ]
+  },
+  {
+   "doc": "pg3845",
+   "title": "Memoirs of Jean Fran\u00e7ois Paul de Gondi, Cardinal de Retz \u2014 Volume 4",
+   "year": 1651,
+   "words": [
+    "bordeaux(1807)",
+    "acclamations(1739)",
+    "hotel(1739)",
+    "precedence(1739)",
+    "head-dress(1739)",
+    "madame(1739)",
+    "louvre(1739)",
+    "amused(1739)"
+   ]
+  },
+  {
+   "doc": "pg46775",
+   "title": "Tea Drinking in 18th-Century America: Its Etiquette and Equipage Unite",
+   "year": 1806,
+   "words": [
+    "eighteenth-century(1896)",
+    "nearby(1888)",
+    "storage(1879)",
+    "photo(1875)",
+    "basic(1872)",
+    "sociability(1871)",
+    "superscripted(1869)",
+    "chicago(1869)"
+   ]
+  },
+  {
+   "doc": "pg22914",
+   "title": "The Sceptical Chymist or Chymico-Physical Doubts & Paradoxes, Touching",
+   "year": 1661,
+   "words": [
+    "dissociate(1869)",
+    "origination(1844)",
+    "concede(1820)",
+    "cucumbers(1807)",
+    "formative(1807)",
+    "ternary(1790)",
+    "eadem(1790)",
+    "froze(1778)"
+   ]
+  },
+  {
+   "doc": "pg37729",
+   "title": "A Discourse Presented to the Most Serene Don Cosimo II., Great Duke of",
+   "year": 1663,
+   "words": [
+    "submerge(1857)",
+    "submerged(1797)",
+    "impulsion(1797)",
+    "infusing(1790)",
+    "profundity(1783)",
+    "contrasts(1776)",
+    "lightness(1772)",
+    "expatiated(1748)"
+   ]
+  },
+  {
+   "doc": "pg14504",
+   "title": "Experiments and Considerations Touching Colours (1664)",
+   "year": 1664,
+   "words": [
+    "radium(1903)",
+    "zeta(1880)",
+    "inconspicuous(1848)",
+    "juxtaposition(1840)",
+    "shuffling(1831)",
+    "gamma(1827)",
+    "granules(1825)",
+    "snow-white(1825)"
+   ]
+  },
+  {
+   "doc": "pg58404",
+   "title": "Grounds of Natural Philosophy: Divided into Thirteen Parts\r The Second",
+   "year": 1668,
+   "words": [
+    "sympathetically(1874)",
+    "restorations(1859)",
+    "droughts(1825)",
+    "thawing(1806)",
+    "pierces(1797)",
+    "metamorphoses(1778)",
+    "remembrances(1778)",
+    "rocky(1777)"
+   ]
+  },
+  {
+   "doc": "pg54001",
+   "title": "Il nipotismo di Roma, or, The History of the Popes Nephews\r from the t",
+   "year": 1669,
+   "words": [
+    "meldola(1874)",
+    "gustave(1871)",
+    "jules(1861)",
+    "europa(1854)",
+    "papal(1827)",
+    "grandchild(1827)",
+    "perpetuation(1826)",
+    "nicolas(1807)"
+   ]
+  },
+  {
+   "doc": "pg58",
+   "title": "Paradise Regained",
+   "year": 1671,
+   "words": [
+    "titled(1806)",
+    "circling(1797)",
+    "dusk(1785)",
+    "flowery(1785)",
+    "bide(1783)",
+    "deem(1776)",
+    "dismay(1766)",
+    "harbinger(1750)"
+   ]
+  },
+  {
+   "doc": "pg26340",
+   "title": "Of Natural and Supernatural Things\r Also of the first Tincture, Root, ",
+   "year": 1671,
+   "words": [
+    "speckled(1806)",
+    "pisces(1796)",
+    "redder(1777)",
+    "expels(1773)",
+    "manual(1766)",
+    "internally(1766)",
+    "externally(1750)",
+    "midsummer(1747)"
+   ]
+  },
+  {
+   "doc": "pg9070",
+   "title": "The Imaginary Invalid",
+   "year": 1673,
+   "words": [
+    "anyhow(1845)",
+    "francs(1807)",
+    "doesn't(1807)",
+    "pillows(1807)",
+    "corpore(1807)",
+    "joking(1798)",
+    "dysentery(1775)",
+    "mille(1774)"
+   ]
+  },
+  {
+   "doc": "pg52494",
+   "title": "The English Rogue: Continued in the Life of Meriton Latroon, and Other",
+   "year": 1674,
+   "words": [
+    "roared(1815)",
+    "jumped(1806)",
+    "spits(1806)",
+    "undiscovered(1797)",
+    "insatiate(1796)",
+    "digits(1796)",
+    "pouch(1789)",
+    "cheerily(1787)"
+   ]
+  },
+  {
+   "doc": "pg47509",
+   "title": "An Essay to the Restoring of our Decayed Trade. Wherein is Described, ",
+   "year": 1678,
+   "words": [
+    "farming(1798)",
+    "occupation(1778)",
+    "shipped(1777)",
+    "training(1772)",
+    "drapery(1749)",
+    "staple(1739)",
+    "discoverers(1728)",
+    "treble(1723)"
+   ]
+  },
+  {
+   "doc": "pg851",
+   "title": "Narrative of the Captivity and Restoration of Mrs. Mary Rowlandson",
+   "year": 1682,
+   "words": [
+    "rhode(1800)",
+    "swamp(1785)",
+    "three-quarters(1777)",
+    "necklaces(1777)",
+    "acorns(1776)",
+    "bracelets(1774)",
+    "spoonful(1766)",
+    "knitting(1751)"
+   ]
+  },
+  {
+   "doc": "pg6740",
+   "title": "Don Garcia of Navarre; Or, the Jealous Prince. A Heroic Comedy in Five",
+   "year": 1682,
+   "words": [
+    "outbursts(1861)",
+    "thunderbolts(1825)",
+    "thunderbolt(1817)",
+    "leon(1797)",
+    "forestalled(1783)",
+    "eliza(1778)",
+    "well-founded(1777)",
+    "gleam(1776)"
+   ]
+  },
+  {
+   "doc": "pg10615",
+   "title": "An Essay Concerning Humane Understanding, Volume 1\r MDCXC, Based on th",
+   "year": 1690,
+   "words": [
+    "vitally(1854)",
+    "correlative(1851)",
+    "co-exist(1844)",
+    "pascal(1830)",
+    "sixty-nine(1826)",
+    "protrusion(1820)",
+    "subtraction(1817)",
+    "units(1807)"
+   ]
+  },
+  {
+   "doc": "pg28957",
+   "title": "The Acts of the General Assemblies of the Church of Scotland",
+   "year": 1691,
+   "words": [
+    "compt(1871)",
+    "helpers(1863)",
+    "relevant(1857)",
+    "rosse(1845)",
+    "jameson(1844)",
+    "lacking(1831)",
+    "brodie(1831)",
+    "ferguson(1827)"
+   ]
+  },
+  {
+   "doc": "pg36841",
+   "title": "Mundus Foppensis: The Fop Display'd",
+   "year": 1691,
+   "words": [
+    "gallic(1785)",
+    "snake(1739)",
+    "helmet(1728)",
+    "harrow(1722)",
+    "harris(1720)",
+    "barber(1720)"
+   ]
+  },
+  {
+   "doc": "pg54984",
+   "title": "A serious proposal to the Ladies, for the advancement of their true an",
+   "year": 1697,
+   "words": [
+    "dogmatically(1824)",
+    "purify(1777)",
+    "instructors(1776)",
+    "endow(1773)",
+    "rivalling(1772)",
+    "seduction(1750)",
+    "habituated(1749)",
+    "confuse(1749)"
+   ]
+  },
+  {
+   "doc": "pg44645",
+   "title": "A Short View of the Immorality, and Profaneness of the English Stage\r ",
+   "year": 1698,
+   "words": [
+    "theodosia(1897)",
+    "horace's(1896)",
+    "hades(1878)",
+    "nombre(1875)",
+    "ceux(1856)",
+    "batch(1831)",
+    "institut(1827)",
+    "lorenzo(1809)"
+   ]
+  },
+  {
+   "doc": "pg2062",
+   "title": "All for Love; Or, The World Well Lost: A Tragedy",
+   "year": 1700,
+   "words": [
+    "choke(1775)",
+    "breathless(1751)",
+    "withdraws(1748)",
+    "poorly(1748)",
+    "me--(1748)",
+    "foremost(1747)",
+    "clasp(1746)",
+    "cleopatra(1739)"
+   ]
+  },
+  {
+   "doc": "pg32419",
+   "title": "The Constant Couple; Or, A Trip to the Jubilee: A Comedy, in Five Acts",
+   "year": 1700,
+   "words": [
+    "biographers(1806)",
+    "senior(1789)",
+    "balmy(1785)",
+    "trip(1748)",
+    "passport(1748)",
+    "packet(1748)",
+    "scrapes(1748)",
+    "balcony(1739)"
+   ]
+  },
+  {
+   "doc": "pg35961",
+   "title": "The Inconstant",
+   "year": 1702,
+   "words": [
+    "old-fashioned(1776)",
+    "toilet(1766)",
+    "bashful(1748)",
+    "dancer(1739)",
+    "swinging(1728)",
+    "plump(1723)"
+   ]
+  },
+  {
+   "doc": "pg42234",
+   "title": "The Storm\r or, a Collection of the most Remarkable Casualties and Disa",
+   "year": 1704,
+   "words": [
+    "peckham(1905)",
+    "tiled(1877)",
+    "arundel(1868)",
+    "chancel(1853)",
+    "bridgewater(1826)",
+    "guernsey(1825)",
+    "falmouth(1824)",
+    "southampton(1807)"
+   ]
+  },
+  {
+   "doc": "pg4724",
+   "title": "Three Dialogues Between Hylas and Philonous in Opposition to Sceptics ",
+   "year": 1713,
+   "words": [
+    "materialism(1825)",
+    "entity(1807)",
+    "actuality(1807)",
+    "materialist(1796)",
+    "hypothetical(1790)",
+    "morning's(1787)",
+    "efficiency(1783)",
+    "inert(1773)"
+   ]
+  },
+  {
+   "doc": "pg7409",
+   "title": "An Essay on Criticism",
+   "year": 1739,
+   "words": [
+    "zeus(1825)",
+    "vandals(1807)",
+    "offense(1800)",
+    "rhymes(1796)",
+    "cobwebs(1785)",
+    "zephyr(1778)",
+    "alludes(1776)"
+   ]
+  },
+  {
+   "doc": "pg37047",
+   "title": "The history of the life and adventures of Mr. Duncan Campbell",
+   "year": 1720,
+   "words": [
+    "tickles(1876)",
+    "aubrey(1871)",
+    "mainland(1845)",
+    "hampton(1845)",
+    "clyde(1844)",
+    "speculated(1830)",
+    "espied(1807)",
+    "clarendon(1807)"
+   ]
+  },
+  {
+   "doc": "pg376",
+   "title": "A Journal of the Plague Year\r Being Observations or Memorials of the M",
+   "year": 1722,
+   "words": [
+    "churchwardens(1885)",
+    "else's(1877)",
+    "everybody's(1862)",
+    "thus--(1856)",
+    "half-an-hour(1845)",
+    "locking(1814)",
+    "sank(1807)",
+    "upstairs(1807)"
+   ]
+  },
+  {
+   "doc": "pg49791",
+   "title": "Miscellanea Curiosa, Vol. 1\r Containing a collection of some of the pr",
+   "year": 1723,
+   "words": [
+    "plowing(1898)",
+    "eastwards(1859)",
+    "aspera(1854)",
+    "crises(1844)",
+    "deflected(1833)",
+    "deflection(1830)",
+    "apogee(1830)",
+    "increments(1830)"
+   ]
+  },
+  {
+   "doc": "pg53161",
+   "title": "A View of Sir Isaac Newton's Philosophy",
+   "year": 1728,
+   "words": [
+    "newnham(1909)",
+    "pratt(1873)",
+    "frankland(1871)",
+    "bradshaw(1870)",
+    "huxley(1859)",
+    "newt(1856)",
+    "browning(1853)",
+    "milner(1848)"
+   ]
+  },
+  {
+   "doc": "pg33504",
+   "title": "Opticks",
+   "year": 1730,
+   "words": [
+    "terminus(1848)",
+    "halos(1840)",
+    "breadths(1797)",
+    "penumbra(1796)",
+    "peacock's(1796)",
+    "verging(1790)",
+    "scratches(1790)",
+    "assimilate(1785)"
+   ]
+  },
+  {
+   "doc": "pg44019",
+   "title": "A Course of Mechanical, Magnetical, Optical, Hydrostatical and Pneumat",
+   "year": 1731,
+   "words": [
+    "convolution(1873)",
+    "diagonal(1807)",
+    "oscillations(1803)",
+    "condenser(1794)",
+    "camera(1790)",
+    "gage(1790)",
+    "groove(1777)",
+    "bucket(1777)"
+   ]
+  },
+  {
+   "doc": "pg38495",
+   "title": "The Memoirs of Charles-Lewis, Baron de Pollnitz, Volume I\r Being the O",
+   "year": 1739,
+   "words": [
+    "augusta(1864)",
+    "belgium(1852)",
+    "vice-chancellor(1833)",
+    "styria(1830)",
+    "lutheran(1830)",
+    "heidelberg(1827)",
+    "asparagus(1825)",
+    "teutonic(1825)"
+   ]
+  },
+  {
+   "doc": "pg11253",
+   "title": "The Life of Col. James Gardiner Who Was Slain at the Battle of Preston",
+   "year": 1746,
+   "words": [
+    "devotional(1798)",
+    "diary(1796)",
+    "rapturous(1785)",
+    "fragrance(1785)",
+    "phenomenon(1775)",
+    "awakening(1772)"
+   ]
+  },
+  {
+   "doc": "pg46168",
+   "title": "Experiments and Observations Tending to Illustrate the Nature and Prop",
+   "year": 1746,
+   "words": [
+    "polarity(1794)",
+    "pencils(1794)",
+    "mucilage(1777)",
+    "phlogiston(1775)",
+    "inflammability(1775)",
+    "chemical(1773)",
+    "camphor(1773)"
+   ]
+  },
+  {
+   "doc": "pg35719",
+   "title": "The History of the Five Indian Nations of Canada\r Which are dependent ",
+   "year": 1747,
+   "words": [
+    "montreal(1856)",
+    "underground(1807)",
+    "baltimore(1806)",
+    "illinois(1806)",
+    "prairie(1806)",
+    "sallied(1806)",
+    "erie(1796)",
+    "battalions(1796)"
+   ]
+  },
+  {
+   "doc": "pg9798",
+   "title": "Clarissa Harlowe; or the history of a young lady \u2014 Volume 2",
+   "year": 1748,
+   "words": [
+    "hervey's(1910)",
+    "likened(1827)",
+    "jenny(1815)",
+    "listener(1809)",
+    "resumption(1807)",
+    "accuses(1806)",
+    "good-humoured(1806)",
+    "implement(1806)"
+   ]
+  },
+  {
+   "doc": "pg11889",
+   "title": "Clarissa Harlowe; or the history of a young lady \u2014 Volume 7",
+   "year": 1748,
+   "words": [
+    "lxxii(1900)",
+    "confoundedly(1884)",
+    "imprecation(1877)",
+    "lowness(1823)",
+    "polly(1815)",
+    "stroked(1807)",
+    "controvert(1807)",
+    "prostration(1806)"
+   ]
+  },
+  {
+   "doc": "pg3354",
+   "title": "Letters to His Son, 1750\r On the Fine Art of Becoming a Man of the Wor",
+   "year": 1750,
+   "words": [
+    "decipher(1841)",
+    "dante(1824)",
+    "eras(1820)",
+    "five-and-twenty(1798)",
+    "proscribed(1798)",
+    "inferiority(1798)",
+    "endeavoring(1796)",
+    "schoolboy(1796)"
+   ]
+  },
+  {
+   "doc": "pg45515",
+   "title": "Experiments and Observations on Electricity Made at Philadelphia in Am",
+   "year": 1751,
+   "words": [
+    "coalescing(1806)",
+    "expanding(1798)",
+    "equilateral(1797)",
+    "philadelphia(1790)",
+    "strips(1790)",
+    "loop(1785)",
+    "fused(1777)",
+    "coating(1777)"
+   ]
+  },
+  {
+   "doc": "pg2116",
+   "title": "History of Friedrich II of Prussia \u2014 Volume 16",
+   "year": 1807,
+   "words": [
+    "poesies(1897)",
+    "shah(1885)",
+    "crockery(1885)",
+    "semitic(1874)",
+    "experts(1874)",
+    "outspoken(1871)",
+    "industries(1862)",
+    "deciphering(1862)"
+   ]
+  },
+  {
+   "doc": "pg2117",
+   "title": "History of Friedrich II of Prussia \u2014 Volume 17",
+   "year": 1807,
+   "words": [
+    "gesammelte(1897)",
+    "aeons(1877)",
+    "nachrichten(1862)",
+    "franz(1862)",
+    "moritz(1862)",
+    "complexities(1862)",
+    "tourist(1862)",
+    "tornado(1856)"
+   ]
+  },
+  {
+   "doc": "pg41760",
+   "title": "The Poetical Works of James Beattie",
+   "year": 1796,
+   "words": [
+    "hesper(1896)",
+    "theism(1862)",
+    "argo(1861)",
+    "forbes's(1856)",
+    "twines(1849)",
+    "browsing(1845)",
+    "harvard(1826)",
+    "dartmouth(1825)"
+   ]
+  },
+  {
+   "doc": "pg2667",
+   "title": "The Vicar of Wakefield",
+   "year": 1766,
+   "words": [
+    "unending(1888)",
+    "ocellus(1871)",
+    "primaeval(1856)",
+    "cosmogony(1844)",
+    "trotted(1806)",
+    "honeysuckle(1806)",
+    "blackbirds(1806)",
+    "rims(1806)"
+   ]
+  },
+  {
+   "doc": "pg24643",
+   "title": "A Treatise on the Art of Dancing",
+   "year": 1772,
+   "words": [
+    "testa(1851)",
+    "orchestra(1845)",
+    "accompaniments(1820)",
+    "grouping(1807)",
+    "athletic(1806)",
+    "caricature(1806)",
+    "twirling(1806)",
+    "spartan(1806)"
+   ]
+  },
+  {
+   "doc": "pg29734",
+   "title": "Experiments and Observations on Different Kinds of Air",
+   "year": 1775,
+   "words": [
+    "unbound(1871)",
+    "statical(1830)",
+    "dozing(1824)",
+    "tonic(1817)",
+    "mitigated(1809)",
+    "generating(1807)",
+    "vibratory(1807)",
+    "maximum(1803)"
+   ]
+  },
+  {
+   "doc": "pg46143",
+   "title": "Experiments and Observations on the Following Subjects\r 1. On the prep",
+   "year": 1773,
+   "words": [
+    "dentition(1857)",
+    "experimentalist(1830)",
+    "comp(1826)",
+    "spasmodic(1821)",
+    "bittern(1815)",
+    "testaceous(1797)"
+   ]
+  },
+  {
+   "doc": "pg57987",
+   "title": "The Present State of the British Interest in India\r With a Plan for Es",
+   "year": 1773,
+   "words": [
+    "uninfluenced(1831)",
+    "drawback(1825)",
+    "calcutta(1807)",
+    "investment(1807)",
+    "finance(1807)",
+    "docks(1807)",
+    "institute(1803)",
+    "predatory(1796)"
+   ]
+  },
+  {
+   "doc": "pg35433",
+   "title": "Observations on Mount Vesuvius, Mount Etna, and Other Volcanos",
+   "year": 1774,
+   "words": [
+    "catania(1859)",
+    "disgorged(1856)",
+    "erupted(1845)",
+    "craters(1831)",
+    "toledo(1809)",
+    "pompeii(1807)",
+    "messina(1807)",
+    "marco(1807)"
+   ]
+  },
+  {
+   "doc": "pg9776",
+   "title": "Cicero's Brutus or History of Famous Orators; also His Orator, or Acco",
+   "year": 1776,
+   "words": [
+    "brilliance(1845)",
+    "amplification(1831)",
+    "princeps(1827)",
+    "rufus(1807)",
+    "aurelius(1807)",
+    "peripatetic(1806)",
+    "rhodes(1797)"
+   ]
+  },
+  {
+   "doc": "pg15869",
+   "title": "A Voyage Towards the South Pole and Round the World Volume 2",
+   "year": 1777,
+   "words": [
+    "trend(1857)",
+    "dutton(1856)",
+    "pico(1856)",
+    "fuego(1845)",
+    "islets(1845)",
+    "sand-banks(1845)",
+    "paddled(1845)",
+    "hummocks(1845)"
+   ]
+  },
+  {
+   "doc": "pg46998",
+   "title": "Elements of the Theory and Practice of Chymistry, 5th ed.",
+   "year": 1777,
+   "words": [
+    "needle-like(1854)",
+    "apices(1851)",
+    "resuscitated(1844)",
+    "rhomboidal(1831)",
+    "tissues(1831)",
+    "crystallizing(1825)",
+    "semi-transparent(1825)",
+    "slag(1825)"
+   ]
+  },
+  {
+   "doc": "pg43743",
+   "title": "Munster Village",
+   "year": 1778,
+   "words": [
+    "finlay(1906)",
+    "lee's(1862)",
+    "faustus(1849)",
+    "trop(1827)",
+    "julia(1815)",
+    "remonstrated(1809)",
+    "depicted(1806)"
+   ]
+  },
+  {
+   "doc": "pg10597",
+   "title": "Four Early Pamphlets",
+   "year": 1783,
+   "words": [
+    "unpopular(1824)",
+    "reviewers(1824)",
+    "murky(1817)",
+    "originates(1807)",
+    "responsibility(1807)",
+    "whisky(1806)"
+   ]
+  },
+  {
+   "doc": "pg3698",
+   "title": "The Task, and Other Poems",
+   "year": 1785,
+   "words": [
+    "panels(1865)",
+    "flail(1862)",
+    "pencilled(1861)",
+    "timepiece(1855)",
+    "sinuous(1845)",
+    "far-distant(1845)",
+    "wain(1844)",
+    "spring-time(1831)"
+   ]
+  },
+  {
+   "doc": "pg30775",
+   "title": "Elements of Chemistry, In a New Systematic Order, Containing all the M",
+   "year": 1790,
+   "words": [
+    "pulverulent(1869)",
+    "silicious(1845)",
+    "amorphous(1844)",
+    "ascertainable(1831)",
+    "magnesian(1831)",
+    "hydrostatic(1831)",
+    "monge(1830)",
+    "reagents(1830)"
+   ]
+  },
+  {
+   "doc": "pg57962",
+   "title": "Select Specimens of Natural History Collected in Travels to Discover t",
+   "year": 1790,
+   "words": [
+    "musca(1858)",
+    "mummy(1857)",
+    "cleveland(1853)",
+    "mussels(1848)",
+    "bivalves(1845)",
+    "isidore(1827)",
+    "pistil(1825)",
+    "mimosa(1825)"
+   ]
+  },
+  {
+   "doc": "pg56289",
+   "title": "The Study of Astronomy, adapted to the capacities of youth\r In twelve ",
+   "year": 1796,
+   "words": [
+    "primaries(1844)",
+    "telescopic(1841)",
+    "sidus(1826)",
+    "virgo(1826)",
+    "libra(1826)",
+    "scorpio(1826)",
+    "sagittarius(1826)",
+    "ninety-five(1817)"
+   ]
+  },
+  {
+   "doc": "pg44709",
+   "title": "The Norwich Directory [1802]",
+   "year": 1802,
+   "words": [
+    "huggins(1867)",
+    "atkinson(1861)",
+    "lubbock(1857)",
+    "barlow(1845)",
+    "starling(1845)",
+    "morley(1837)",
+    "mich(1833)",
+    "shawl(1827)"
+   ]
+  },
+  {
+   "doc": "pg48915",
+   "title": "Account of the Skeleton of the Mammoth A non-descript carnivorous anim",
+   "year": 1802,
+   "words": [
+    "humerus(1857)",
+    "fibula(1854)",
+    "ulna(1854)",
+    "proboscis(1825)",
+    "spines(1825)",
+    "grinder(1824)"
+   ]
+  },
+  {
+   "doc": "pg57267",
+   "title": "An Account of the Late Improvements in Galvanism\r With a Series of Cur",
+   "year": 1803,
+   "words": [
+    "contractility(1858)",
+    "parietal(1854)",
+    "cervical(1852)",
+    "oxidation(1831)",
+    "coatings(1831)",
+    "pulsations(1831)",
+    "sulphate(1830)",
+    "stimulants(1825)"
+   ]
+  },
+  {
+   "doc": "pg8419",
+   "title": "The Journals of Lewis and Clark, 1804-1806",
+   "year": 1806,
+   "words": [
+    "cottonwood(1909)",
+    "leaked(1908)",
+    "sandbar(1901)",
+    "catfish(1900)",
+    "sumac(1900)",
+    "sandhill(1899)",
+    "kingbird(1898)",
+    "yellowstone(1897)"
+   ]
+  },
+  {
+   "doc": "pg54683",
+   "title": "The Wild Irish Girl: A National Tale",
+   "year": 1806,
+   "words": [
+    "spellbound(1901)",
+    "beal(1897)",
+    "bridget(1885)",
+    "unfortunates(1869)",
+    "unmodified(1859)",
+    "distantly(1851)",
+    "visitant(1844)",
+    "vesper(1827)"
+   ]
+  },
+  {
+   "doc": "pg45868",
+   "title": "Buffon's Natural History. Volume 10 (of 10)\r Containing a Theory of th",
+   "year": 1807,
+   "words": [
+    "cometary(1854)",
+    "aggregations(1851)",
+    "molecule(1844)",
+    "incandescent(1844)",
+    "objective(1840)",
+    "emanate(1830)"
+   ]
+  },
+  {
+   "doc": "pg50572",
+   "title": "Goethe's Theory of Colours",
+   "year": 1840,
+   "words": [
+    "panel(1879)",
+    "theil(1871)",
+    "m\u00fcller(1869)",
+    "dynamic(1869)",
+    "ensures(1864)",
+    "goethe's(1862)"
+   ]
+  },
+  {
+   "doc": "pg5353",
+   "title": "Guy Mannering, Or, the Astrologer \u2014 Volume 01",
+   "year": 1815,
+   "words": [
+    "confuses(1878)",
+    "white-headed(1871)",
+    "hindu(1869)",
+    "tait(1867)",
+    "clatter(1848)",
+    "gear(1845)",
+    "headland(1845)"
+   ]
+  },
+  {
+   "doc": "pg13514",
+   "title": "Tales of a Traveller",
+   "year": 1824,
+   "words": [
+    "bedraggled(1889)",
+    "wayfarer(1884)",
+    "hemlocks(1877)",
+    "bellowed(1871)",
+    "parti-(1871)",
+    "passers-by(1864)",
+    "heedlessly(1864)",
+    "swathed(1857)"
+   ]
+  },
+  {
+   "doc": "pg56078",
+   "title": "Notes Geographical and Historical, Relating to the Town of Brooklyn in",
+   "year": 1824,
+   "words": [
+    "schooners(1903)",
+    "brooklyn(1889)",
+    "cornell(1888)",
+    "hansen(1864)",
+    "confirmatory(1854)",
+    "foreman(1853)",
+    "saplings(1849)"
+   ]
+  },
+  {
+   "doc": "pg11068",
+   "title": "The Spirit of the Age; Or, Contemporary Portraits",
+   "year": 1825,
+   "words": [
+    "fawcett(1885)",
+    "wyoming(1877)",
+    "coleridge's(1871)",
+    "brougham(1864)",
+    "fastnesses(1861)",
+    "utopian(1861)",
+    "malthus(1859)",
+    "pugnacious(1856)"
+   ]
+  },
+  {
+   "doc": "pg57954",
+   "title": "Useful Knowledge: Volume 2. Vegetables\r Or, a familiar account of the ",
+   "year": 1825,
+   "words": [
+    "bins(1903)",
+    "quincy(1896)",
+    "harvesting(1874)",
+    "pteris(1862)",
+    "mown(1859)",
+    "gentian(1858)",
+    "umbelliferous(1858)",
+    "buckwheat(1858)"
+   ]
+  },
+  {
+   "doc": "pg58118",
+   "title": "Useful Knowledge: Volume 3. Animals\r Or, a familiar account of the var",
+   "year": 1825,
+   "words": [
+    "leonine(1885)",
+    "vermes(1871)",
+    "moose(1871)",
+    "llamas(1868)",
+    "barbatus(1868)",
+    "primates(1861)",
+    "ptarmigan(1859)",
+    "shrike(1859)"
+   ]
+  },
+  {
+   "doc": "pg35751",
+   "title": "History of Roman Literature from its Earliest Period to the Augustan A",
+   "year": 1827,
+   "words": [
+    "antiq(2000)",
+    "salmasius(1920)",
+    "romanus(1910)",
+    "bithynia(1908)",
+    "inquit(1900)",
+    "kappa(1890)",
+    "laurentian(1867)",
+    "hinged(1864)"
+   ]
+  },
+  {
+   "doc": "pg57327",
+   "title": "The Military Sketch-Book, Vol. 2 (of 2)\r Reminiscences of seventeen ye",
+   "year": 1827,
+   "words": [
+    "esta(1885)",
+    "splint(1883)",
+    "salamanca(1876)",
+    "brigade(1864)",
+    "hurrah(1862)",
+    "four-and-twenty(1861)"
+   ]
+  },
+  {
+   "doc": "pg50565",
+   "title": "The History of Chemistry, Volume 1 (of 2)",
+   "year": 1830,
+   "words": [
+    "hysteria(1901)",
+    "demonstrator(1888)",
+    "inaugural(1871)",
+    "salamanders(1868)",
+    "tolerance(1862)",
+    "sprengel(1851)"
+   ]
+  },
+  {
+   "doc": "pg51756",
+   "title": "The History of Chemistry, Volume 2 (of 2)",
+   "year": 1831,
+   "words": [
+    "upsala(1862)",
+    "richter(1862)",
+    "chromium(1858)",
+    "lithium(1858)",
+    "titanic(1857)",
+    "death-blow(1856)"
+   ]
+  },
+  {
+   "doc": "pg944",
+   "title": "The Voyage of the Beagle",
+   "year": 1845,
+   "words": [
+    "irrigated(1901)",
+    "plaza(1885)",
+    "eucalyptus(1884)",
+    "tidy(1877)",
+    "hyla(1871)",
+    "well-rounded(1870)",
+    "fuegians(1868)",
+    "akad(1868)"
+   ]
+  }
+ ]
+}
