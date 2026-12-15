@@ -1,0 +1,56 @@
+{
+ "panel": "negations_1850.json",
+ "panel_sha256": "537f86f5209e46c063a34adb92fe0d30354032251f5852eeee628d0a4c537403",
+ "config": {
+  "judge": {
+   "params": "head",
+   "sketch_dim": 131072,
+   "chunk_len": 96,
+   "chunks_per_doc": 12,
+   "fisher_chunks": 96,
+   "fisher_damp": 1.0,
+   "whiten": true,
+   "null_rank": 8,
+   "n_null_basis": 64,
+   "n_null_cal": 40,
+   "n_shuffle": 4,
+   "trend": true,
+   "seed": 0
+  },
+  "panel": "panel_1850.json",
+  "panel_sha256": "ba15534589951f4ae298a4d0c2bcc62ec51c4a4acd3d5fb528469c534c78ea8a",
+  "n_perm": 20000,
+  "n_boot": 10000,
+  "in_context_chunks": 48
+ },
+ "config_sha256": "6cca8d0feac8895e244ad98e7d28f250e2e3e215a85739a1be58535e9e9178a4",
+ "hypotheses": [
+  "HS1: the stance-contrast gradient judge scores good ideas (discovery, ahead) above bad ones (fad, vague, trend)",
+  "HS2: the stance-contrast gradient judge scores discoveries above fads",
+  "HS3: the stance-contrast in-context judge scores good ideas above bad ones",
+  "HS4: the stance-contrast gradient judge beats the stance-contrast lexical baseline on good versus bad",
+  "HS5 (a check on the negations): the lexical stance contrast does not separate good from bad ideas (p >= 0.05)"
+ ],
+ "analysis": {
+  "scores": {
+   "pi_stance": "mean over the three future windows of the projected cosine between P(g_idea - g_negation) and the mean future book (the gradient judge's settings are those pre-registered for the first test)",
+   "in_context_stance": "alpha_struct(idea) - alpha_struct(negation) from the section 6 judge (48 chunks)",
+   "lexical_stance": "LexicalFuture(idea) - LexicalFuture(negation), the blind baseline"
+  },
+  "groups": {
+   "good": [
+    "discovery",
+    "ahead"
+   ],
+   "bad": [
+    "fad",
+    "vague",
+    "trend"
+   ]
+  },
+  "tests": "one-sided exact-style permutation tests of AUC (20000 permutations); paired bootstrap over items (10000 draws) for the comparison with the lexical baseline; level 0.05 for each hypothesis",
+  "descriptive": "pi drift (future minus past placebo), per-label means, discovery vs past, fad vs past"
+ },
+ "created_utc": "2026-12-15T19:40:30Z",
+ "record_sha256": "279a559be34589bfd8c04692dbc78caa410cd0f4fb4ff6a30924ba85eb77be62"
+}

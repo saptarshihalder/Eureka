@@ -409,6 +409,27 @@ class ProspectiveInfluence:
         out.verdict_struct = council_verdict(out.z_struct, zpl)
         return out
 
+    # ------------------------------------------------------------------ stance
+    def contrast(self, idea: str, negation: str) -> dict:
+        """Stance contrast: the future books against the claim vector P(g_idea - g_negation).
+
+        An idea and its negation share their topic, so what the future gains from merely talking
+        about the topic cancels in the difference; what is left is the direction in which asserting
+        the idea, rather than its contrary, would move the model. The score is that direction's
+        cosine with each window's mean future book (after the same whitening and projection as the
+        plain score); `drift` subtracts its cosine with the past placebo books, so an idea the past
+        already agreed with does not count as foresight.
+        """
+        a, b = self.idea_ids(idea), self.idea_ids(negation)
+        d = self.vec(a) - self.vec(b)
+        pd = self._proj(d)
+        f = Feat(len(a), [(G @ d).numpy().astype(np.float64) for G in self.G],
+                 [(PG @ pd).numpy().astype(np.float64) for PG in self.PG],
+                 float(d.norm()), float(pd.norm()), float(pd @ self.placebo))
+        raw, proj, plc = self._cos(f)
+        return {"raw": raw.tolist(), "proj": proj.tolist(), "placebo": float(plc), "score": float(proj.mean()),
+                "drift": float(proj.mean() - plc)}
+
     # ------------------------------------------------------------------ attribution
     def attribution(self, idea: str, structural: bool = False) -> list[np.ndarray]:
         """Per-book term of the idea's score: cosine of the projected idea gradient with each projected book."""
