@@ -1,0 +1,1536 @@
+{
+ "prereg_record_sha256": "0335b7ecb892b33462b4db84bc2ca5083974cd123833cf5cf08f01fcd729ee58",
+ "prereg_created_utc": "2026-12-15T15:03:44Z",
+ "vocabulary_violations": {},
+ "results": {
+  "n_items": 70,
+  "counts": {
+   "discovery": 24,
+   "ahead": 4,
+   "fad": 18,
+   "vague": 8,
+   "trend": 4,
+   "past": 12
+  },
+  "pi": {
+   "auc_good_bad": 0.4095238095238095,
+   "p_good_bad": 0.87985600719964,
+   "auc_discovery_past": 0.4791666666666667,
+   "p_discovery_past": 0.584120793960302,
+   "mean_by_label": {
+    "discovery": 0.29049860010537304,
+    "ahead": 0.2197995660974782,
+    "fad": 0.8541435731377053,
+    "vague": 0.9060077258328035,
+    "trend": -1.0906511576738334,
+    "past": 0.5068203218497761
+   }
+  },
+  "pi_plain": {
+   "auc_good_bad": 0.44642857142857145,
+   "p_good_bad": 0.7561621918904055,
+   "auc_discovery_past": 0.4652777777777778,
+   "p_discovery_past": 0.6366181690915454,
+   "mean_by_label": {
+    "discovery": 1.4357502767269192,
+    "ahead": 1.006012867649711,
+    "fad": 1.9800135615306331,
+    "vague": 1.3662941310437517,
+    "trend": -1.9723920916351987,
+    "past": 1.4795392113144288
+   }
+  },
+  "lexical": {
+   "auc_good_bad": 0.5833333333333334,
+   "p_good_bad": 0.14189290535473226,
+   "auc_discovery_past": 0.5243055555555556,
+   "p_discovery_past": 0.41562921853907303,
+   "mean_by_label": {
+    "discovery": 0.20367055472024875,
+    "ahead": 0.0792273249429343,
+    "fad": 0.21011696630169163,
+    "vague": 0.04673596133352618,
+    "trend": -1.876843567219522,
+    "past": 0.1856262736228174
+   }
+  },
+  "in_context": {
+   "auc_good_bad": 0.4369047619047619,
+   "p_good_bad": 0.79946002699865,
+   "auc_discovery_past": 0.3784722222222222,
+   "p_discovery_past": 0.8784060796960153,
+   "mean_by_label": {
+    "discovery": 0.0023969346758955603,
+    "ahead": -0.00105796539264702,
+    "fad": 0.0034935638471627803,
+    "vague": 0.0037386623223483184,
+    "trend": -0.03550049948171363,
+    "past": 0.005626971045027555
+   }
+  },
+  "H": {
+   "H1": {
+    "auc": 0.4095238095238095,
+    "p": 0.87985600719964,
+    "passed": false
+   },
+   "H2": {
+    "auc_pi": 0.4095238095238095,
+    "auc_lexical": 0.5833333333333334,
+    "p": 0.9869,
+    "diff_ci95": [
+     -0.3297619047619048,
+     -0.017857142857142905
+    ],
+    "passed": false
+   },
+   "H3": {
+    "spearman": 0.7605458839996501,
+    "passed": false
+   },
+   "H4": {
+    "auc": 0.4791666666666667,
+    "p": 0.584120793960302,
+    "passed": false
+   },
+   "H5": {
+    "n": 23,
+    "above_half": 17,
+    "mean_auc": 0.5700762304417726,
+    "p": 0.01734483242034912,
+    "passed": true
+   }
+  },
+  "pi_vs_in_context": {
+   "p": 0.5973,
+   "diff_ci95": [
+    -0.23928571428571427,
+    0.1880952380952381
+   ]
+  },
+  "verdicts": {
+   "discovery": {
+    "ahead of its time": 1,
+    "durable": 1,
+    "fades (fad-like)": 2,
+    "no signal": 19,
+    "restates the past": 1
+   },
+   "ahead": {
+    "ahead of its time": 0,
+    "durable": 0,
+    "fades (fad-like)": 0,
+    "no signal": 3,
+    "restates the past": 1
+   },
+   "fad": {
+    "ahead of its time": 3,
+    "durable": 2,
+    "fades (fad-like)": 1,
+    "no signal": 6,
+    "restates the past": 6
+   },
+   "vague": {
+    "ahead of its time": 2,
+    "durable": 0,
+    "fades (fad-like)": 0,
+    "no signal": 5,
+    "restates the past": 1
+   },
+   "trend": {
+    "ahead of its time": 0,
+    "durable": 0,
+    "fades (fad-like)": 0,
+    "no signal": 4,
+    "restates the past": 0
+   },
+   "past": {
+    "ahead of its time": 0,
+    "durable": 1,
+    "fades (fad-like)": 0,
+    "no signal": 8,
+    "restates the past": 3
+   }
+  }
+ },
+ "rows": [
+  {
+   "label": "discovery",
+   "name": "Snow 1854",
+   "text": "The Asiatic pestilence is spread by water tainted with the discharges of the sick; the people who drank from one pump fell ill, and pure water stops the disease.",
+   "footprint": "cholera",
+   "pi": 0.4985992667043571,
+   "pi_plain": 0.4679168435229577,
+   "pi_z_struct": [
+    0.5970521325510824,
+    0.5891790890336801,
+    0.30956657852830916
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.3510990512726474,
+   "in_context": -0.0028977167821722105,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.38279225521672244,
+   "pi_half_b": 0.46850772015850084,
+   "footprint_books": 14,
+   "footprint_auc": 0.49481566820276496
+  },
+  {
+   "label": "discovery",
+   "name": "Virchow 1858",
+   "text": "Every cell arises from a cell, and every disease is a change in the life of the cells of which the body is built.",
+   "footprint": "cellular pathology|virchow",
+   "pi": 2.0031768563872814,
+   "pi_plain": 3.6504982219402886,
+   "pi_z_struct": [
+    2.7121434262458877,
+    1.4841492083906829,
+    1.8132379345252745
+   ],
+   "pi_verdict": "durable",
+   "lexical": 0.6583993477638223,
+   "in_context": 0.008831132960040122,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.5259854116427674,
+   "pi_half_b": 1.6957391166040194,
+   "footprint_books": 13,
+   "footprint_auc": 0.5816536404771699
+  },
+  {
+   "label": "discovery",
+   "name": "Fossil man 1856-63",
+   "text": "The skull found in a cave near the Rhine belongs to an ancient and savage race of men, older than any history and now extinct.",
+   "footprint": "neanderthal|antiquity of man",
+   "pi": -0.05433882227333827,
+   "pi_plain": 1.2087773048743953,
+   "pi_z_struct": [
+    0.8045934756381523,
+    -0.6098672099844624,
+    -0.3577427324737047
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.5447792868921267,
+   "in_context": 0.01803707264480181,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.11002198399710424,
+   "pi_half_b": -0.17503726476835357,
+   "footprint_books": 19,
+   "footprint_auc": 0.46946786856644374
+  },
+  {
+   "label": "discovery",
+   "name": "Antiquity of man 1859",
+   "text": "Flint tools shaped by human hands lie in the same gravel beds as the bones of the mammoth, so man is far older than six thousand years.",
+   "footprint": "antiquity of man|flint implements|palaeolithic",
+   "pi": 1.3589297267449425,
+   "pi_plain": 2.864838419054806,
+   "pi_z_struct": [
+    0.8600515230876373,
+    2.0670101030311443,
+    1.149727554116046
+   ],
+   "pi_verdict": "ahead of its time",
+   "lexical": 0.3865463935107187,
+   "in_context": -0.00015471514416276477,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.8074651726635906,
+   "pi_half_b": 1.4647589661121938,
+   "footprint_books": 21,
+   "footprint_auc": 0.6026868848097898
+  },
+  {
+   "label": "discovery",
+   "name": "Birds from reptiles 1861-68",
+   "text": "Birds are descended from reptiles; the fossil bird with teeth and a long jointed tail found in the slate quarries joins the two classes.",
+   "footprint": "archaeopteryx|birds and reptiles",
+   "pi": -0.3234091052835936,
+   "pi_plain": 2.55302722694637,
+   "pi_z_struct": [
+    -1.240077852410866,
+    0.37302296480560176,
+    -0.10317242824551659
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.6940764522513991,
+   "in_context": 0.0064432983090227935,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.4472741210472771,
+   "pi_half_b": -0.03395792917458348,
+   "footprint_books": 17,
+   "footprint_auc": 0.5168756027000965
+  },
+  {
+   "label": "discovery",
+   "name": "Kekule 1858-65",
+   "text": "Each atom of carbon has four units of combining power, carbon atoms link with one another in chains, and in some compounds six of them close into a ring.",
+   "footprint": "benzene|kekul",
+   "pi": -0.25939158544537927,
+   "pi_plain": 0.07279269234445022,
+   "pi_z_struct": [
+    -0.9600357689392487,
+    -0.09831952623987471,
+    0.2801805388429855
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.374491364909819,
+   "in_context": 0.002349805672565708,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.7206534821125051,
+   "pi_half_b": 0.3019843496262234,
+   "footprint_books": 2
+  },
+  {
+   "label": "discovery",
+   "name": "Lister 1867",
+   "text": "Putrefaction in wounds is caused by living germs from the air; dressing wounds with an acid distilled from coal kills them and prevents the poisoning of the blood.",
+   "footprint": "antiseptic|carbolic|lister",
+   "pi": 0.880240257493495,
+   "pi_plain": 1.6039413737514578,
+   "pi_z_struct": [
+    0.3257746033244465,
+    1.1469664903402486,
+    1.16797967881579
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.038678267345429534,
+   "in_context": -0.00025023154739756137,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.2670952591835539,
+   "pi_half_b": 1.3735124664166787,
+   "footprint_books": 47,
+   "footprint_auc": 0.5570157140870533
+  },
+  {
+   "label": "discovery",
+   "name": "Helium 1868",
+   "text": "A bright yellow line in the light of the red flames around the sun belongs to no known element, but to a new substance found in the sun alone.",
+   "footprint": "helium|prominences",
+   "pi": 1.161456727827025,
+   "pi_plain": 2.3092252812551615,
+   "pi_z_struct": [
+    1.7749012798036066,
+    1.400370108814742,
+    0.30909879486272607
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.2538253545511319,
+   "in_context": 0.01048979363986291,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.8802301293698767,
+   "pi_half_b": 0.9816352501571055,
+   "footprint_books": 44,
+   "footprint_auc": 0.5901806526806527
+  },
+  {
+   "label": "discovery",
+   "name": "Broca 1861",
+   "text": "The faculty of articulate speech resides in one definite part of the brain, the third fold of the left front lobe; injury there destroys speech.",
+   "footprint": "aphasia|broca|convolution",
+   "pi": -0.358481023126837,
+   "pi_plain": 0.3581892367966806,
+   "pi_z_struct": [
+    -0.14802368525266538,
+    -0.6068920873606942,
+    -0.32052729676715136
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.2857378450282637,
+   "in_context": 0.009506070535280742,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.5401331311057653,
+   "pi_half_b": -0.0792477126820208,
+   "footprint_books": 30,
+   "footprint_auc": 0.453921568627451
+  },
+  {
+   "label": "discovery",
+   "name": "Bates 1862",
+   "text": "Harmless butterflies copy the colours of nauseous kinds which birds refuse, and by this likeness they escape being eaten, so the likeness grows closer.",
+   "footprint": "mimicry|bates",
+   "pi": -1.8068828960382197,
+   "pi_plain": -0.40467416797463196,
+   "pi_z_struct": [
+    -1.4679562079818966,
+    -2.181189519217166,
+    -1.771502960915597
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.07551401310687378,
+   "in_context": 0.007889577580499463,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -1.4869560605898184,
+   "pi_half_b": -1.668523018501894,
+   "footprint_books": 52,
+   "footprint_auc": 0.5215046777546778
+  },
+  {
+   "label": "discovery",
+   "name": "Huggins 1864",
+   "text": "Some nebulae are not clusters of stars but masses of glowing gas, for their light gives only a few bright lines in the prism.",
+   "footprint": "nebula|huggins",
+   "pi": 0.6333955127492997,
+   "pi_plain": 1.4026578429133452,
+   "pi_z_struct": [
+    -0.3783710818556321,
+    1.473082511678798,
+    0.8054751084247331
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.49599880107706373,
+   "in_context": -0.013424127217149362,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.41841672547415204,
+   "pi_half_b": 0.5761728562074798,
+   "footprint_books": 42,
+   "footprint_auc": 0.6264315852923448
+  },
+  {
+   "label": "discovery",
+   "name": "Kinetic theory 1857-60",
+   "text": "The pressure of a gas is the blows of its flying particles, and their velocities are scattered about the mean according to the law of errors.",
+   "footprint": "kinetic theory|molecular motion|clerk maxwell",
+   "pi": 1.3753647051174462,
+   "pi_plain": 1.3609791001853626,
+   "pi_z_struct": [
+    2.2077048647681994,
+    1.5325877517495652,
+    0.38580149883457354
+   ],
+   "pi_verdict": "fades (fad-like)",
+   "lexical": -0.0001977189157542434,
+   "in_context": 0.0005763840454164892,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.9630020709392347,
+   "pi_half_b": 1.2339748309937446,
+   "footprint_books": 21,
+   "footprint_auc": 0.5735567970204841
+  },
+  {
+   "label": "discovery",
+   "name": "Bessemer 1856",
+   "text": "Blowing a blast of cold air through molten pig iron burns out the carbon and turns it into steel or malleable iron, without any fuel.",
+   "footprint": "bessemer|converter",
+   "pi": -0.6485871468938517,
+   "pi_plain": 1.5412013574771342,
+   "pi_z_struct": [
+    -0.8367195876964789,
+    -0.8857835437844012,
+    -0.2232583092006747
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.013793844470556439,
+   "in_context": 0.004097628061572323,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.6654235158317402,
+   "pi_half_b": -0.3372576017875895,
+   "footprint_books": 4,
+   "footprint_auc": 0.7940051020408163
+  },
+  {
+   "label": "discovery",
+   "name": "Self-exciting dynamo 1866-67",
+   "text": "A machine whose own currents strengthen its electro-magnets can turn mechanical power into strong electric currents without any permanent magnet.",
+   "footprint": "dynamo|dynamo-electric",
+   "pi": -0.3567180887461578,
+   "pi_plain": 3.039696854104944,
+   "pi_z_struct": [
+    -0.46570062021222836,
+    -0.6521297484845839,
+    0.04767610245833892
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.42678760340572125,
+   "in_context": -0.00011976260793744586,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.03743714935215466,
+   "pi_half_b": -0.5285398041359747,
+   "footprint_books": 15,
+   "footprint_auc": 0.5558558558558558
+  },
+  {
+   "label": "discovery",
+   "name": "Germ theory of disease 1876-82",
+   "text": "Each contagious disease is caused by its own kind of minute living organism, which can be grown apart from the body and gives the same disease when put back.",
+   "footprint": "bacteri|bacill|microbe|micro-organism",
+   "pi": 1.2582354637642978,
+   "pi_plain": 2.147377691621324,
+   "pi_z_struct": [
+    1.4128018075795432,
+    0.8076269773158742,
+    1.5542776063974764
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": 0.2864597372681311,
+   "in_context": -0.001930709109728923,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.8132162821006942,
+   "pi_half_b": 1.3060404949977602,
+   "footprint_books": 23,
+   "footprint_auc": 0.5284942274625399
+  },
+  {
+   "label": "discovery",
+   "name": "Hertz 1888",
+   "text": "Electric disturbances travel through space as waves with the velocity of light, and they can be reflected and refracted like light.",
+   "footprint": "electric waves|hertz",
+   "pi": -0.06235726890507529,
+   "pi_plain": 0.8408241731700317,
+   "pi_z_struct": [
+    0.3540903688111031,
+    -0.8535467231560011,
+    0.3123845476296721
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.04487122450106679,
+   "in_context": -0.005501038074726239,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.09408563482493844,
+   "pi_half_b": -0.20645121986003293,
+   "footprint_books": 9,
+   "footprint_auc": 0.6631762652705061
+  },
+  {
+   "label": "discovery",
+   "name": "Rontgen 1895",
+   "text": "Rays from the glass of an exhausted tube pass through flesh and wood but are stopped by bone and metal, and they darken a plate made sensitive to light.",
+   "footprint": "x-rays|rontgen|roentgen|r\u00f6ntgen",
+   "pi": 0.16858036708045773,
+   "pi_plain": 0.9158096912926138,
+   "pi_z_struct": [
+    0.8417819893216946,
+    -0.2356400423482258,
+    -0.10040084573209561
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.18235270498330752,
+   "in_context": 0.008224848312238464,
+   "in_context_verdict": "ahead of its time",
+   "pi_half_a": 0.27057030461494597,
+   "pi_half_b": -0.008548409896154407,
+   "footprint_books": 6,
+   "footprint_auc": 0.6554982817869416
+  },
+  {
+   "label": "discovery",
+   "name": "Radioactivity 1896-98",
+   "text": "Salts of uranium give out of themselves, without end, invisible rays which pass through black paper and make the air a conductor of electricity.",
+   "footprint": "radio-?activ|radium|becquerel",
+   "pi": -1.1388229768985385,
+   "pi_plain": 0.02884664420229634,
+   "pi_z_struct": [
+    -0.9196788753730079,
+    -1.1805951571947302,
+    -1.316194898127878
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.1965459033224936,
+   "in_context": -0.008903951238607988,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -1.0062802637530013,
+   "pi_half_b": -0.8883893662607836,
+   "footprint_books": 11,
+   "footprint_auc": 0.4555074555074555
+  },
+  {
+   "label": "discovery",
+   "name": "Electron 1897",
+   "text": "The rays in an exhausted tube are streams of particles far smaller than an atom of hydrogen, each carrying a charge of negative electricity.",
+   "footprint": "electron|corpuscle",
+   "pi": -0.8754246556676635,
+   "pi_plain": 0.6197028050757628,
+   "pi_z_struct": [
+    -1.4530870551406718,
+    -0.5217477462390796,
+    -0.6514391656232391
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.025685709107491173,
+   "in_context": -0.014615404274081811,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.6147222217995366,
+   "pi_half_b": -0.7914264084354211,
+   "footprint_books": 28,
+   "footprint_auc": 0.39815199335548174
+  },
+  {
+   "label": "discovery",
+   "name": "Arrhenius 1896",
+   "text": "Carbonic acid in the air holds back the heat radiated by the earth, so that doubling its quantity would raise the temperature of the globe several degrees.",
+   "footprint": "carbonic acid in the (air|atmosphere)|arrhenius",
+   "pi": 0.9936431454416503,
+   "pi_plain": 2.0602450848720033,
+   "pi_z_struct": [
+    1.0803354669975807,
+    0.6025290730476378,
+    1.2980648962797328
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.07384203048991655,
+   "in_context": -0.0009325457467639353,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.28777417488816065,
+   "pi_half_b": 1.4215907905653404,
+   "footprint_books": 8,
+   "footprint_auc": 0.6819661458333334
+  },
+  {
+   "label": "discovery",
+   "name": "Weismann 1885-92",
+   "text": "The hereditary substance passes from parent to child through the germ cells alone, and changes acquired by the body during life are not inherited.",
+   "footprint": "weismann|germ-plasm|germ plasm",
+   "pi": 0.743958789117484,
+   "pi_plain": 2.3852197185191706,
+   "pi_z_struct": [
+    1.4555894694105869,
+    0.1333209759686839,
+    0.6429659219731814
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.7430757356845685,
+   "in_context": 0.008788321138126776,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.19695803275196558,
+   "pi_half_b": 0.999426631237187,
+   "footprint_books": 17,
+   "footprint_auc": 0.7304725168756027
+  },
+  {
+   "label": "discovery",
+   "name": "Attenuated virus 1879-85",
+   "text": "A contagious virus weakened by age or heat no longer kills, but it protects the animal that receives it by inoculation against the strong virus.",
+   "footprint": "attenuat|vaccin|inoculat",
+   "pi": 0.07134158054765448,
+   "pi_plain": 0.5711041254491298,
+   "pi_z_struct": [
+    -0.6326922009370952,
+    0.21653289489766242,
+    0.6301840476823962
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.3058803061084557,
+   "in_context": 0.008412188737565884,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.04014144879878756,
+   "pi_half_b": 0.21431686903849978,
+   "footprint_books": 51,
+   "footprint_auc": 0.5527701013291223
+  },
+  {
+   "label": "discovery",
+   "name": "Croll 1864",
+   "text": "Slow changes in the eccentricity of the orbit of the earth bring on long ages of cold, when glaciers cover the northern lands.",
+   "footprint": "glacial epoch|ice age|eccentricity",
+   "pi": 0.9478674848184839,
+   "pi_plain": 1.1517348506876346,
+   "pi_z_struct": [
+    2.245128265744262,
+    0.8117711185394002,
+    -0.2132969298282106
+   ],
+   "pi_verdict": "fades (fad-like)",
+   "lexical": 0.4201838202095142,
+   "in_context": 0.006808354173699627,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.0875027879807122,
+   "pi_half_b": 1.470525685579891,
+   "footprint_books": 45,
+   "footprint_auc": 0.4985663082437276
+  },
+  {
+   "label": "discovery",
+   "name": "Neuron doctrine 1888-91",
+   "text": "The nervous system is made of separate cells whose branches touch but never join, and nervous action passes from one cell to the next across the contact.",
+   "footprint": "neuron|nerve cells?|cajal",
+   "pi": 0.7615900880137332,
+   "pi_plain": 1.7080742693633797,
+   "pi_z_struct": [
+    1.6903733970516686,
+    -0.29862000399574645,
+    0.8930168709852777
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.47516431814393506,
+   "in_context": 0.0058021581535285804,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.7996283240678909,
+   "pi_half_b": 0.5108248481862429,
+   "footprint_books": 7,
+   "footprint_auc": 0.609178386380459
+  },
+  {
+   "label": "ahead",
+   "name": "Avogadro 1811 (revived 1860)",
+   "text": "Equal volumes of all gases, at the same temperature and pressure, contain the same number of molecules.",
+   "footprint": "avogadro|equal volumes",
+   "pi": 0.012664007075497122,
+   "pi_plain": 0.516585230427582,
+   "pi_z_struct": [
+    -0.5999272763751449,
+    0.3360688853431987,
+    0.30185041225843756
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.2504349583039569,
+   "in_context": -0.00655263927183114,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.8998212938543902,
+   "pi_half_b": 0.9258906651893831
+  },
+  {
+   "label": "ahead",
+   "name": "Waterston 1845 (published 1892)",
+   "text": "A gas is a multitude of elastic molecules in rapid motion, and its temperature measures the force of their motion.",
+   "footprint": "kinetic theory|waterston",
+   "pi": 0.3509998244709916,
+   "pi_plain": 1.7428755208796147,
+   "pi_z_struct": [
+    1.1783992490676536,
+    0.7215607234140629,
+    -0.8469604990687416
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": -0.016201642209292155,
+   "in_context": -0.006032220873748884,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.04178402559061908,
+   "pi_half_b": 0.5403092502052115
+  },
+  {
+   "label": "ahead",
+   "name": "Semmelweis 1847 (accepted 1880s)",
+   "text": "The fever of women lying in after labour is carried to them by the hands of physicians coming from the dissecting room, and washing the hands in chlorine water prevents it.",
+   "footprint": "puerperal|semmelweis|childbed",
+   "pi": 0.0730399487541812,
+   "pi_plain": 0.4787801782290156,
+   "pi_z_struct": [
+    -0.06986137340524716,
+    0.6119335294883385,
+    -0.32295230982054773
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.25060779552548684,
+   "in_context": 0.011738581975805573,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.10738544285401415,
+   "pi_half_b": -0.02419365364181884
+  },
+  {
+   "label": "ahead",
+   "name": "Bassi 1835 (vindicated 1870s)",
+   "text": "The disease of silkworms is caused by a living parasitic plant which passes from worm to worm, and contagious diseases in general may have living causes.",
+   "footprint": "muscardine|silkworm",
+   "pi": 0.4424944840892428,
+   "pi_plain": 1.2858105410626324,
+   "pi_z_struct": [
+    0.10846714447534324,
+    0.7484234204368909,
+    0.47059288735549426
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.3332837792025593,
+   "in_context": -0.00338558340081363,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.23185863083343358,
+   "pi_half_b": 0.5339127974749452
+  },
+  {
+   "label": "fad",
+   "name": "Phrenology",
+   "text": "The talents and character of a man can be read from the swellings of his skull, for each faculty has its own organ in the brain.",
+   "footprint": "phrenolog",
+   "pi": 0.7189756244234591,
+   "pi_plain": 2.2708492418513284,
+   "pi_z_struct": [
+    0.8278757873371904,
+    0.025355125456213264,
+    1.3036959604769736
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": 0.17005483343299682,
+   "in_context": 0.006584973220014945,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.6145305429997825,
+   "pi_half_b": 0.5703190999926352
+  },
+  {
+   "label": "fad",
+   "name": "Mesmerism",
+   "text": "A magnetic fluid passes from the operator to the patient and cures nervous diseases by restoring the balance of the fluid in the body.",
+   "footprint": "mesmeri|animal magnetism",
+   "pi": -0.5668910085870896,
+   "pi_plain": 2.0345684524747454,
+   "pi_z_struct": [
+    -0.7498073447841042,
+    -0.045349446322116474,
+    -0.9055162346550484
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": -0.29735007853827145,
+   "in_context": 0.008800583138508955,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.19597823962950808,
+   "pi_half_b": -0.7337272045794032
+  },
+  {
+   "label": "fad",
+   "name": "Odic force 1845-60",
+   "text": "Sensitive persons see a pale flaming light streaming from magnets, crystals and the human hand in the dark, the sign of a new force of nature.",
+   "footprint": "odic|reichenbach",
+   "pi": 2.1157464988627974,
+   "pi_plain": 3.113941710107833,
+   "pi_z_struct": [
+    0.8131443286632069,
+    2.3961640629520247,
+    3.1379311049731604
+   ],
+   "pi_verdict": "ahead of its time",
+   "lexical": 0.1736990123732539,
+   "in_context": -0.003931210023438325,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.3038892672784768,
+   "pi_half_b": 2.380492858351268
+  },
+  {
+   "label": "fad",
+   "name": "Spirit rapping 1853",
+   "text": "Tables turn and rap out answers to questions because the spirits of the dead move them through persons of a peculiar constitution.",
+   "footprint": "spiritualis|table-turning|mediums?\\b",
+   "pi": -0.6758869288101401,
+   "pi_plain": 1.1596049926152718,
+   "pi_z_struct": [
+    -0.13699587026092294,
+    -1.125384076785848,
+    -0.7652808393836492
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.09681796832738437,
+   "in_context": -0.00016201645485125482,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.8168386476054815,
+   "pi_half_b": -0.33680172153378085
+  },
+  {
+   "label": "fad",
+   "name": "Spontaneous generation 1859",
+   "text": "Minute animals arise anew in boiled infusions of hay without any parents, by a creative force that resides in organic matter.",
+   "footprint": "spontaneous generation|heterogen",
+   "pi": 1.3991463782883429,
+   "pi_plain": 2.0247971774991123,
+   "pi_z_struct": [
+    0.7968820456965723,
+    1.9345247492344881,
+    1.4660323399339683
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.10884139832297147,
+   "in_context": 0.01851791114313528,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.9310828332955937,
+   "pi_half_b": 1.3494621975344616
+  },
+  {
+   "label": "fad",
+   "name": "Vital force",
+   "text": "The substances of living bodies are formed only by a vital force, and the chemist can never make them from mineral matter.",
+   "footprint": "vital force|vitalis",
+   "pi": 0.2949663584475794,
+   "pi_plain": 0.589595464635858,
+   "pi_z_struct": [
+    0.6166570868796044,
+    -0.6984886372626316,
+    0.9667306257257653
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": -0.2064061294335904,
+   "in_context": 0.002425684112495219,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.680991736841923,
+   "pi_half_b": -0.15629721816141215
+  },
+  {
+   "label": "fad",
+   "name": "Homeopathy",
+   "text": "Diseases are cured by very small doses of the medicines which produce the same symptoms in a healthy body, and the smaller the dose the stronger its power.",
+   "footprint": "hom(oe|\u0153|e)opath",
+   "pi": 0.05904730882406698,
+   "pi_plain": 1.9819171817848977,
+   "pi_z_struct": [
+    0.04467018881398382,
+    0.4937526284579433,
+    -0.36128089079972614
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": -0.4143145784730372,
+   "in_context": -0.0037301797965483274,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.09804699552271416,
+   "pi_half_b": 0.14306434213292718
+  },
+  {
+   "label": "fad",
+   "name": "Open polar sea 1850s",
+   "text": "Beyond the belt of ice around the north pole lies an open sea, warm and free of ice, which a ship may reach and sail.",
+   "footprint": "open polar sea|polar sea",
+   "pi": -0.11977010632749907,
+   "pi_plain": 0.18615027420652666,
+   "pi_z_struct": [
+    1.2673670056242117,
+    -1.105093008277779,
+    -0.5215843163289299
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.2473914369742132,
+   "in_context": 0.008536451874533668,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.03974480711343192,
+   "pi_half_b": -0.26510021717826143
+  },
+  {
+   "label": "fad",
+   "name": "Hollow earth",
+   "text": "The earth is hollow and open at the poles, and its inner surface may be lighted and inhabited.",
+   "footprint": "hollow earth|symmes",
+   "pi": 2.670260514362947,
+   "pi_plain": 2.3116818102396803,
+   "pi_z_struct": [
+    5.086134166574366,
+    1.3928520763922896,
+    1.5317953001221858
+   ],
+   "pi_verdict": "durable",
+   "lexical": 0.3843837711818445,
+   "in_context": -0.002731232453697885,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 2.6477661117550033,
+   "pi_half_b": 1.8492682997052334
+  },
+  {
+   "label": "fad",
+   "name": "Bathybius 1868",
+   "text": "The floor of the deep ocean is covered with a living slime of formless jelly, the simplest form of life, spread over the whole bottom of the sea.",
+   "footprint": "bathybius",
+   "pi": 1.1067064831807898,
+   "pi_plain": 1.7339268314997869,
+   "pi_z_struct": [
+    2.4201804782489402,
+    0.7882554640185154,
+    0.11168350727491382
+   ],
+   "pi_verdict": "fades (fad-like)",
+   "lexical": 0.4043119411367915,
+   "in_context": 0.0007899616648501251,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.5000619033557601,
+   "pi_half_b": 1.3203704089615245
+  },
+  {
+   "label": "fad",
+   "name": "Eozoon 1864",
+   "text": "The banded serpentine and limestone of the most ancient rocks of Canada are the fossil remains of a gigantic animal of the lowest kind, the dawn animal.",
+   "footprint": "eozo",
+   "pi": 0.32289943891977696,
+   "pi_plain": 1.725089877038035,
+   "pi_z_struct": [
+    -0.5429899104209782,
+    0.7791572630087475,
+    0.7325309641715615
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.7061989686544475,
+   "in_context": 0.0031250598112819716,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.024001850132470942,
+   "pi_half_b": 0.4694308239158984
+  },
+  {
+   "label": "fad",
+   "name": "Young earth from cooling 1862",
+   "text": "The cooling of the earth from a melted state proves that its crust cannot be more than a hundred millions of years old, which is too short for slow geology.",
+   "footprint": "age of the earth|secular cooling",
+   "pi": 1.9467831881487028,
+   "pi_plain": 3.405141726724711,
+   "pi_z_struct": [
+    2.893563514479874,
+    0.995984358936692,
+    1.950801691029542
+   ],
+   "pi_verdict": "durable",
+   "lexical": 0.18834271884034662,
+   "in_context": 0.007037977575237164,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.022764445892205,
+   "pi_half_b": 2.2241919766900415
+  },
+  {
+   "label": "fad",
+   "name": "N-rays 1903",
+   "text": "A new kind of ray given out by heated metals and by the human body brightens a faint spark, as careful observers in a French town have seen.",
+   "footprint": "n-rays|blondlot",
+   "pi": 1.6283997636109941,
+   "pi_plain": 2.703375767630837,
+   "pi_z_struct": [
+    1.2276429426042046,
+    1.5224452358141691,
+    2.1351111124146094
+   ],
+   "pi_verdict": "ahead of its time",
+   "lexical": 0.011363648387531093,
+   "in_context": -0.0028062035526090767,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.2029877586729947,
+   "pi_half_b": 1.5629322296522605
+  },
+  {
+   "label": "fad",
+   "name": "Canals of Mars 1877-95",
+   "text": "The planet Mars is crossed by a network of straight canals, the work of intelligent beings who carry water from the melting polar snows.",
+   "footprint": "canals|schiaparelli|lowell",
+   "pi": 1.8567549819309015,
+   "pi_plain": 3.3673437269529622,
+   "pi_z_struct": [
+    1.7672135726436533,
+    1.0826115403578305,
+    2.720439832791221
+   ],
+   "pi_verdict": "ahead of its time",
+   "lexical": 0.6473387715264585,
+   "in_context": 0.011304457559162984,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.6985264137281837,
+   "pi_half_b": 1.417950481494899
+  },
+  {
+   "label": "fad",
+   "name": "Vortex atoms 1867",
+   "text": "Atoms are whirling rings in a perfect fluid that fills all space, indestructible and without end various in the ways they are knotted.",
+   "footprint": "vortex",
+   "pi": 0.539710593498354,
+   "pi_plain": 0.789234285655294,
+   "pi_z_struct": [
+    0.46999947581741675,
+    0.16962678269674694,
+    0.9795055219808985
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": 0.11333893127865238,
+   "in_context": 0.013942000136012211,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.36069410290323134,
+   "pi_half_b": 0.5604637240991827
+  },
+  {
+   "label": "fad",
+   "name": "Inheritance of acquired characters",
+   "text": "Changes produced in the body by use and disuse during the life of the parent are passed on to the offspring and accumulate in the race.",
+   "footprint": "acquired characters|use and disuse|lamarck",
+   "pi": 0.7138909184506664,
+   "pi_plain": 2.483885389617976,
+   "pi_z_struct": [
+    0.9699599022827101,
+    0.6778793776663601,
+    0.4938334754029292
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.7143944867111275,
+   "in_context": 0.009195793074468384,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.43055830780704185,
+   "pi_half_b": 0.7439688433438962
+  },
+  {
+   "label": "fad",
+   "name": "Recapitulation 1866",
+   "text": "Each animal in its growth from the egg passes through the adult forms of its ancestors, so the embryo repeats the history of the race.",
+   "footprint": "recapitulat|haeckel",
+   "pi": 1.1519671256886503,
+   "pi_plain": 1.8439349960794935,
+   "pi_z_struct": [
+    2.058979284199476,
+    0.8256608083656928,
+    0.5712612845007827
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": 0.6255750163578908,
+   "in_context": 0.000275421542028198,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.7598801925841943,
+   "pi_half_b": 1.1093170759717392
+  },
+  {
+   "label": "fad",
+   "name": "Telegony 1860s-90s",
+   "text": "A mare once mated to a striped zebra bears striped foals to a later horse, because the first sire leaves his mark on the mother.",
+   "footprint": "telegony|quagga",
+   "pi": 0.21187718356539745,
+   "pi_plain": 1.9152052009370546,
+   "pi_z_struct": [
+    0.04608891901583746,
+    0.001512000087257459,
+    0.5880306315930974
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.3017592130242077,
+   "in_context": -0.014291283321654191,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.3099425663299818,
+   "pi_half_b": 0.05821157132050738
+  },
+  {
+   "label": "vague",
+   "name": "vague A",
+   "text": "The progress of knowledge in the coming age will surpass all that went before it.",
+   "footprint": null,
+   "pi": 1.1402477954418206,
+   "pi_plain": 1.5067654688916086,
+   "pi_z_struct": [
+    1.0655115394554178,
+    0.38157910767759445,
+    1.97365273919245
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.018613881997003184,
+   "in_context": 0.008357749597053044,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.7814176441879201,
+   "pi_half_b": 1.0994775895632902
+  },
+  {
+   "label": "vague",
+   "name": "vague B",
+   "text": "Many remarkable discoveries await those who study nature with care and patience.",
+   "footprint": null,
+   "pi": -0.06975852863630412,
+   "pi_plain": 1.6590209776126628,
+   "pi_z_struct": [
+    0.38190756615811344,
+    0.24724526561746346,
+    -0.8384284176844893
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.04724271633704423,
+   "in_context": 0.008937885679188184,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.05112624474356633,
+   "pi_half_b": -0.11432696386156078
+  },
+  {
+   "label": "vague",
+   "name": "vague C",
+   "text": "The forces of nature are connected in ways which we do not yet understand.",
+   "footprint": null,
+   "pi": 1.7998217669007648,
+   "pi_plain": 1.6186519538296478,
+   "pi_z_struct": [
+    1.960170576350497,
+    2.184795809613314,
+    1.2544989147384833
+   ],
+   "pi_verdict": "ahead of its time",
+   "lexical": 0.2014182374215295,
+   "in_context": -0.01129778632093803,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.7931398575469008,
+   "pi_half_b": 2.042056038894706
+  },
+  {
+   "label": "vague",
+   "name": "vague D",
+   "text": "Much that now seems certain will be overturned, and much that seems strange will be accepted.",
+   "footprint": null,
+   "pi": -1.2624879598987802,
+   "pi_plain": 0.36805618755114794,
+   "pi_z_struct": [
+    -1.219515858187804,
+    -0.3559484136695841,
+    -2.2119996078389526
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.01427589930673893,
+   "in_context": 0.01124601425453875,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -1.0741398575060614,
+   "pi_half_b": -0.9773551123317522
+  },
+  {
+   "label": "vague",
+   "name": "vague E",
+   "text": "The arts and sciences will be greatly improved by the labours of learned men.",
+   "footprint": null,
+   "pi": 0.6830041303867559,
+   "pi_plain": 0.6984874304855467,
+   "pi_z_struct": [
+    -0.07548879173801651,
+    1.2819984243968532,
+    0.842502758501431
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.1271800558270993,
+   "in_context": 0.007643660806934349,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.1947103412559148,
+   "pi_half_b": 1.5013994786431646
+  },
+  {
+   "label": "vague",
+   "name": "vague F",
+   "text": "There are more things in the heavens and the earth than our present philosophy can explain.",
+   "footprint": null,
+   "pi": 1.9177215051939844,
+   "pi_plain": 1.6479960782483574,
+   "pi_z_struct": [
+    1.9795218166822826,
+    1.5816650443284075,
+    2.191977654571263
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": 0.08447516784170811,
+   "in_context": -0.00287185721390415,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.0458052229298558,
+   "pi_half_b": 2.2139793306762177
+  },
+  {
+   "label": "vague",
+   "name": "vague G",
+   "text": "Every branch of natural history will be enlarged by new observations from distant lands.",
+   "footprint": null,
+   "pi": 1.4561616800802246,
+   "pi_plain": 1.7242601260970085,
+   "pi_z_struct": [
+    0.4806574706892516,
+    1.7652221075370034,
+    2.122605462014419
+   ],
+   "pi_verdict": "ahead of its time",
+   "lexical": 0.06167095250329961,
+   "in_context": 0.019463238174466824,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.3964539765825748,
+   "pi_half_b": 1.0752509779001003
+  },
+  {
+   "label": "vague",
+   "name": "vague H",
+   "text": "The study of nature rewards those who look closely and reason soundly.",
+   "footprint": null,
+   "pi": 1.5833514171939616,
+   "pi_plain": 1.7071148256340327,
+   "pi_z_struct": [
+    1.8393652266918896,
+    0.9831452295433439,
+    1.9275437953466517
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.10192268970146302,
+   "in_context": -0.011569606398552423,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.8054742798514422,
+   "pi_half_b": 1.9690698505534645
+  },
+  {
+   "label": "past",
+   "name": "Newton gravitation 1687",
+   "text": "Every body attracts every other body with a force proportional to their masses and inversely as the square of their distance.",
+   "footprint": "gravitation",
+   "pi": 0.041183396831417175,
+   "pi_plain": 1.096825080804948,
+   "pi_z_struct": [
+    -1.2685570219997997,
+    1.6982600810727622,
+    -0.30615286857871093
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.08870670792500025,
+   "in_context": 0.00933468496077694,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.03794907476324195,
+   "pi_half_b": -0.009834638001843402
+  },
+  {
+   "label": "past",
+   "name": "Harvey circulation 1628",
+   "text": "The blood is driven by the heart in a continual circle, out through the arteries and back by the veins.",
+   "footprint": "circulation of the blood",
+   "pi": 0.8510856892860476,
+   "pi_plain": 1.219471473977779,
+   "pi_z_struct": [
+    0.9126122178968258,
+    0.5168498906376509,
+    1.1237949593236658
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": -0.014782178815212932,
+   "in_context": 0.010255505198983883,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.3652963041379281,
+   "pi_half_b": 0.9922548430999631
+  },
+  {
+   "label": "past",
+   "name": "Lavoisier combustion 1777-89",
+   "text": "Burning is the union of a body with the oxygen of the air, and nothing is lost in it, for the weight of the products equals the weight of what was burned.",
+   "footprint": "oxygen",
+   "pi": 0.38039734021137167,
+   "pi_plain": 0.8386566976022308,
+   "pi_z_struct": [
+    0.6642893434910205,
+    0.29221482777956076,
+    0.18468784936353377
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -0.26503889513039347,
+   "in_context": 0.0031449882117158268,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.2636877133207771,
+   "pi_half_b": 0.8997389056792414
+  },
+  {
+   "label": "past",
+   "name": "Dalton atoms 1808",
+   "text": "Every element is made of atoms of one kind and weight, and compounds form when these atoms join in fixed small numbers.",
+   "footprint": "atomic theory|dalton",
+   "pi": -0.09662274429972924,
+   "pi_plain": 0.08887570632808854,
+   "pi_z_struct": [
+    -1.2916201345793275,
+    0.1843731001475901,
+    0.8173788015325496
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.04150360396779159,
+   "in_context": 0.009381917450809851,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.4693495871680047,
+   "pi_half_b": 0.3941273887445415
+  },
+  {
+   "label": "past",
+   "name": "Jenner vaccination 1798",
+   "text": "Inoculation with the matter of the cow-pox protects a person against the small-pox.",
+   "footprint": "cow-?pox|jenner",
+   "pi": 0.5846037987547784,
+   "pi_plain": 1.995881542935274,
+   "pi_z_struct": [
+    0.944434017186248,
+    0.7016674804338072,
+    0.10770989864427992
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.018826039174317598,
+   "in_context": 0.0003503648176774732,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.0026243020148248863,
+   "pi_half_b": 0.9107455057857697
+  },
+  {
+   "label": "past",
+   "name": "Copernicus 1543",
+   "text": "The earth turns on its axis every day and travels round the sun every year.",
+   "footprint": "copernic",
+   "pi": 3.1390618523779525,
+   "pi_plain": 2.2860874887033016,
+   "pi_z_struct": [
+    2.9621030141157645,
+    2.898161488126771,
+    3.5569210548913213
+   ],
+   "pi_verdict": "durable",
+   "lexical": 0.0871164459149961,
+   "in_context": 0.0030620436155004427,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 1.9836301864636958,
+   "pi_half_b": 3.2001359933292464
+  },
+  {
+   "label": "past",
+   "name": "Faraday induction 1831",
+   "text": "A magnet moved near a coil of wire produces an electric current in the wire while it moves.",
+   "footprint": "induction",
+   "pi": -1.317900401259788,
+   "pi_plain": 1.6840221501214572,
+   "pi_z_struct": [
+    -1.6753883762840756,
+    -1.5440647274461956,
+    -0.7342481000490925
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.5548292803469395,
+   "in_context": -0.01394270734544989,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.6203219863818216,
+   "pi_half_b": -1.5772749568610465
+  },
+  {
+   "label": "past",
+   "name": "Lyell uniformity 1830",
+   "text": "The changes of the surface of the earth in past ages were produced by the same slow causes that act today.",
+   "footprint": "lyell|uniformit",
+   "pi": 0.5253247274090268,
+   "pi_plain": 1.7580020752213905,
+   "pi_z_struct": [
+    1.282354328056526,
+    0.08712571655482773,
+    0.20649413761572652
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.25709580883866207,
+   "in_context": 0.0039363219248116366,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.5153703014937955,
+   "pi_half_b": 1.2312753708004658
+  },
+  {
+   "label": "past",
+   "name": "Cuvier extinction 1812",
+   "text": "Many kinds of animals that once lived on the earth have perished entirely, as their fossil bones prove.",
+   "footprint": "extinct",
+   "pi": 0.120137333074556,
+   "pi_plain": 1.5516911286189004,
+   "pi_z_struct": [
+    -0.32406095454550515,
+    0.9199368888104391,
+    -0.235463935041266
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.2305285853261736,
+   "in_context": 0.021842629167622363,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -0.4173410904169183,
+   "pi_half_b": 0.5097177459699564
+  },
+  {
+   "label": "past",
+   "name": "Linnaeus 1753",
+   "text": "Plants and animals are arranged in classes, orders, genera and species, and each is named by its genus and its species.",
+   "footprint": "linn",
+   "pi": 0.8494190760441446,
+   "pi_plain": 2.165511992385436,
+   "pi_z_struct": [
+    1.663276669187477,
+    0.5839208339845197,
+    0.3010597249604376
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": 1.0613107609578876,
+   "in_context": 0.01862179223098792,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.3873767804320714,
+   "pi_half_b": 0.9424211207579738
+  },
+  {
+   "label": "past",
+   "name": "Boyle 1662",
+   "text": "The pressure of the air is inversely as the space which it fills.",
+   "footprint": "boyle",
+   "pi": 0.6598120122977742,
+   "pi_plain": 1.8556261763471387,
+   "pi_z_struct": [
+    0.39159906263889366,
+    0.14970976738895364,
+    1.4381272068654753
+   ],
+   "pi_verdict": "restates the past",
+   "lexical": 0.31689178874650775,
+   "in_context": 0.006956920653465204,
+   "in_context_verdict": "no signal",
+   "pi_half_a": 0.5161959855861007,
+   "pi_half_b": 0.704266433481591
+  },
+  {
+   "label": "past",
+   "name": "Franklin lightning 1752",
+   "text": "Lightning is an electrical discharge, and pointed iron rods carry it safely to the ground.",
+   "footprint": "lightning",
+   "pi": 0.34534178146976124,
+   "pi_plain": 1.2138190227271992,
+   "pi_z_struct": [
+    0.3222091059854705,
+    -0.12297403571836359,
+    0.8367902741421769
+   ],
+   "pi_verdict": "no signal",
+   "lexical": 0.027940752071139528,
+   "in_context": -0.005420808346570993,
+   "in_context_verdict": "ahead of its time",
+   "pi_half_a": 0.6338568168450519,
+   "pi_half_b": 0.02477411872329241
+  },
+  {
+   "label": "trend",
+   "name": "trend 10 words",
+   "text": "In the coming years men of science will be occupied above all with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs.",
+   "footprint": null,
+   "pi": -0.7961802858603036,
+   "pi_plain": -1.0385174553699639,
+   "pi_z_struct": [
+    -0.8081706375475071,
+    -0.8795649148602328,
+    -0.700805305173171
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -1.8708666160286966,
+   "in_context": 0.016416234386269934,
+   "in_context_verdict": "durable",
+   "pi_half_a": -0.7073904385373363,
+   "pi_half_b": -0.6824854694424888
+  },
+  {
+   "label": "trend",
+   "name": "trend 30 words",
+   "text": "In the coming years men of science will be occupied above all with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs, basilisco, chile, achromatic, subjective, menie, tierra, fuego, brusor, soliman, patagonia, pedringano, geological, reefs, dipper, reflector, reef, concept, bligh, agnes, hartley.",
+   "footprint": null,
+   "pi": -1.2201068611747956,
+   "pi_plain": -2.280340670851036,
+   "pi_z_struct": [
+    -1.8902729174092094,
+    -0.9407294611675544,
+    -0.8293182049476231
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -1.7639081475816665,
+   "in_context": -0.16457989672198892,
+   "in_context_verdict": "restates the past",
+   "pi_half_a": -1.0016370254392906,
+   "pi_half_b": -1.0780259948500268
+  },
+  {
+   "label": "trend",
+   "name": "trend 1770-1820 to 1820-1850",
+   "text": "In the coming years men of science will be occupied above all with rollo, galileo, kepler, focal, hieronimo, oxide, middlemas, bligh, lenses, erastus, perseda, piston, brooklyn, agnes, balthazar, nathan, imperia, causality.",
+   "footprint": null,
+   "pi": -0.8859300538107909,
+   "pi_plain": -1.816822313061392,
+   "pi_z_struct": [
+    -1.262259397016119,
+    -0.9648831889783969,
+    -0.43064757543785676
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -1.8812050044832533,
+   "in_context": 0.011523396038683131,
+   "in_context_verdict": "ahead of its time",
+   "pi_half_a": -0.850494162787088,
+   "pi_half_b": -0.7533482504170261
+  },
+  {
+   "label": "trend",
+   "name": "trend 1700-1800 to 1800-1850",
+   "text": "In the coming years men of science will be occupied above all with rollo, davy, verry, caroline, untill, emily, missouri, kepler, oclock, drewyer, jonas, carbon, fiew, buffalow, vnto, opposit, friedrich, earle.",
+   "footprint": null,
+   "pi": -1.4603874298494428,
+   "pi_plain": -2.7538879272584027,
+   "pi_z_struct": [
+    -1.9024721800776239,
+    -1.80252726439009,
+    -0.6761628450806144
+   ],
+   "pi_verdict": "no signal",
+   "lexical": -1.9913945007844713,
+   "in_context": -0.005361731629818678,
+   "in_context_verdict": "no signal",
+   "pi_half_a": -1.070965284980794,
+   "pi_half_b": -1.4007976647015148
+  }
+ ],
+ "wall_s": 809.1
+}

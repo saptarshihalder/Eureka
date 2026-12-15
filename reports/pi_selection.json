@@ -1,0 +1,117 @@
+[
+ {
+  "args": {
+   "params": "all",
+   "whiten": "1"
+  },
+  "dev_auc_score": 0.571,
+  "dev_auc_score_struct": 0.762,
+  "dev_auc_lexical": 1.0,
+  "split_half_score": 0.65,
+  "split_half_score_struct": 0.768,
+  "chrono_auc_score": 0.574,
+  "chrono_auc_score_struct": 0.568,
+  "chrono_auc_lexical": 0.857,
+  "wall_s": 143.1,
+  "params": 2849472.0
+ },
+ {
+  "args": {
+   "params": "noemb",
+   "whiten": "1"
+  },
+  "dev_auc_score": 0.429,
+  "dev_auc_score_struct": 0.714,
+  "dev_auc_lexical": 1.0,
+  "split_half_score": 0.596,
+  "split_half_score_struct": 0.589,
+  "chrono_auc_score": 0.58,
+  "chrono_auc_score_struct": 0.522,
+  "chrono_auc_lexical": 0.857,
+  "wall_s": 126.3,
+  "params": 2063040.0
+ },
+ {
+  "args": {
+   "params": "all",
+   "whiten": "0"
+  },
+  "dev_auc_score": 0.595,
+  "dev_auc_score_struct": 0.643,
+  "dev_auc_lexical": 1.0,
+  "split_half_score": 0.871,
+  "split_half_score_struct": 0.821,
+  "chrono_auc_score": 0.529,
+  "chrono_auc_score_struct": 0.511,
+  "chrono_auc_lexical": 0.857,
+  "wall_s": 182.8,
+  "params": 2849472.0
+ },
+ {
+  "args": {
+   "params": "all",
+   "whiten": "1",
+   "rank": "0",
+   "trend": "0"
+  },
+  "dev_auc_score": 0.571,
+  "dev_auc_score_struct": 0.786,
+  "dev_auc_lexical": 1.0,
+  "split_half_score": 0.629,
+  "split_half_score_struct": 0.796,
+  "chrono_auc_score": 0.539,
+  "chrono_auc_score_struct": 0.577,
+  "chrono_auc_lexical": 0.857,
+  "wall_s": 179.6,
+  "params": 2849472.0
+ },
+ {
+  "args": {
+   "params": "cartridge",
+   "whiten": "1"
+  },
+  "dev_auc_score": 0.333,
+  "dev_auc_score_struct": 0.357,
+  "dev_auc_lexical": 1.0,
+  "split_half_score": 0.686,
+  "split_half_score_struct": 0.589,
+  "chrono_auc_score": 0.588,
+  "chrono_auc_score_struct": 0.547,
+  "chrono_auc_lexical": 0.857,
+  "wall_s": 232.6,
+  "params": 451584.0
+ },
+ {
+  "args": {
+   "params": "all",
+   "whiten": "1",
+   "cpd": "24"
+  },
+  "dev_auc_score": 0.5,
+  "dev_auc_score_struct": 0.762,
+  "dev_auc_lexical": 1.0,
+  "split_half_score": 0.764,
+  "split_half_score_struct": 0.821,
+  "chrono_auc_score": 0.603,
+  "chrono_auc_score_struct": 0.553,
+  "chrono_auc_lexical": 0.857,
+  "wall_s": 500.0,
+  "params": 2849472.0
+ },
+ {
+  "args": {
+   "params": "head",
+   "whiten": "1"
+  },
+  "dev_auc_score": 0.714,
+  "dev_auc_score_struct": 0.643,
+  "dev_auc_lexical": 1.0,
+  "split_half_score": 0.879,
+  "split_half_score_struct": 0.907,
+  "chrono_auc_score": 0.548,
+  "chrono_auc_score_struct": 0.566,
+  "chrono_auc_lexical": 0.857,
+  "wall_s": 344.1,
+  "params": 786432.0
+ }
+]
