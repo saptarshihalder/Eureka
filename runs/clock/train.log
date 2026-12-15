@@ -1,0 +1,146 @@
+379 dated docs after dedup (0 near-duplicates dropped, 0 with date conflicts)
+era (-10000,1850]: 131 train docs, 23 eval docs, 43.8 MB train text
+era (1850,1870]: 48 train docs, 8 eval docs, 16.9 MB train text
+era (1870,1890]: 57 train docs, 10 eval docs, 26.4 MB train text
+era (1890,1910]: 65 train docs, 12 eval docs, 27.9 MB train text
+era (1910,1918]: 21 train docs, 4 eval docs, 6.6 MB train text
+period tokenizer pieces: electron=2, radioactivity=6, relativity=4, quantum=2, photon=3, Einstein=5, spectrum=3, evolution=3, telegraph=5, oxygen=1, gravitation=3, selection=2, species=1, ether=2
+era (-10000,1850]: 13.09M train tokens, 2.98M eval tokens
+era (1850,1870]: 5.29M train tokens, 0.72M eval tokens
+era (1870,1890]: 8.17M train tokens, 0.43M eval tokens
+era (1890,1910]: 8.76M train tokens, 1.28M eval tokens
+era (1910,1918]: 2.13M train tokens, 0.48M eval tokens
+Chronoformer params: {'core': 2397888, 'cartridge': 451584, 'reasoner': 0}
+{"step": 0, "loss": 8.3591, "lr": 6e-05, "tok_per_s": 2962, "src": "era", "eval_1850": 8.3064}
+{"step": 50, "loss": 6.3575, "lr": 0.003, "tok_per_s": 12957, "src": "era"}
+{"step": 100, "loss": 5.7088, "lr": 0.002992, "tok_per_s": 12522, "src": "era"}
+{"step": 150, "loss": 5.2515, "lr": 0.002968, "tok_per_s": 12376, "src": "era"}
+{"step": 200, "loss": 5.2617, "lr": 0.002929, "tok_per_s": 12442, "src": "era"}
+{"step": 250, "loss": 5.1134, "lr": 0.002875, "tok_per_s": 12725, "src": "era", "eval_1850": 5.0519}
+{"step": 300, "loss": 5.0205, "lr": 0.002807, "tok_per_s": 12637, "src": "era"}
+{"step": 350, "loss": 4.6801, "lr": 0.002725, "tok_per_s": 12671, "src": "era"}
+{"step": 400, "loss": 4.7094, "lr": 0.00263, "tok_per_s": 12706, "src": "era"}
+{"step": 450, "loss": 4.5882, "lr": 0.002524, "tok_per_s": 12665, "src": "era"}
+{"step": 500, "loss": 4.493, "lr": 0.002408, "tok_per_s": 12599, "src": "era", "eval_1850": 4.5924}
+{"step": 550, "loss": 4.5742, "lr": 0.002282, "tok_per_s": 12423, "src": "era"}
+{"step": 600, "loss": 4.4557, "lr": 0.00215, "tok_per_s": 12324, "src": "era"}
+{"step": 650, "loss": 4.4637, "lr": 0.002011, "tok_per_s": 10771, "src": "era"}
+{"step": 700, "loss": 4.3849, "lr": 0.001868, "tok_per_s": 10869, "src": "era"}
+{"step": 750, "loss": 4.3177, "lr": 0.001723, "tok_per_s": 10790, "src": "era", "eval_1850": 4.3603}
+{"step": 800, "loss": 4.2435, "lr": 0.001577, "tok_per_s": 10881, "src": "era"}
+{"step": 850, "loss": 4.3108, "lr": 0.001432, "tok_per_s": 10923, "src": "era"}
+{"step": 900, "loss": 4.23, "lr": 0.001289, "tok_per_s": 10941, "src": "era"}
+{"step": 950, "loss": 4.272, "lr": 0.00115, "tok_per_s": 11013, "src": "era"}
+{"step": 1000, "loss": 4.1647, "lr": 0.001018, "tok_per_s": 11035, "src": "era", "eval_1850": 4.2031}
+{"step": 1050, "loss": 4.0197, "lr": 0.000892, "tok_per_s": 11086, "src": "era"}
+{"step": 1100, "loss": 4.1929, "lr": 0.000776, "tok_per_s": 11119, "src": "era"}
+{"step": 1150, "loss": 4.1041, "lr": 0.00067, "tok_per_s": 11141, "src": "era"}
+{"step": 1200, "loss": 3.9722, "lr": 0.000575, "tok_per_s": 11011, "src": "era"}
+{"step": 1250, "loss": 4.1275, "lr": 0.000493, "tok_per_s": 10908, "src": "era", "eval_1850": 4.1043}
+{"step": 1300, "loss": 3.981, "lr": 0.000425, "tok_per_s": 10886, "src": "era"}
+{"step": 1350, "loss": 4.0238, "lr": 0.000371, "tok_per_s": 10856, "src": "era"}
+{"step": 1400, "loss": 4.0256, "lr": 0.000332, "tok_per_s": 10841, "src": "era"}
+{"step": 1450, "loss": 3.9872, "lr": 0.000308, "tok_per_s": 10861, "src": "era"}
+{"step": 1499, "loss": 4.0461, "lr": 0.0003, "tok_per_s": 10794, "src": "era", "eval_1850": 4.0545}
+base era <= 1850 done in 571s; ledger audit {'cutoff': 1850, 'total_mass': 12287999.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 3.9032, "lr": 0.0001, "tok_per_s": 25041, "src": "replay", "eval_1870": 4.2088}
+{"step": 50, "loss": 4.3037, "lr": 0.001983, "tok_per_s": 22546, "src": "era"}
+{"step": 100, "loss": 4.1211, "lr": 0.001879, "tok_per_s": 23201, "src": "era"}
+{"step": 150, "loss": 4.4302, "lr": 0.001693, "tok_per_s": 23188, "src": "era"}
+{"step": 200, "loss": 4.2086, "lr": 0.001444, "tok_per_s": 23138, "src": "era"}
+{"step": 250, "loss": 4.2109, "lr": 0.001159, "tok_per_s": 22549, "src": "era", "eval_1870": 4.2005}
+{"step": 300, "loss": 4.308, "lr": 0.000867, "tok_per_s": 22477, "src": "era"}
+{"step": 350, "loss": 4.2111, "lr": 0.0006, "tok_per_s": 22339, "src": "era"}
+{"step": 400, "loss": 4.1803, "lr": 0.000386, "tok_per_s": 22319, "src": "era"}
+{"step": 450, "loss": 4.2009, "lr": 0.000248, "tok_per_s": 22444, "src": "era"}
+{"step": 499, "loss": 4.3064, "lr": 0.0002, "tok_per_s": 22590, "src": "era", "eval_1870": 4.199}
+era <= 1870 done in 91s; ledger audit {'cutoff': 1870, 'total_mass': 16383999.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 4.2198, "lr": 0.0001, "tok_per_s": 24592, "src": "replay", "eval_1890": 4.2757}
+{"step": 50, "loss": 4.3351, "lr": 0.001983, "tok_per_s": 23082, "src": "era"}
+{"step": 100, "loss": 4.1792, "lr": 0.001879, "tok_per_s": 24055, "src": "era"}
+{"step": 150, "loss": 4.2321, "lr": 0.001693, "tok_per_s": 23566, "src": "era"}
+{"step": 200, "loss": 4.2384, "lr": 0.001444, "tok_per_s": 23748, "src": "era"}
+{"step": 250, "loss": 4.1855, "lr": 0.001159, "tok_per_s": 24100, "src": "era", "eval_1890": 4.2705}
+{"step": 300, "loss": 4.0773, "lr": 0.000867, "tok_per_s": 23834, "src": "replay"}
+{"step": 350, "loss": 4.2156, "lr": 0.0006, "tok_per_s": 23716, "src": "era"}
+{"step": 400, "loss": 4.2757, "lr": 0.000386, "tok_per_s": 23144, "src": "era"}
+{"step": 450, "loss": 4.2985, "lr": 0.000248, "tok_per_s": 22896, "src": "era"}
+{"step": 499, "loss": 3.8475, "lr": 0.0002, "tok_per_s": 22653, "src": "replay", "eval_1890": 4.2693}
+era <= 1890 done in 91s; ledger audit {'cutoff': 1890, 'total_mass': 20479992.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 4.3776, "lr": 0.0001, "tok_per_s": 22350, "src": "era", "eval_1910": 4.246}
+{"step": 50, "loss": 4.3406, "lr": 0.001983, "tok_per_s": 22250, "src": "era"}
+{"step": 100, "loss": 4.3902, "lr": 0.001879, "tok_per_s": 22801, "src": "era"}
+{"step": 150, "loss": 4.3503, "lr": 0.001693, "tok_per_s": 23115, "src": "era"}
+{"step": 200, "loss": 4.3141, "lr": 0.001444, "tok_per_s": 23397, "src": "era"}
+{"step": 250, "loss": 4.2553, "lr": 0.001159, "tok_per_s": 23312, "src": "era", "eval_1910": 4.2394}
+{"step": 300, "loss": 4.0631, "lr": 0.000867, "tok_per_s": 22943, "src": "replay"}
+{"step": 350, "loss": 4.2242, "lr": 0.0006, "tok_per_s": 23055, "src": "era"}
+{"step": 400, "loss": 4.3747, "lr": 0.000386, "tok_per_s": 23049, "src": "era"}
+{"step": 450, "loss": 4.3004, "lr": 0.000248, "tok_per_s": 22910, "src": "era"}
+{"step": 499, "loss": 3.9345, "lr": 0.0002, "tok_per_s": 22771, "src": "replay", "eval_1910": 4.2377}
+era <= 1910 done in 90s; ledger audit {'cutoff': 1910, 'total_mass': 24575986.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 4.3975, "lr": 0.0001, "tok_per_s": 22922, "src": "replay", "eval_1918": 4.3748}
+{"step": 50, "loss": 4.4068, "lr": 0.001983, "tok_per_s": 23132, "src": "era"}
+{"step": 100, "loss": 4.3144, "lr": 0.001879, "tok_per_s": 21878, "src": "era"}
+{"step": 150, "loss": 4.4236, "lr": 0.001693, "tok_per_s": 21724, "src": "era"}
+{"step": 200, "loss": 4.225, "lr": 0.001444, "tok_per_s": 21814, "src": "replay"}
+{"step": 250, "loss": 4.3189, "lr": 0.001159, "tok_per_s": 22036, "src": "era", "eval_1918": 4.3717}
+{"step": 300, "loss": 4.2944, "lr": 0.000867, "tok_per_s": 22261, "src": "replay"}
+{"step": 350, "loss": 4.1934, "lr": 0.0006, "tok_per_s": 22630, "src": "replay"}
+{"step": 400, "loss": 4.323, "lr": 0.000386, "tok_per_s": 22414, "src": "era"}
+{"step": 450, "loss": 4.3579, "lr": 0.000248, "tok_per_s": 22341, "src": "era"}
+{"step": 499, "loss": 4.2764, "lr": 0.0002, "tok_per_s": 22201, "src": "replay", "eval_1918": 4.3706}
+era <= 1918 done in 92s; ledger audit {'cutoff': 1918, 'total_mass': 28671972.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+done in 1004s: {1850: 'runs/clock/cartridge_1850.pt', 1870: 'runs/clock/cartridge_1870.pt', 1890: 'runs/clock/cartridge_1890.pt', 1910: 'runs/clock/cartridge_1910.pt', 1918: 'runs/clock/cartridge_1918.pt'}
+eras-only: reusing tokenizer, shards, core and base cartridge in runs/clock
+era training: lr 0.003, memory values x10.0
+resumed base era <= 1850: {'core': 2397888, 'cartridge': 451584, 'reasoner': 0}; ledger audit {'cutoff': 1850, 'total_mass': 12288000.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 3.9032, "lr": 0.00015, "tok_per_s": 10144, "src": "replay", "eval_1870": 4.2088}
+{"step": 50, "loss": 4.2865, "lr": 0.002974, "tok_per_s": 11787, "src": "era"}
+{"step": 100, "loss": 4.088, "lr": 0.002819, "tok_per_s": 12245, "src": "era"}
+{"step": 150, "loss": 4.3678, "lr": 0.00254, "tok_per_s": 12087, "src": "era"}
+{"step": 200, "loss": 4.1458, "lr": 0.002167, "tok_per_s": 10801, "src": "era"}
+{"step": 250, "loss": 4.1602, "lr": 0.001738, "tok_per_s": 10171, "src": "era", "eval_1870": 4.1827}
+{"step": 300, "loss": 4.2259, "lr": 0.001301, "tok_per_s": 10382, "src": "era"}
+{"step": 350, "loss": 4.1449, "lr": 0.0009, "tok_per_s": 10634, "src": "era"}
+{"step": 400, "loss": 4.1189, "lr": 0.000579, "tok_per_s": 10345, "src": "era"}
+{"step": 450, "loss": 4.1368, "lr": 0.000372, "tok_per_s": 9943, "src": "era"}
+{"step": 499, "loss": 4.2204, "lr": 0.0003, "tok_per_s": 10052, "src": "era", "eval_1870": 4.1783}
+era <= 1870 done in 205s; ledger audit {'cutoff': 1870, 'total_mass': 16384000.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 4.171, "lr": 0.00015, "tok_per_s": 8058, "src": "replay", "eval_1890": 4.256}
+{"step": 50, "loss": 4.2963, "lr": 0.002974, "tok_per_s": 12211, "src": "era"}
+{"step": 100, "loss": 4.1471, "lr": 0.002819, "tok_per_s": 12462, "src": "era"}
+{"step": 150, "loss": 4.1713, "lr": 0.00254, "tok_per_s": 12579, "src": "era"}
+{"step": 200, "loss": 4.1886, "lr": 0.002167, "tok_per_s": 12466, "src": "era"}
+{"step": 250, "loss": 4.1337, "lr": 0.001738, "tok_per_s": 12480, "src": "era", "eval_1890": 4.2372}
+{"step": 300, "loss": 4.0298, "lr": 0.001301, "tok_per_s": 12418, "src": "replay"}
+{"step": 350, "loss": 4.171, "lr": 0.0009, "tok_per_s": 12364, "src": "era"}
+{"step": 400, "loss": 4.1974, "lr": 0.000579, "tok_per_s": 12336, "src": "era"}
+{"step": 450, "loss": 4.2372, "lr": 0.000372, "tok_per_s": 12353, "src": "era"}
+{"step": 499, "loss": 3.8499, "lr": 0.0003, "tok_per_s": 12372, "src": "replay", "eval_1890": 4.2302}
+era <= 1890 done in 166s; ledger audit {'cutoff': 1890, 'total_mass': 20480000.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 4.3423, "lr": 0.00015, "tok_per_s": 12912, "src": "era", "eval_1910": 4.2171}
+{"step": 50, "loss": 4.2845, "lr": 0.002974, "tok_per_s": 12113, "src": "era"}
+{"step": 100, "loss": 4.3222, "lr": 0.002819, "tok_per_s": 12325, "src": "era"}
+{"step": 150, "loss": 4.2915, "lr": 0.00254, "tok_per_s": 12298, "src": "era"}
+{"step": 200, "loss": 4.2088, "lr": 0.002167, "tok_per_s": 12352, "src": "era"}
+{"step": 250, "loss": 4.1718, "lr": 0.001738, "tok_per_s": 11452, "src": "era", "eval_1910": 4.1992}
+{"step": 300, "loss": 4.0768, "lr": 0.001301, "tok_per_s": 10554, "src": "replay"}
+{"step": 350, "loss": 4.1836, "lr": 0.0009, "tok_per_s": 10052, "src": "era"}
+{"step": 400, "loss": 4.3075, "lr": 0.000579, "tok_per_s": 9721, "src": "era"}
+{"step": 450, "loss": 4.2327, "lr": 0.000372, "tok_per_s": 9397, "src": "era"}
+{"step": 499, "loss": 3.9415, "lr": 0.0003, "tok_per_s": 9254, "src": "replay", "eval_1910": 4.1935}
+era <= 1910 done in 222s; ledger audit {'cutoff': 1910, 'total_mass': 24576000.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+{"step": 0, "loss": 4.3456, "lr": 0.00015, "tok_per_s": 6166, "src": "replay", "eval_1918": 4.32}
+{"step": 50, "loss": 4.3349, "lr": 0.002974, "tok_per_s": 7872, "src": "era"}
+{"step": 100, "loss": 4.2098, "lr": 0.002819, "tok_per_s": 8012, "src": "era"}
+{"step": 150, "loss": 4.3021, "lr": 0.00254, "tok_per_s": 8157, "src": "era"}
+{"step": 200, "loss": 4.1847, "lr": 0.002167, "tok_per_s": 8093, "src": "replay"}
+{"step": 250, "loss": 4.1665, "lr": 0.001738, "tok_per_s": 8042, "src": "era", "eval_1918": 4.3219}
+{"step": 300, "loss": 4.2199, "lr": 0.001301, "tok_per_s": 7852, "src": "replay"}
+{"step": 350, "loss": 4.1541, "lr": 0.0009, "tok_per_s": 7832, "src": "replay"}
+{"step": 400, "loss": 4.1519, "lr": 0.000579, "tok_per_s": 7698, "src": "era"}
+{"step": 450, "loss": 4.213, "lr": 0.000372, "tok_per_s": 7601, "src": "era"}
+{"step": 499, "loss": 4.2296, "lr": 0.0003, "tok_per_s": 7518, "src": "replay", "eval_1918": 4.3212}
+era <= 1918 done in 273s; ledger audit {'cutoff': 1918, 'total_mass': 28672004.0, 'post_cutoff_mass': 0.0, 'slots_touched_by_future': 0, 'clean': True}
+done in 868s: {1850: 'runs/clock/cartridge_1850.pt', 1870: 'runs/clock/cartridge_1870.pt', 1890: 'runs/clock/cartridge_1890.pt', 1910: 'runs/clock/cartridge_1910.pt', 1918: 'runs/clock/cartridge_1918.pt'}

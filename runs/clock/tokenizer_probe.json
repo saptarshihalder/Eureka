@@ -1,0 +1,128 @@
+[
+ {
+  "word": "electron",
+  "pieces": 2,
+  "split": [
+   " elect",
+   "ron"
+  ]
+ },
+ {
+  "word": "radioactivity",
+  "pieces": 6,
+  "split": [
+   " r",
+   "ad",
+   "io",
+   "act",
+   "iv",
+   "ity"
+  ]
+ },
+ {
+  "word": "relativity",
+  "pieces": 4,
+  "split": [
+   " rel",
+   "at",
+   "iv",
+   "ity"
+  ]
+ },
+ {
+  "word": "quantum",
+  "pieces": 2,
+  "split": [
+   " quant",
+   "um"
+  ]
+ },
+ {
+  "word": "photon",
+  "pieces": 3,
+  "split": [
+   " ph",
+   "ot",
+   "on"
+  ]
+ },
+ {
+  "word": "Einstein",
+  "pieces": 5,
+  "split": [
+   " E",
+   "in",
+   "st",
+   "e",
+   "in"
+  ]
+ },
+ {
+  "word": "spectrum",
+  "pieces": 3,
+  "split": [
+   " spe",
+   "ct",
+   "rum"
+  ]
+ },
+ {
+  "word": "evolution",
+  "pieces": 3,
+  "split": [
+   " ev",
+   "ol",
+   "ution"
+  ]
+ },
+ {
+  "word": "telegraph",
+  "pieces": 5,
+  "split": [
+   " te",
+   "le",
+   "g",
+   "ra",
+   "ph"
+  ]
+ },
+ {
+  "word": "oxygen",
+  "pieces": 1,
+  "split": [
+   " oxygen"
+  ]
+ },
+ {
+  "word": "gravitation",
+  "pieces": 3,
+  "split": [
+   " gra",
+   "v",
+   "itation"
+  ]
+ },
+ {
+  "word": "selection",
+  "pieces": 2,
+  "split": [
+   " se",
+   "lection"
+  ]
+ },
+ {
+  "word": "species",
+  "pieces": 1,
+  "split": [
+   " species"
+  ]
+ },
+ {
+  "word": "ether",
+  "pieces": 2,
+  "split": [
+   " e",
+   "ther"
+  ]
+ }
+]

@@ -1,0 +1,6 @@
+{
+  "max_year": 1849.0,
+  "lineage": [
+    "tokenizer:text<=1850<= 1849"
+  ]
+}
