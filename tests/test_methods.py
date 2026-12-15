@@ -1,0 +1,162 @@
+"""Tests for the judge, the panel, structured law search, the Swanson engine and the leak audit."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from hindsight.audit.leak_power import (calibrated_audit, hc_null, higher_criticism, leave_one_out_nulls,  # noqa: E402
+                                        replica_audit)
+from hindsight.data.document import Document  # noqa: E402
+from hindsight.labs.structured import structured_discover  # noqa: E402
+from hindsight.links.swanson import all_unlinked_pairs, build_slice, graph_features, labels_for  # noqa: E402
+from hindsight.reward.influence import CountSketch, LexicalFuture, auc, perm_test_auc, spearman  # noqa: E402
+from hindsight.reward.panel import (period_vocabulary, preregister, verify_prereg,  # noqa: E402
+                                    vocabulary_violations)
+
+
+def _doc(i, year, text):
+    return Document(doc_id=f"d{i}", text=text, claimed_year=year, year=year)
+
+
+# ------------------------------------------------------------------------------ judge statistics
+def test_countsketch_preserves_inner_products():
+    g = torch.Generator().manual_seed(0)
+    x, y = torch.randn(20000, generator=g), torch.randn(20000, generator=g)
+    y = 0.6 * x + 0.8 * y
+    cs = CountSketch(20000, 4096, seed=1)
+    sx, sy = cs(x), cs(y)
+    true = float(x @ y / (x.norm() * y.norm()))
+    est = float(sx @ sy / (sx.norm() * sy.norm()))
+    assert abs(est - true) < 0.05
+
+
+def test_auc_and_permutation_test():
+    assert auc([3, 4, 5], [0, 1, 2]) == 1.0
+    assert auc([1, 1], [1, 1]) == 0.5
+    assert perm_test_auc([5, 6, 7, 8, 9], [0, 1, 2, 3, 4], n=2000) < 0.01
+    assert perm_test_auc([0, 1, 2], [3, 4, 5], n=2000) > 0.9
+    assert spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+
+
+def test_lexical_baseline_rewards_words_that_rise():
+    past = [_doc(i, 1840, "the steam engine and the horse carriage " * 50) for i in range(3)]
+    fut = [_doc(10 + i, 1860, "the telegraph wire and the steam engine " * 50) for i in range(3)]
+    lex = LexicalFuture(past, fut)
+    assert lex.score("telegraph wire") > lex.score("horse carriage")
+
+
+# ------------------------------------------------------------------------------ panel
+def test_vocabulary_rule_and_preregistration(tmp_path):
+    docs = [_doc(0, 1840, "Water carries disease. water water disease disease"), _doc(1, 1900, "bacteria " * 9)]
+    vocab = period_vocabulary(docs, 1850)
+    assert vocabulary_violations("Water carries disease", vocab, min_count=1) == []
+    assert vocabulary_violations("Bacteria in water", vocab, min_count=1) == ["bacteria"]
+    panel = tmp_path / "panel.json"
+    panel.write_text(json.dumps({"ideas": [{"label": "discovery", "text": "x"}]}))
+    cfg = {"params": "head", "seed": 0}
+    out = tmp_path / "prereg.json"
+    preregister(panel, cfg, ["H1"], out, analysis={"n": 1})
+    assert verify_prereg(out, panel, cfg)["hypotheses"] == ["H1"]
+    with pytest.raises(ValueError):
+        verify_prereg(out, panel, {"params": "all", "seed": 0})
+    rec = json.loads(out.read_text())
+    rec["hypotheses"] = ["H1 (edited)"]
+    out.write_text(json.dumps(rec))
+    with pytest.raises(ValueError):
+        verify_prereg(out, panel, cfg)
+    preregister(panel, cfg, ["H1"], out)
+    panel.write_text(json.dumps({"ideas": []}))
+    with pytest.raises(ValueError):
+        verify_prereg(out, panel, cfg)
+
+
+# ------------------------------------------------------------------------------ structured law search
+def test_structured_search_finds_an_inverse_square_law_and_extrapolates():
+    rng = np.random.default_rng(0)
+    x = np.linspace(1.0, 5.0, 12)
+    y = 2.5 / x ** 2 * (1 + rng.normal(0, 0.005, x.size))
+    res = structured_discover(x[None], y, 0.005 * y, budget=60)
+    pred = res.best.predict(np.array([[10.0]]))[0]
+    assert abs(pred - 0.025) / 0.025 < 0.02
+
+
+def test_structured_search_finds_a_rydberg_form():
+    n = np.arange(3.0, 9.0)
+    y = 1.0 / (0.002743 - 0.01097 / n ** 2)
+    res = structured_discover(n[None], y, 1e-4 * y, budget=80)
+    pred = res.best.predict(np.array([[12.0]]))[0]
+    true = 1.0 / (0.002743 - 0.01097 / 144)
+    assert abs(pred - true) / true < 0.005
+
+
+# ------------------------------------------------------------------------------ Swanson engine
+def test_swanson_slice_counts_abc_paths_and_future_links():
+    past = [_doc(i, 1840, "apple berry. berry cherry. dates elder.") for i in range(3)]
+    fut = [_doc(10 + i, 1860, "apple cherry. dates elder. apple dates berry.") for i in range(3)]
+    sl = build_slice(past + fut, 1850, 20, n_concepts=10, skip_top=0, min_book_df=1)
+    idx = {w: i for i, w in enumerate(sl.concepts)}
+    assert {"apple", "berry", "cherry", "dates", "elder"} <= set(idx)
+    pairs = all_unlinked_pairs(sl)
+    keys = [tuple(sorted((sl.concepts[i], sl.concepts[j]))) for i, j in pairs]
+    assert ("apple", "cherry") in keys and ("apple", "berry") not in keys
+    y = labels_for(sl, pairs)
+    f = graph_features(sl, pairs)
+    k_ac, k_ad = keys.index(("apple", "cherry")), keys.index(("apple", "dates"))
+    assert y[k_ac] and f["common neighbours"][k_ac] == 1 and f["common neighbours"][k_ad] == 0
+
+
+# ------------------------------------------------------------------------------ leak audit
+def test_replica_audit_flags_an_outlier_and_not_a_replica():
+    rng = np.random.default_rng(0)
+    reps = [(float(a), float(b)) for a, b in rng.normal(0, 1, (8, 2))]
+    assert replica_audit((-6.0, -6.0), reps).p_contrast < 0.01
+    assert replica_audit((0.0, 0.0), reps).p_contrast > 0.2
+    loo = leave_one_out_nulls(reps)
+    assert len(loo) == 8 and all(0 < a.p_future < 1 for a in loo)
+
+
+def test_higher_criticism_detects_a_sparse_shift():
+    rng = np.random.default_rng(1)
+    control = rng.normal(0, 1, 60)
+    clean = rng.normal(0, 1, 60)
+    sparse = clean.copy()
+    sparse[:4] -= 6
+    assert higher_criticism(sparse, control) > higher_criticism(clean, control)
+    nh = hc_null(60, draws=500)
+    null_delta = rng.normal(0, 1, 60)
+    assert calibrated_audit(sparse, null_delta, nh)["p_min_bonferroni"] < 0.01
+    assert calibrated_audit(clean, null_delta, nh)["p_hc"] > 0.01
+
+
+def test_replay_audit_passes_the_honest_run_and_catches_a_forged_record():
+    import dataclasses
+
+    from hindsight.audit.replay import replay_audit, train_recorded, weights_sha256
+    from hindsight.data.shards import TokenStream
+    from hindsight.model.chronoformer import ChronoConfig, Chronoformer
+    from hindsight.train.pretrain import TrainConfig
+
+    torch.manual_seed(0)
+    base = Chronoformer(ChronoConfig(vocab_size=64, d_model=32, n_layers=2, n_heads=4, n_kv_heads=2, d_ff=64,
+                                     max_seq_len=16, memory_layers=(1,), mem_n_keys=8, mem_heads=1, mem_topk=4,
+                                     mem_key_dim=16))
+    def stream(n, seed):
+        r = np.random.default_rng(seed)
+        return TokenStream(tokens=r.integers(0, 64, n).astype(np.int32), years=np.full(n, 1840, np.int16),
+                           doc_idx=np.zeros(n, np.int32), doc_ids=[f"s{seed}"])
+
+    past, leak = stream(4000, 1), stream(400, 2)
+    cfg = TrainConfig(steps=6, batch_size=4, seq_len=12, lr=1e-2, warmup=2, seed=3, replay_frac=0.0, log_every=10_000)
+    honest, rec = train_recorded(base, past, cfg)
+    assert replay_audit(rec, base, past, shipped=honest)["passed"]
+    cfg_leak = dataclasses.replace(cfg, replay_frac=0.2)
+    leaked, rec_leak = train_recorded(base, past, cfg_leak, replay=[leak])
+    forged = dataclasses.replace(rec, weights_sha256=weights_sha256(leaked))
+    out = replay_audit(forged, base, past, shipped=leaked)
+    assert not out["passed"] and not out["weights_match"] and out["max_abs_weight_diff"] > 0
+    assert replay_audit(rec_leak, base, past, replay=[leak], shipped=leaked)["passed"]
