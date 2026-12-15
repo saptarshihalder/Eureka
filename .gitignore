@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Corpus files are large (the cleaned PG-19 file alone is ~190 MB); fetch them with scripts/fetch_corpus.py
+data/raw/
+data/cache/
+data/clean/*.jsonl
+data/*.log
+
+# Scratch output
+runs/clock_lowlr/
+runs/debug/
+runs/logs/
+*.log
+!runs/clock/train.log
