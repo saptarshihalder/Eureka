@@ -1,0 +1,26 @@
+{
+ "panel": "hybrid_controls.json",
+ "panel_sha256": "850892f8b4d5f7942fd82134b4da7923d44fa9bd8d350cd19beecc9daf92693d",
+ "config": {
+  "budget": 300,
+  "alpha": 0.01,
+  "min_rest": 20,
+  "search_seed": "index of the law within its length",
+  "success": "median relative error on the held-out points <= max(0.05, 3 * noise)",
+  "proposer_prior_signature": "4d0c13e5ae89f3a8",
+  "proposer_sha256": "dc403870f3ceea7b5b618539414965dc3022430d53ce26243e01fd288894f3cc"
+ },
+ "config_sha256": "f76829f920877dd603c9e32fa14abd735a7aeb177a45d825faece03c5fe398dd",
+ "hypotheses": [
+  "HC1: on the 96 fresh random laws the hybrid solves more than the structured search alone (McNemar p < 0.05)",
+  "HC2: the gap between history and random laws remains for the hybrid (Fisher p < 0.05)"
+ ],
+ "analysis": {
+  "primary": "exact one-sided McNemar test (binomial on discordant pairs) that the hybrid solves more fresh laws than the structured search alone",
+  "secondary": "one-sided Fisher exact test that history (33/33 in the demo run) is solved more often than the fresh random laws by the hybrid",
+  "descriptive": "microverse proposer alone on the same laws; escalation counts; solve rate among escalated laws",
+  "level": 0.05
+ },
+ "created_utc": "2026-12-15T19:31:08Z",
+ "record_sha256": "05c4fd14d8928904b4fa790b38e2136c4447f24ec50c87148ce800d85ae11a32"
+}
