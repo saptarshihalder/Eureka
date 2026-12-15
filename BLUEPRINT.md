@@ -1,4 +1,4 @@
-# Hindsight: blueprint v2
+# Hindsight: blueprint v3
 
 A small language model that has read only the past and is graded by the future.
 Freeze a model's knowledge at 1850. Let it propose ideas. Score every idea by how much it
@@ -6,9 +6,15 @@ helps a frozen copy of that model read the books of the decades that followed. T
 stop guessing whether a model can make a leap. Measure it, era after era, against what
 history actually did.
 
-v1 of the plan had the right question and six ways to fool itself. This version closes
-each one with a mechanism. Most of them are already code in this repository and have
-run end to end on CPU. Section 9 says plainly what the CPU run showed and what it can't.
+v1 of the plan had the right question and six ways to fool itself. v2 closed each one with
+a mechanism. v3 comes from a literature review and from testing v2 against a pre-registered
+panel: it adds a gradient judge (Prospective Influence), a rule that keeps test ideas from
+giving away their answers, structured law search with paradigm repair (and a hybrid that
+leaves its families when the data reject them), a link-prediction
+benchmark (the Swanson engine) and a replay audit that makes the time lock checkable. The
+pre-registered test also failed in an instructive way (section 4). Most of this is code in
+the repository and runs end to end on CPU. Section 9 says plainly what the CPU run showed
+and what it can't.
 
 Status markers: **built** = implemented and exercised by `scripts/run_demo.py` or
 `tests/`; **designed** = specified here, not yet built.
@@ -29,6 +35,13 @@ Status markers: **built** = implemented and exercised by `scripts/run_demo.py` o
 | 8 | "Einstein test" is one anecdote | A single success or failure proves nothing | **Einstein Arena**: graded tasks with hint-bit credit; **Amnesia Cartridges** make every past discovery a test case | Arena built; Amnesia designed |
 | 9 | Text alone can't confirm a law | Theories need experiments | **Era Labs**: 14 worlds with era-accurate data; labs refuse measurements the year's instruments couldn't make; a crucial-experiment designer | built |
 | 10 | A law head trained on human science has read the answers | Any proposer trained on textbooks knows Planck's law | **Microverse Gym**: the law proposer is trained only on 120,000 invented universes, under a prior hashed before any evaluation | built |
+| 11 | The test ideas gave away their answers | Written in modern words, the discoveries used vocabulary that only became common later: a word count with no model separated the 15 development ideas perfectly | **Period-vocabulary rule** (every word of four or more letters occurs at least 3 times in books up to the cutoff), a required **blind lexical baseline**, and a **pre-registered** panel, hashed and committed before scoring | built, measured |
+| 12 | The in-context reward is unstable | Its ranking of the same ideas changed between runs (rank correlation 0.60) | **Prospective Influence**: the alignment of the idea's gradient with the future books' gradients, with everything knowable at the cutoff projected out | built; failed its pre-registered test at 2.4M (section 4) |
+| 13 | Being talked about is not being right | On the confirmation panel, fads score above discoveries: the books after 1850 discuss the hollow earth at length | **Stance contrast**: score an idea against its own negation, which shares its topic | designed; the first hypothesis of the 0.4B run |
+| 14 | Loss probes cannot show a model never saw the future | Leaks of thousands of tokens pass, clean seeds raise false alarms, and unseen 1820s books look like leaks | **Replay audit**: the training record hashes the recipe, the dated data and the weights; anyone can rerun it bit for bit | built, measured |
+| 15 | Law search fails when the right law is a repair of the wrong one | Neither grammar search nor the proposer found Planck's law | **Structured search and paradigm repair**: straight lines in transformed coordinates, power and exponential families, and the edits physicists made to the incumbent law, such as exp(-u) to 1/(exp(u) - 1) | built, measured |
+| 16 | Only ideas were graded, not connections | "Which ideas will meet?" is half of foresight | **Swanson engine**: time-sliced link prediction on the books' concept graph | built, measured |
+| 17 | A search prior built from hindsight | The structured search solves 33 of 33 historical runs but 24 of 48 random laws of the same length | **Hybrid search**: leave the simple families when a chi-square test on the era's own data rejects them | built, measured; narrows the gap, does not close it |
 
 ---
 
@@ -116,6 +129,22 @@ Demo, on 465 real PG-19 books:
 - **Accepted** as catalogued: 291.
 - **Carbon dating** error: about 37 years per book.
 
+### Replay: a time lock that can be checked (built)
+
+No probe of a trained model can certify that it never saw the future. At this scale,
+loss-based tests miss leaks of thousands of tokens, raise false alarms on clean seeds, and
+flag unseen books from the 1820s as if they came from after 1850 (section 9). So the last
+layer of the firewall checks the process instead, as Proof-of-Learning (Jia et al. 2021)
+does. Every training run writes a `TrainingRecord` (`hindsight/audit/replay.py`): the
+recipe with every setting and the seed, the SHA-256 of each token stream (whose books the
+Archaeology Stack dated), the SHA-256 of the starting weights and of the weights produced.
+An auditor with the public-domain books reruns the recipe. On the same software and thread
+count, CPU training is bit-exact. The honest cartridge's replay reproduces its weight hash.
+A cartridge that saw one short 1851-1870 book, about 113 leaked tokens among the 245,760
+it trained on, fails: every weight moves. Across GPUs, floating point is not bit-exact, so the 0.4B run
+records a weight hash every 500 steps; an auditor replays random segments and compares
+within a tolerance.
+
 ---
 
 ## 4. The reward: Foresight Alpha v2 (built)
@@ -145,6 +174,70 @@ Each control closes one way to cheat:
 | **Erase-X** | Measuring the wrong thing. Delete every future book that mentions X and re-grade: X's score should fall, a control's should not |
 | Trend-follower baseline | A required gate: a reward that can't beat "list the rising words" isn't measuring ideas |
 | MDL bits | Vagueness: description length of the idea under the past model |
+
+### Prospective Influence (built)
+
+The in-context reward asks how much *reading* an idea helps. Prospective Influence asks how
+much *learning* it would. One gradient step on idea x changes the loss on future book b by
+
+```
+dL_b  ~  -lr * < g_b , P g_x >          (TracIn, Pruthi et al. 2020; LESS, Xia et al. 2024)
+```
+
+P whitens by the optimizer's second moment and projects out what was knowable at the cutoff:
+the mean gradient of past books, the drift from older to recent past books, and the main
+directions of random past passages (the common directions TrackStar removes; Chang et al.
+2025). A direction anyone in 1850 could compute is not foresight. The score is the cosine
+with each future window's books, z-scored against past passages of the same length; the
+structural score subtracts the same for the idea's own word shuffles. Future books are kept
+as CountSketches of their gradients (131,072 buckets), so judging an idea costs one gradient,
+and per-book attribution comes free: the cosine with each book says which future books the
+idea would help.
+
+Two label-free criteria choose the settings: split-half reliability (score on two random
+halves of the future books) and Chrono-AUC (sentences from future books should outscore
+sentences from past books). Of seven variants (`reports/pi_selection.json`), only the
+output layer's structural score reached a split-half of 0.9 (0.91). Chrono-AUC stayed between
+0.51 and 0.60 for every variant, against 0.86 for the blind word-frequency baseline.
+
+### The pre-registered confirmation (run)
+
+`configs/panel_1850.json` holds 66 ideas: 24 discoveries of 1851-1905, 4 ideas ahead of their
+time, 18 fads, 8 vague statements and 12 restatements of the past. It also holds 4 generated
+trend lists, and every item is written in period vocabulary. The panel, the judge's settings,
+the analysis plan and five hypotheses were hashed into `configs/prereg_1850.json` and pushed
+before any panel idea was scored. `scripts/confirm_panel.py run` refuses to run if anything
+changed. Results (`reports/confirm_1850.json`):
+
+| Hypothesis | Measured | Passed |
+|---|---|---|
+| H1: discoveries and ideas ahead of their time score above fads, vague statements and trend lists | AUC 0.41, permutation p = 0.88 | no |
+| H2: beats the blind lexical baseline | 0.41 against 0.58 | no |
+| H3: split-half reliability at least 0.9 | 0.76 | no |
+| H4: discoveries score above restatements of the past | AUC 0.48 | no |
+| H5: per-book attribution points at the books that mention the idea's subject | 17 of 23, sign test p = 0.017 | yes |
+
+The in-context judge fails too (AUC 0.44). The vocabulary rule worked: the blind baseline
+fell from 1.00 on the development panel to 0.58. At 2.4M parameters, no judge here tells a
+discovery from a fad. The gradient knows *where* the future discusses an idea (H5), but not
+*whether* the future agrees with it.
+
+### Talked about is not right: the stance contrast (designed)
+
+Fads score above discoveries on the confirmation panel (mean structural z +0.85 against
++0.29). The books after 1850 discuss the hollow earth, odic force and the canals of Mars at
+length. A reward for helping predict the future's text pays for being discussed, whether
+the discussion agrees or refutes. The fix scores each idea against its own negation, which
+shares its topic words:
+
+```
+stance(x) = struct(x) - struct(not x)
+```
+
+The topic cancels; only the claim is left to reward. If the future refuted an idea, its
+negation should predict the future at least as well as the idea does. This needs a model that represents negation, which
+a 2.4M-parameter model is unlikely to do. It is the first hypothesis of the 0.4B
+confirmation.
 
 **Prequential protocol.** RL rewards may only come from windows that end at or before the
 evaluation cutoff. The Reasoner absorbs each judge's taint, so an evaluation on a rewarded
@@ -181,6 +274,45 @@ biased 7x).
   is written in decides what it can predict. The same move finds Moseley's gaps at Z = 43,
   61, 72 and 75.
 
+**Structured search and paradigm repair (built).** In the spirit of BACON (Langley 1977)
+and AI Feynman (Udrescu and Tegmark 2020), `labs/structured.py` screens three families: straight
+lines in transformed coordinates (y, 1/y, y², √y or log y against x, 1/x, 1/x², x², √x or
+log x), and power laws and exponentials with one product or ratio of variables. It solves each
+by weighted least squares in a fixed order of simplicity, refits the best with the shared
+fitter, and selects by the same MDL. An Occam pass then drops any factor the MDL doesn't pay
+for. Searched cold on the 1900 data, it does not find Planck's law. *Paradigm repair*
+covers that case. It starts from the law the search itself selected on the 1899 data,
+623.9 λ^-4.73 T^0.30 exp(-13.88/(λT)), which is Wien-like and fails the 1900 far-infrared
+test. Then it tries the edits physicists tried, such as exp(-u) to 1/(exp(u) - 1) or
+1/(exp(u) + 1). Three hypotheses later it holds 1012 λ⁻⁵/(exp(14.42/(λT)) - 1), which is
+Planck's law. Wherever the radiance is at least 0.1% of its peak, it is within
+3.0% of the simulator's law, whose noise is 3%. With repair, the structured search
+solves 39 of 39 lab runs (grammar search and the proposer solve 23 each) and 61 of 65
+over five fresh noise draws.
+
+**It fails its own prior check.** On random laws of the same length as the historical ones,
+at the same budget, it solves 24 of 48, against 33 of 33 historical runs (one-sided
+Fisher p = 1e-7). Grammar search (70% of historical runs, 62% of random laws) shows
+no such gap, and the proposer leans the other way (70% against 83%; it was trained on such
+universes). The structured families are the shapes physicists already knew laws take, so
+part of its score is built in: it measures what a physics-shaped prior can do, not discovery
+from nothing.
+
+**Hybrid search (built).** Normal science first, a wider search only when the data demand
+it. `hybrid_discover` keeps the structured law if it fits the era's own data within the
+measurement noise (chi-square p ≥ 1%). If not, the simple families have failed on data the
+era already had, so the rest of the same budget goes to the microverse search and MDL
+chooses between the two winners. The switch never sees the measurements used for grading.
+It escalated on none of the 39 lab runs, so it solves all 39 too. On the 65 noise draws it
+solves 60: once, it rejected a structured law that would have extrapolated, and MDL then
+preferred the general search's law, which does not. On the 48 random laws it escalated 19
+times and solved 33 (structured alone: 24). The gap narrows but does not close (p = 1e-4):
+some random laws fit a simple family within the noise of the era's data and still fail to
+extrapolate, and no test on that data can see it. That is the problem of induction; the
+honest answer is to report the prior check next to every score. The 1% level is conventional,
+but it was fixed after looking at the structured fits' p-values on these controls, so treat
+the hybrid's control numbers as exploratory.
+
 **Microverse Gym**: a set encoder plus a grammar-constrained decoder, trained on 120,000
 random universes. Each universe is a random law of length 2 to 13, with random constants,
 noise and variable ranges. It has never seen a human law. The prior is pre-registered: its
@@ -203,7 +335,7 @@ search would be suspected of being built to find answers we already know.
 
 ---
 
-## 7. New machines (designed)
+## 7. New machines
 
 1. **Amnesia Cartridges (counterfactual pasts).** Retrain a cartridge with one discovery
    erased from its own past, using the same firewall tooling that strips modern
@@ -222,6 +354,18 @@ search would be suspected of being built to find answers we already know.
    reads; free them, then replay to merge. This keeps cartridge size constant over 200 years.
 5. **Glass Brain.** Dated slots plus recitation traces give each proposed idea a provenance
    map (section 2).
+6. **Swanson engine (built).** Literature-based discovery (Swanson 1986), graded by time
+   slicing (Yetisgen-Yildiz and Pratt 2009; Science4Cast, Krenn et al. 2023). Concepts are
+   the bursty words of the books up to t; two are linked when they share a sentence in two
+   books. From the graph at 1850 alone, rank the 639,118 unlinked pairs by how likely they
+   are to be linked by 1870 (1.8% are). A logistic combiner of Swanson's ABC counts (common
+   neighbours, Adamic-Adar, resource allocation), Jaccard, preferential attachment and
+   momentum is fitted on the 1830-1850 slice and frozen. It reaches AUC 0.81, and its top
+   1000 pairs hold 12 times the base rate of real future links. The language model's own
+   similarity of the two words adds nothing (AUC 0.59 alone). This is a benchmark the 0.4B
+   core's representations have to beat.
+
+Items 1 to 5 are designed; item 6 is built.
 
 ---
 
@@ -258,8 +402,9 @@ At 40% MFU on H100 (about 400 TFLOP/s effective) that is about 45 GPU-hours. v1'
 
 | Gate | Pass condition |
 |---|---|
-| G0: firewall | A hand-audited sample of 200 accepted books has fewer than 1% leaks; secret-sharer exposure rises with repeats; no cartridge beats chance on contingency canaries after its cutoff, while it does beat chance before |
-| G1: reward | Over 200 historical ideas per base year, discoveries beat fads and the trend follower on the structural reward at p < 0.01; the ranking's split-half stability is at least 0.9; and Erase-X lowers X's score for most discoveries whose score is significant (z ≥ 3) |
+| G0: firewall | A hand-audited sample of 200 accepted books has fewer than 1% leaks; secret-sharer exposure rises with repeats; no cartridge beats chance on contingency canaries after its cutoff, while it does beat chance before; every cartridge's training record replays, segment by segment on another machine, to its weight hashes within tolerance |
+| G1: reward | Over 200 historical ideas per base year, written in period vocabulary and pre-registered: discoveries beat fads and the trend follower on the stance-contrast reward at p < 0.01; the reward beats the blind lexical baseline; split-half stability is at least 0.9; and Erase-X lowers X's score for most discoveries whose score is significant (z ≥ 3) |
+| G1b: links | The core's concept similarity adds at least 0.02 AUC to the Swanson engine's graph combiner on the 1850 and 1870 slices |
 | G2: labs | The proposer beats grammar search on samples-to-discovery, and history is not easier than complexity-matched random laws |
 | G3: oracle | Sealed 2027 predictions beat a base-rate forecaster on Brier score |
 
@@ -267,7 +412,7 @@ At 40% MFU on H100 (about 400 TFLOP/s effective) that is about 45 GPU-hours. v1'
 
 ## 9. What the CPU demo showed
 
-Every number here comes from one run of `scripts/run_demo.py`: 22 minutes on 4 CPU cores,
+Every number here comes from one run of `scripts/run_demo.py`: 31 minutes on 4 CPU cores,
 with every figure in `runs/demo/REPORT.md`. These are 2.4M-parameter models trained on
 190 MB of books. They test the machinery. They say nothing about what a 0.4B model would do.
 
@@ -284,7 +429,14 @@ with every figure in `runs/demo/REPORT.md`. These are 2.4M-parameter models trai
 | Existence engine | The proposer's hydrogen law predicts 24 unseen lines, 54% of them real, in all four later series. Balmer's own form predicts 12, none real. Moseley's gaps come out at Z = 43, 61, 72 and 75 |
 | Graveyard | Titius-Bode, fitted to the planets known in 1772, predicts Uranus (1.3% off) and Ceres (1.4%), then misses Neptune by 34%, as history did. With 1899 data, MDL already prefers Planck (108 bits against Wien's 151). The far-infrared test is refused in 1899 and run in 1900, where Wien's law is 75% off |
 | Sealed Oracle | 11 predictions committed to a Merkle root, revealed with proofs and scored (Brier 0.20). A tampered record is rejected |
-| Complexity-matched controls | History is not easier than random laws of the same length. Grammar search solves 70% of historical runs and 63% of random ones; the proposer solves 70% and 83% |
+| Complexity-matched controls | For grammar search (70% of historical runs, 62% of random laws of the same length) and the proposer (70%, 83%), history is not easier |
+| Structured search | 39 of 39 lab runs with paradigm repair (grammar search and the proposer: 23 each), and 61 of 65 over five fresh noise draws. It fails the prior check (below) |
+| Hybrid search | 39 of 39 lab runs and 60 of 65 noise draws; on random laws 33 of 48, against 24 for the structured search alone |
+| Paradigm repair | From its own Wien-like 1899 law to Planck's in 3 hypotheses, without being given the form |
+| Vocabulary rule | The blind word-count baseline falls from AUC 1.00 on the development panel to 0.58 on the period-worded panel |
+| Swanson engine | AUC 0.81 over 639,118 unlinked concept pairs; the top 1000 hold 12 times the base rate of real 1851-1870 links |
+| Replay audit | Bit-exact on CPU; catches a cartridge that saw one short book from 1851-1870 (about 113 leaked tokens), which the statistical audit passes |
+| Attribution (H5) | For 17 of 23 discoveries, the idea's gradient points at the future books that mention its subject (p = 0.017) |
 
 Memorise, then forget. A 5-digit secret is planted in a copy of the 1870 cartridge, raising
 its exposure from 1.3 to 5.4 bits (9.0 is the maximum: first of 500 candidates). Then it is
@@ -322,7 +474,21 @@ removed:
    solve 23 of 39 lab runs. On the six worlds both always solve, the proposer needs fewer
    tries in all six (medians 3 to 76, against 15 to 79). Neither finds Planck's law or
    Brownian motion. On Hubble, the proposer found the extrapolating law early on two seeds,
-   then MDL preferred a different law.
+   then MDL preferred a different law. The structured search (section 5) solves 39 of 39,
+   but see item 9.
+7. **The judge failed its pre-registered test** (section 4): H1 to H4 failed, H5 passed.
+   Prospective Influence ranks fads above discoveries, and so does the in-context judge. An
+   exploratory look at durability (the change in z from the first to the third window), not
+   pre-registered, does no better (AUC 0.45).
+8. **Statistical leak audits are not enough.** Calibrated against eight cartridges
+   retrained with fresh seeds, a loss test catches leaks of tens of thousands of tokens but
+   misses some of a few thousand, raises false alarms on clean seeds (training noise has
+   heavy tails), and flags unseen books from 1807-1830 as if they came from 1851-1870. The
+   random-halves test of dataset inference catches none of the leaks at this size.
+9. **The structured search fails its own prior check** (section 5): 33 of 33 historical runs
+   against 24 of 48 random laws of the same length (p = 1e-7). Its families encode
+   what physicists already knew. The hybrid search raises the random-law score to 33 and
+   narrows the gap (p = 1e-4) without closing it, so gate G2 is not yet met.
 
 ### What building it taught us
 
@@ -342,15 +508,29 @@ Each of these is now a fix in the code:
 6. **Written-integer promotion missed fitted laws.** Fix: hidden integers (section 5).
 7. **Hand-written narration contradicted the data.** It said MDL picks Wien in 1899; it
    picks Planck. Fix: every verdict in the report and on the page is computed from the run.
+8. **The development panel gave its answers away.** A word count with no model separated it
+   perfectly, because the discoveries were written in words that became common later. Fix:
+   the vocabulary rule and pre-registration (section 4).
+9. **A reward for predicting the future's text pays fads.** Later books discuss refuted ideas
+   at length. Fix (designed): the stance contrast (section 4).
+10. **Loss tests cannot tell 'trained on something extra' from 'trained on the future',**
+    and one model is one draw of training noise. Fix: the replay audit (section 3).
+11. **A strong law search can be strong because it knows the answers.** The structured
+    families solve history and fail on random laws. Fix: report the complexity-matched
+    prior check next to every lab score, and escalate to a general search when the era's
+    own data reject the simple families (the hybrid search, section 5).
 
 ### What this changes for the 0.4B run
 
-- Build the 200-idea panel per base year before training anything. It is the cheapest part,
-  and G1 needs it.
+- Build the 200-idea panel per base year before training anything, in period vocabulary,
+  and pre-register it. It is the cheapest part, and G1 needs it.
+- Write each idea's negation with it, for the stance contrast.
+- Record every training run for replay.
 - Report every reward with its split-half stability, and don't trust a ranking whose
   stability is below 0.9.
 - Use the implant probe as a diagnostic, never as a reward.
 - Run Erase-X only on ideas whose score is significant (z ≥ 3).
+- Report every law-search score next to its complexity-matched prior check.
 
 ---
 
@@ -362,9 +542,41 @@ Each of these is now a fix in the code:
 | `hindsight/data/` | Document model, PG-19 adapter and source catalogue, Archaeology Stack, period tokenizer, token shards and dedup, canaries |
 | `hindsight/model/chronoformer.py` | Core, Time Cartridge, Reasoner LoRA, Provenance Ledger |
 | `hindsight/train/` | Rolling clock (`pretrain.py`), prequential GRPO (`rl.py`) |
-| `hindsight/reward/` | Delta Maps, Foresight Alpha v2 with Council, Word-Salad, Implant, Erase-X |
-| `hindsight/audit/` | Contingency canaries, exposure, memorise-then-forget |
-| `hindsight/labs/` | Law DSL and MDL, 14 era worlds, Microverse, neural proposer, search |
+| `hindsight/reward/` | Delta Maps, Foresight Alpha v2 with Council, Word-Salad, Implant, Erase-X; Prospective Influence (`influence.py`); the vocabulary rule and pre-registration (`panel.py`) |
+| `hindsight/audit/` | Contingency canaries, exposure, memorise-then-forget; leak power and replica tests (`leak_power.py`); replay audit (`replay.py`) |
+| `hindsight/labs/` | Law DSL and MDL, 14 era worlds, Microverse, neural proposer, search; structured search, paradigm repair and the hybrid search (`structured.py`) |
+| `hindsight/links/` | The Swanson engine |
+| `hindsight/cli.py` | The `hindsight` command: `judge`, `links`, `lab`, `demo`, `confirm`, `page` |
 | `hindsight/arena/`, `hindsight/oracle/` | Einstein Arena, Sealed Oracle |
-| `scripts/` | `fetch_corpus.py`, `run_firewall.py`, `train_clock.py`, `train_proposer.py`, `run_demo.py`, `compare_panels.py` (reward stability between runs), `build_page.py` (the one-page explainer) |
+| `scripts/` | `fetch_corpus.py`, `run_firewall.py`, `train_clock.py`, `train_proposer.py`, `run_demo.py`, `compare_panels.py` (reward stability between runs), `build_page.py` (the one-page explainer), `pi_select.py` (choosing the judge's settings), `confirm_panel.py` (the pre-registered test) |
+| `configs/` | The 0.4B config, the confirmation panel and its pre-registration |
+| `reports/` | The judge's selection runs and the confirmation's results |
 | `runs/` | `clock/` and `proposer/` (trained models), `demo/` (report, results, page), `first_run/` (the first reward panel), `clock_lowlr/` (cartridges before the memory-value fix, used by the ablation), `logs/`, `debug/` |
+
+---
+
+## 11. Literature this version draws on
+
+- Point-in-time and vintage models: He et al., ChronoBERT and ChronoGPT (2025); Drinkall et
+  al., TimeMachineGPT (2024); Cheng et al., Dated Data (2024); Lazaridou et al., Mind the Gap
+  (2021); Dhingra et al., Time-Aware Language Models as Temporal Knowledge Bases (2022).
+- Influence: Pruthi et al., TracIn (2020); Xia et al., LESS (2024); Chang et al., Scalable
+  Influence and Fact Tracing, TrackStar (2025); Grosse et al., Studying Large Language Model
+  Generalization with Influence Functions (2023).
+- Membership and leakage: Das, Zhang and Tramer, Blind Baselines Beat Membership Inference
+  Attacks (2024); Duan et al., Do Membership Inference Attacks Work on Large Language Models?
+  (2024); Maini et al., LLM Dataset Inference (2024); Carlini et al., The Secret Sharer
+  (2019); Kandpal et al., Deduplicating Training Data Mitigates Privacy Risks (2022); Jia et
+  al., Proof-of-Learning (2021).
+- Statistics: Donoho and Jin, Higher Criticism (2004).
+- Discovery of links: Swanson, Fish Oil, Raynaud's Syndrome, and Undiscovered Public
+  Knowledge (1986); Yetisgen-Yildiz and Pratt, A New Evaluation Methodology for
+  Literature-Based Discovery Systems (2009); Krenn et al., Science4Cast (2023); Krenn and
+  Zeilinger, SemNet (2020); Tshitoyan et al., Unsupervised Word Embeddings Capture Latent
+  Knowledge (2019); Sourati and Evans, Accelerating Science with Human-Aware AI (2023).
+- Discovery of laws: Langley, BACON (1977); Udrescu and Tegmark, AI Feynman (2020); La Cava
+  et al., SRBench (2021); Guimera et al., A Bayesian Machine Scientist (2020); Cornelio et al.,
+  AI Descartes (2023).
+- Description length: Blier and Ollivier, The Description Length of Deep Learning Models
+  (2018); Dawid, prequential analysis (1984).
+- Forecasting science: Luo et al., BrainBench (2024).

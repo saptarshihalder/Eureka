@@ -14,3 +14,7 @@ runs/debug/
 runs/logs/
 *.log
 !runs/clock/train.log
+
+# Packaging
+*.egg-info/
+build/
