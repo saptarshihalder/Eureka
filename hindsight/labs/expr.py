@@ -323,12 +323,14 @@ def snap_constants(law: Law, X, y, sigma, rel_tol: float = 0.06) -> Law:
 
 
 def fit_law(expr: Expr, X: np.ndarray, y: np.ndarray, sigma: np.ndarray, target: str = "y",
-            rng: np.random.Generator | None = None, snap: bool = True) -> Law:
+            rng: np.random.Generator | None = None, snap: bool = True, init: np.ndarray | None = None) -> Law:
     if expr.n_consts > max(1, len(y) - 2):  # more constants than the data can pin down
         return Law(expr, np.ones(expr.n_consts), np.zeros(expr.n_consts, bool), float("inf"), len(y), target)
     if target == "1/y":
         y, sigma = 1.0 / y, sigma / (y * y)
-    c, ch, sd = fit_constants(expr, X, y, sigma, rng=rng, return_sd=True)
+    if init is not None and len(init) != expr.n_consts:
+        init = None
+    c, ch, sd = fit_constants(expr, X, y, sigma, rng=rng, init=init, return_sd=True)
     law = Law(expr, c, np.zeros(expr.n_consts, dtype=bool), ch, len(y), target, sd)
     if snap and np.isfinite(ch) and expr.n_consts:
         law = snap_constants(law, X, y, sigma)
