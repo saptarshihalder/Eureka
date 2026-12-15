@@ -1,0 +1,132 @@
+{
+ "_comment": "Production plan for Hindsight-0.4B. Same code paths as the CPU demo (ChronoConfig, TrainConfig); sizes and data change.",
+ "model": {
+  "vocab_size": 32768,
+  "d_model": 1024,
+  "n_layers": 32,
+  "n_heads": 16,
+  "n_kv_heads": 4,
+  "d_ff": 2816,
+  "max_seq_len": 2048,
+  "memory_layers": [
+   10,
+   21
+  ],
+  "mem_n_keys": 256,
+  "mem_heads": 4,
+  "mem_topk": 32,
+  "mem_key_dim": 256,
+  "lora_rank": 16,
+  "params": {
+   "core": "~0.39e9 (embeddings tied)",
+   "cartridge": "~1.35e8 per cutoff (2 x 65,536 slots x 1024), sparse: 32 slots read per token per layer",
+   "reasoner": "~6e6 (LoRA rank 16 on attention and MLP projections)"
+  }
+ },
+ "tokenizer": {
+  "type": "byte-level BPE",
+  "trained_on": "base-era training text only (<= 1850, all four languages)",
+  "taint": 1850
+ },
+ "clock": {
+  "base": 1850,
+  "historical_cutoffs": [
+   1855,
+   1860,
+   1865,
+   1870,
+   1875,
+   1880,
+   1885,
+   1890,
+   1895,
+   1900,
+   1905,
+   1910,
+   1915,
+   1920,
+   1925,
+   1930
+  ],
+  "federal_bridge_cutoffs": [
+   1940,
+   1950,
+   1960,
+   1970,
+   1980,
+   1990
+  ],
+  "modern_cutoffs": [
+   1995,
+   2000,
+   2005,
+   2010,
+   2015,
+   2020,
+   2025
+  ],
+  "note": "US public domain advances one publication year every 1 January (works from 1930 entered it in 2026); the historical track extends as it does."
+ },
+ "data": {
+  "base_core_tokens": 16000000000.0,
+  "base_sources": [
+   "HathiTrust / Internet Archive public-domain scans <= 1850 (en, de, fr, la)",
+   "British Library 19th-century books",
+   "Gallica, Deutsches Textarchiv, Wikisource (Polyglot Past)",
+   "Chronicling America newspapers <= 1850",
+   "Biodiversity Heritage Library <= 1850"
+  ],
+  "cartridge_tokens_each": 500000000.0,
+  "federal_bridge_sources": [
+   "USPTO full-text patents",
+   "NACA / NASA technical reports",
+   "NBS / NIST publications",
+   "USGS bulletins",
+   "OSTI reports"
+  ],
+  "modern_sources": [
+   "arXiv CC-licensed subset",
+   "PubMed Central open-access subset (CC licences)",
+   "federal works"
+  ],
+  "firewall": "Archaeology Stack on every document; MinHash cross-era dedup; quarantine on two late signals or carbon z > 4",
+  "held_out_per_window": "15% of documents, split by document, never trained on by any cartridge"
+ },
+ "training": {
+  "core": {
+   "steps": "16e9 tokens at 2M tokens/batch = 8000 steps",
+   "lr": 0.003,
+   "warmup": 400,
+   "schedule": "cosine to 10%",
+   "weight_decay": 0.05
+  },
+  "cartridge": {
+   "tokens": 500000000.0,
+   "lr": 0.003,
+   "value_lr_mult": 10.0,
+   "replay_frac": 0.25,
+   "init": "previous cutoff's cartridge"
+  },
+  "reasoner": {
+   "method": "prequential GRPO",
+   "group": 16,
+   "kl": 0.05,
+   "reward": "alpha_struct",
+   "judges": "every window ending <= the evaluation cutoff"
+  }
+ },
+ "compute": {
+  "core_flops": "6 x 0.39e9 x 16e9 = 3.7e19",
+  "cartridge_flops": "4 x 0.39e9 x (29 x 5e8) = 2.3e19",
+  "judges_rl_labs_flops": "~0.5e19",
+  "total_flops": "~6.5e19",
+  "h100_hours_at_40pct_mfu": 45,
+  "budget_usd": "300-600 including reruns (v1 estimate holds)"
+ },
+ "gates": {
+  "G0_firewall": "hand-audited 200 accepted books < 1% leaks; secret-sharer exposure rises with repeats; contingency canaries: above chance before cutoff, at chance after",
+  "G1_reward": "over 200 historical ideas per base year, discoveries > fads and > trend follower on alpha_struct (p < 0.01); split-half rank stability of alpha_struct >= 0.9; Erase-X lowers X's score for most discoveries whose score is significant (z >= 3); implant probe used as a diagnostic only",
+  "G2_labs": "proposer beats grammar search on samples-to-discovery; history not easier than complexity-matched random laws",
+  "G3_oracle": "sealed 2027 predictions beat a base-rate forecaster on Brier score"
+ }
+}
