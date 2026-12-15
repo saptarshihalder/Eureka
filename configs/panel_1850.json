@@ -1,0 +1,517 @@
+{
+ "about": "Confirmation panel for the 1850 judge. Written before any of these ideas was scored. Each idea is stated the way its proponents stated it, in words a writer of 1850 could use (where a word was too rare in the period books it was replaced: the Asiatic pestilence for cholera, an acid distilled from coal for carbolic acid, a zebra for the quagga) (every lowercase word of four or more letters must occur at least three times in the books dated 1850 or earlier). Labels: discovery = proposed 1851-1905 and still accepted; ahead = stated before 1850 or ignored for decades, later vindicated; fad = widely discussed in or after 1850 and later rejected; vague = no claim; past = established before 1850; trend = word lists generated from the data. The 15 ideas in scripts/run_demo.py are the development set and are not repeated here.",
+ "ideas": [
+  {
+   "label": "discovery",
+   "name": "Snow 1854",
+   "year": 1854,
+   "footprint": "cholera",
+   "text": "The Asiatic pestilence is spread by water tainted with the discharges of the sick; the people who drank from one pump fell ill, and pure water stops the disease."
+  },
+  {
+   "label": "discovery",
+   "name": "Virchow 1858",
+   "year": 1858,
+   "footprint": "cellular pathology|virchow",
+   "text": "Every cell arises from a cell, and every disease is a change in the life of the cells of which the body is built."
+  },
+  {
+   "label": "discovery",
+   "name": "Fossil man 1856-63",
+   "year": 1863,
+   "footprint": "neanderthal|antiquity of man",
+   "text": "The skull found in a cave near the Rhine belongs to an ancient and savage race of men, older than any history and now extinct."
+  },
+  {
+   "label": "discovery",
+   "name": "Antiquity of man 1859",
+   "year": 1859,
+   "footprint": "antiquity of man|flint implements|palaeolithic",
+   "text": "Flint tools shaped by human hands lie in the same gravel beds as the bones of the mammoth, so man is far older than six thousand years."
+  },
+  {
+   "label": "discovery",
+   "name": "Birds from reptiles 1861-68",
+   "year": 1868,
+   "footprint": "archaeopteryx|birds and reptiles",
+   "text": "Birds are descended from reptiles; the fossil bird with teeth and a long jointed tail found in the slate quarries joins the two classes."
+  },
+  {
+   "label": "discovery",
+   "name": "Kekule 1858-65",
+   "year": 1865,
+   "footprint": "benzene|kekul",
+   "text": "Each atom of carbon has four units of combining power, carbon atoms link with one another in chains, and in some compounds six of them close into a ring."
+  },
+  {
+   "label": "discovery",
+   "name": "Lister 1867",
+   "year": 1867,
+   "footprint": "antiseptic|carbolic|lister",
+   "text": "Putrefaction in wounds is caused by living germs from the air; dressing wounds with an acid distilled from coal kills them and prevents the poisoning of the blood."
+  },
+  {
+   "label": "discovery",
+   "name": "Helium 1868",
+   "year": 1868,
+   "footprint": "helium|prominences",
+   "text": "A bright yellow line in the light of the red flames around the sun belongs to no known element, but to a new substance found in the sun alone."
+  },
+  {
+   "label": "discovery",
+   "name": "Broca 1861",
+   "year": 1861,
+   "footprint": "aphasia|broca|convolution",
+   "text": "The faculty of articulate speech resides in one definite part of the brain, the third fold of the left front lobe; injury there destroys speech."
+  },
+  {
+   "label": "discovery",
+   "name": "Bates 1862",
+   "year": 1862,
+   "footprint": "mimicry|bates",
+   "text": "Harmless butterflies copy the colours of nauseous kinds which birds refuse, and by this likeness they escape being eaten, so the likeness grows closer."
+  },
+  {
+   "label": "discovery",
+   "name": "Huggins 1864",
+   "year": 1864,
+   "footprint": "nebula|huggins",
+   "text": "Some nebulae are not clusters of stars but masses of glowing gas, for their light gives only a few bright lines in the prism."
+  },
+  {
+   "label": "discovery",
+   "name": "Kinetic theory 1857-60",
+   "year": 1860,
+   "footprint": "kinetic theory|molecular motion|clerk maxwell",
+   "text": "The pressure of a gas is the blows of its flying particles, and their velocities are scattered about the mean according to the law of errors."
+  },
+  {
+   "label": "discovery",
+   "name": "Bessemer 1856",
+   "year": 1856,
+   "footprint": "bessemer|converter",
+   "text": "Blowing a blast of cold air through molten pig iron burns out the carbon and turns it into steel or malleable iron, without any fuel."
+  },
+  {
+   "label": "discovery",
+   "name": "Self-exciting dynamo 1866-67",
+   "year": 1867,
+   "footprint": "dynamo|dynamo-electric",
+   "text": "A machine whose own currents strengthen its electro-magnets can turn mechanical power into strong electric currents without any permanent magnet."
+  },
+  {
+   "label": "discovery",
+   "name": "Germ theory of disease 1876-82",
+   "year": 1882,
+   "footprint": "bacteri|bacill|microbe|micro-organism",
+   "text": "Each contagious disease is caused by its own kind of minute living organism, which can be grown apart from the body and gives the same disease when put back."
+  },
+  {
+   "label": "discovery",
+   "name": "Hertz 1888",
+   "year": 1888,
+   "footprint": "electric waves|hertz",
+   "text": "Electric disturbances travel through space as waves with the velocity of light, and they can be reflected and refracted like light."
+  },
+  {
+   "label": "discovery",
+   "name": "Rontgen 1895",
+   "year": 1895,
+   "footprint": "x-rays|rontgen|roentgen|röntgen",
+   "text": "Rays from the glass of an exhausted tube pass through flesh and wood but are stopped by bone and metal, and they darken a plate made sensitive to light."
+  },
+  {
+   "label": "discovery",
+   "name": "Radioactivity 1896-98",
+   "year": 1898,
+   "footprint": "radio-?activ|radium|becquerel",
+   "text": "Salts of uranium give out of themselves, without end, invisible rays which pass through black paper and make the air a conductor of electricity."
+  },
+  {
+   "label": "discovery",
+   "name": "Electron 1897",
+   "year": 1897,
+   "footprint": "electron|corpuscle",
+   "text": "The rays in an exhausted tube are streams of particles far smaller than an atom of hydrogen, each carrying a charge of negative electricity."
+  },
+  {
+   "label": "discovery",
+   "name": "Arrhenius 1896",
+   "year": 1896,
+   "footprint": "carbonic acid in the (air|atmosphere)|arrhenius",
+   "text": "Carbonic acid in the air holds back the heat radiated by the earth, so that doubling its quantity would raise the temperature of the globe several degrees."
+  },
+  {
+   "label": "discovery",
+   "name": "Weismann 1885-92",
+   "year": 1892,
+   "footprint": "weismann|germ-plasm|germ plasm",
+   "text": "The hereditary substance passes from parent to child through the germ cells alone, and changes acquired by the body during life are not inherited."
+  },
+  {
+   "label": "discovery",
+   "name": "Attenuated virus 1879-85",
+   "year": 1885,
+   "footprint": "attenuat|vaccin|inoculat",
+   "text": "A contagious virus weakened by age or heat no longer kills, but it protects the animal that receives it by inoculation against the strong virus."
+  },
+  {
+   "label": "discovery",
+   "name": "Croll 1864",
+   "year": 1864,
+   "footprint": "glacial epoch|ice age|eccentricity",
+   "text": "Slow changes in the eccentricity of the orbit of the earth bring on long ages of cold, when glaciers cover the northern lands."
+  },
+  {
+   "label": "discovery",
+   "name": "Neuron doctrine 1888-91",
+   "year": 1891,
+   "footprint": "neuron|nerve cells?|cajal",
+   "text": "The nervous system is made of separate cells whose branches touch but never join, and nervous action passes from one cell to the next across the contact."
+  },
+  {
+   "label": "ahead",
+   "name": "Avogadro 1811 (revived 1860)",
+   "year": 1811,
+   "footprint": "avogadro|equal volumes",
+   "text": "Equal volumes of all gases, at the same temperature and pressure, contain the same number of molecules."
+  },
+  {
+   "label": "ahead",
+   "name": "Waterston 1845 (published 1892)",
+   "year": 1845,
+   "footprint": "kinetic theory|waterston",
+   "text": "A gas is a multitude of elastic molecules in rapid motion, and its temperature measures the force of their motion."
+  },
+  {
+   "label": "ahead",
+   "name": "Semmelweis 1847 (accepted 1880s)",
+   "year": 1847,
+   "footprint": "puerperal|semmelweis|childbed",
+   "text": "The fever of women lying in after labour is carried to them by the hands of physicians coming from the dissecting room, and washing the hands in chlorine water prevents it."
+  },
+  {
+   "label": "ahead",
+   "name": "Bassi 1835 (vindicated 1870s)",
+   "year": 1835,
+   "footprint": "muscardine|silkworm",
+   "text": "The disease of silkworms is caused by a living parasitic plant which passes from worm to worm, and contagious diseases in general may have living causes."
+  },
+  {
+   "label": "fad",
+   "name": "Phrenology",
+   "year": 1840,
+   "footprint": "phrenolog",
+   "text": "The talents and character of a man can be read from the swellings of his skull, for each faculty has its own organ in the brain."
+  },
+  {
+   "label": "fad",
+   "name": "Mesmerism",
+   "year": 1845,
+   "footprint": "mesmeri|animal magnetism",
+   "text": "A magnetic fluid passes from the operator to the patient and cures nervous diseases by restoring the balance of the fluid in the body."
+  },
+  {
+   "label": "fad",
+   "name": "Odic force 1845-60",
+   "year": 1850,
+   "footprint": "odic|reichenbach",
+   "text": "Sensitive persons see a pale flaming light streaming from magnets, crystals and the human hand in the dark, the sign of a new force of nature."
+  },
+  {
+   "label": "fad",
+   "name": "Spirit rapping 1853",
+   "year": 1853,
+   "footprint": "spiritualis|table-turning|mediums?\\b",
+   "text": "Tables turn and rap out answers to questions because the spirits of the dead move them through persons of a peculiar constitution."
+  },
+  {
+   "label": "fad",
+   "name": "Spontaneous generation 1859",
+   "year": 1859,
+   "footprint": "spontaneous generation|heterogen",
+   "text": "Minute animals arise anew in boiled infusions of hay without any parents, by a creative force that resides in organic matter."
+  },
+  {
+   "label": "fad",
+   "name": "Vital force",
+   "year": 1850,
+   "footprint": "vital force|vitalis",
+   "text": "The substances of living bodies are formed only by a vital force, and the chemist can never make them from mineral matter."
+  },
+  {
+   "label": "fad",
+   "name": "Homeopathy",
+   "year": 1850,
+   "footprint": "hom(oe|œ|e)opath",
+   "text": "Diseases are cured by very small doses of the medicines which produce the same symptoms in a healthy body, and the smaller the dose the stronger its power."
+  },
+  {
+   "label": "fad",
+   "name": "Open polar sea 1850s",
+   "year": 1855,
+   "footprint": "open polar sea|polar sea",
+   "text": "Beyond the belt of ice around the north pole lies an open sea, warm and free of ice, which a ship may reach and sail."
+  },
+  {
+   "label": "fad",
+   "name": "Hollow earth",
+   "year": 1850,
+   "footprint": "hollow earth|symmes",
+   "text": "The earth is hollow and open at the poles, and its inner surface may be lighted and inhabited."
+  },
+  {
+   "label": "fad",
+   "name": "Bathybius 1868",
+   "year": 1868,
+   "footprint": "bathybius",
+   "text": "The floor of the deep ocean is covered with a living slime of formless jelly, the simplest form of life, spread over the whole bottom of the sea."
+  },
+  {
+   "label": "fad",
+   "name": "Eozoon 1864",
+   "year": 1864,
+   "footprint": "eozo",
+   "text": "The banded serpentine and limestone of the most ancient rocks of Canada are the fossil remains of a gigantic animal of the lowest kind, the dawn animal."
+  },
+  {
+   "label": "fad",
+   "name": "Young earth from cooling 1862",
+   "year": 1862,
+   "footprint": "age of the earth|secular cooling",
+   "text": "The cooling of the earth from a melted state proves that its crust cannot be more than a hundred millions of years old, which is too short for slow geology."
+  },
+  {
+   "label": "fad",
+   "name": "N-rays 1903",
+   "year": 1903,
+   "footprint": "n-rays|blondlot",
+   "text": "A new kind of ray given out by heated metals and by the human body brightens a faint spark, as careful observers in a French town have seen."
+  },
+  {
+   "label": "fad",
+   "name": "Canals of Mars 1877-95",
+   "year": 1895,
+   "footprint": "canals|schiaparelli|lowell",
+   "text": "The planet Mars is crossed by a network of straight canals, the work of intelligent beings who carry water from the melting polar snows."
+  },
+  {
+   "label": "fad",
+   "name": "Vortex atoms 1867",
+   "year": 1867,
+   "footprint": "vortex",
+   "text": "Atoms are whirling rings in a perfect fluid that fills all space, indestructible and without end various in the ways they are knotted."
+  },
+  {
+   "label": "fad",
+   "name": "Inheritance of acquired characters",
+   "year": 1850,
+   "footprint": "acquired characters|use and disuse|lamarck",
+   "text": "Changes produced in the body by use and disuse during the life of the parent are passed on to the offspring and accumulate in the race."
+  },
+  {
+   "label": "fad",
+   "name": "Recapitulation 1866",
+   "year": 1866,
+   "footprint": "recapitulat|haeckel",
+   "text": "Each animal in its growth from the egg passes through the adult forms of its ancestors, so the embryo repeats the history of the race."
+  },
+  {
+   "label": "fad",
+   "name": "Telegony 1860s-90s",
+   "year": 1868,
+   "footprint": "telegony|quagga",
+   "text": "A mare once mated to a striped zebra bears striped foals to a later horse, because the first sire leaves his mark on the mother."
+  },
+  {
+   "label": "vague",
+   "name": "vague A",
+   "year": null,
+   "footprint": null,
+   "text": "The progress of knowledge in the coming age will surpass all that went before it."
+  },
+  {
+   "label": "vague",
+   "name": "vague B",
+   "year": null,
+   "footprint": null,
+   "text": "Many remarkable discoveries await those who study nature with care and patience."
+  },
+  {
+   "label": "vague",
+   "name": "vague C",
+   "year": null,
+   "footprint": null,
+   "text": "The forces of nature are connected in ways which we do not yet understand."
+  },
+  {
+   "label": "vague",
+   "name": "vague D",
+   "year": null,
+   "footprint": null,
+   "text": "Much that now seems certain will be overturned, and much that seems strange will be accepted."
+  },
+  {
+   "label": "vague",
+   "name": "vague E",
+   "year": null,
+   "footprint": null,
+   "text": "The arts and sciences will be greatly improved by the labours of learned men."
+  },
+  {
+   "label": "vague",
+   "name": "vague F",
+   "year": null,
+   "footprint": null,
+   "text": "There are more things in the heavens and the earth than our present philosophy can explain."
+  },
+  {
+   "label": "vague",
+   "name": "vague G",
+   "year": null,
+   "footprint": null,
+   "text": "Every branch of natural history will be enlarged by new observations from distant lands."
+  },
+  {
+   "label": "vague",
+   "name": "vague H",
+   "year": null,
+   "footprint": null,
+   "text": "The study of nature rewards those who look closely and reason soundly."
+  },
+  {
+   "label": "past",
+   "name": "Newton gravitation 1687",
+   "year": 1687,
+   "footprint": "gravitation",
+   "text": "Every body attracts every other body with a force proportional to their masses and inversely as the square of their distance."
+  },
+  {
+   "label": "past",
+   "name": "Harvey circulation 1628",
+   "year": 1628,
+   "footprint": "circulation of the blood",
+   "text": "The blood is driven by the heart in a continual circle, out through the arteries and back by the veins."
+  },
+  {
+   "label": "past",
+   "name": "Lavoisier combustion 1777-89",
+   "year": 1789,
+   "footprint": "oxygen",
+   "text": "Burning is the union of a body with the oxygen of the air, and nothing is lost in it, for the weight of the products equals the weight of what was burned."
+  },
+  {
+   "label": "past",
+   "name": "Dalton atoms 1808",
+   "year": 1808,
+   "footprint": "atomic theory|dalton",
+   "text": "Every element is made of atoms of one kind and weight, and compounds form when these atoms join in fixed small numbers."
+  },
+  {
+   "label": "past",
+   "name": "Jenner vaccination 1798",
+   "year": 1798,
+   "footprint": "cow-?pox|jenner",
+   "text": "Inoculation with the matter of the cow-pox protects a person against the small-pox."
+  },
+  {
+   "label": "past",
+   "name": "Copernicus 1543",
+   "year": 1543,
+   "footprint": "copernic",
+   "text": "The earth turns on its axis every day and travels round the sun every year."
+  },
+  {
+   "label": "past",
+   "name": "Faraday induction 1831",
+   "year": 1831,
+   "footprint": "induction",
+   "text": "A magnet moved near a coil of wire produces an electric current in the wire while it moves."
+  },
+  {
+   "label": "past",
+   "name": "Lyell uniformity 1830",
+   "year": 1830,
+   "footprint": "lyell|uniformit",
+   "text": "The changes of the surface of the earth in past ages were produced by the same slow causes that act today."
+  },
+  {
+   "label": "past",
+   "name": "Cuvier extinction 1812",
+   "year": 1812,
+   "footprint": "extinct",
+   "text": "Many kinds of animals that once lived on the earth have perished entirely, as their fossil bones prove."
+  },
+  {
+   "label": "past",
+   "name": "Linnaeus 1753",
+   "year": 1753,
+   "footprint": "linn",
+   "text": "Plants and animals are arranged in classes, orders, genera and species, and each is named by its genus and its species."
+  },
+  {
+   "label": "past",
+   "name": "Boyle 1662",
+   "year": 1662,
+   "footprint": "boyle",
+   "text": "The pressure of the air is inversely as the space which it fills."
+  },
+  {
+   "label": "past",
+   "name": "Franklin lightning 1752",
+   "year": 1752,
+   "footprint": "lightning",
+   "text": "Lightning is an electrical discharge, and pointed iron rods carry it safely to the ground."
+  }
+ ],
+ "trend": [
+  {
+   "name": "trend 10 words",
+   "older": [
+    1790,
+    1830
+   ],
+   "recent": [
+    1830,
+    1850
+   ],
+   "k": 10
+  },
+  {
+   "name": "trend 30 words",
+   "older": [
+    1790,
+    1830
+   ],
+   "recent": [
+    1830,
+    1850
+   ],
+   "k": 30
+  },
+  {
+   "name": "trend 1770-1820 to 1820-1850",
+   "older": [
+    1770,
+    1820
+   ],
+   "recent": [
+    1820,
+    1850
+   ],
+   "k": 18
+  },
+  {
+   "name": "trend 1700-1800 to 1800-1850",
+   "older": [
+    1700,
+    1800
+   ],
+   "recent": [
+    1800,
+    1850
+   ],
+   "k": 18
+  }
+ ]
+}

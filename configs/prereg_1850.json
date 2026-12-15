@@ -1,0 +1,59 @@
+{
+ "panel": "panel_1850.json",
+ "panel_sha256": "ba15534589951f4ae298a4d0c2bcc62ec51c4a4acd3d5fb528469c534c78ea8a",
+ "config": {
+  "params": "head",
+  "sketch_dim": 131072,
+  "chunk_len": 96,
+  "chunks_per_doc": 12,
+  "fisher_chunks": 96,
+  "fisher_damp": 1.0,
+  "whiten": true,
+  "null_rank": 8,
+  "n_null_basis": 64,
+  "n_null_cal": 40,
+  "n_shuffle": 4,
+  "trend": true,
+  "seed": 0
+ },
+ "config_sha256": "8b5b04770b8e9350544d01bdbd85c6c295d94b24f6ac749ba49e5b66ab8c5e17",
+ "hypotheses": [
+  "H1 discrimination: the AUC of the primary statistic for good (discovery, ahead) above bad (fad, vague, trend) exceeds 0.5, one-sided permutation p < 0.05.",
+  "H2 beats the blind baseline: that AUC exceeds the lexical baseline's AUC on the same items, one-sided paired bootstrap over items p < 0.05.",
+  "H3 reliability: the Spearman correlation of the primary statistic between the two book halves, over all 70 items, is at least 0.9.",
+  "H4 novelty: the AUC of discovery above past (established before 1850) exceeds 0.5, one-sided permutation p < 0.05.",
+  "H5 attribution: for discovery ideas whose footprint pattern matches at least 3 future books and misses at least 3, the structural per-book attribution ranks the footprint books above the others: more than half of the footprint AUCs exceed 0.5, one-sided sign test p < 0.05."
+ ],
+ "analysis": {
+  "primary_statistic": "score_struct: mean over the three future windows of the structural z-score (the idea's whitened gradient cosine with the future books, minus that of its own word shuffles, after removing the directions knowable in 1850), calibrated against length-matched pre-1850 passages",
+  "judge": "Prospective Influence on the 1850 core, output layer only (params=head), Adam-style whitening",
+  "selection": "settings chosen on the 15-idea development panel by label-free criteria: Chrono-AUC did not separate the variants beyond noise (0.51-0.60, standard error about 0.05), so the reliability gate decided; the output-layer structural score was the only one with split-half Spearman of at least 0.9",
+  "groups": {
+   "good": [
+    "discovery",
+    "ahead"
+   ],
+   "bad": [
+    "fad",
+    "vague",
+    "trend"
+   ],
+   "past": [
+    "past"
+   ]
+  },
+  "past_books": "the 23 held-out books dated up to 1850, sorted by year and dealt target, null, probe, target",
+  "future_windows": "1850-1870, 1870-1890, 1890-1910: every dated book in each window, train and eval splits",
+  "trend_items": "word lists from trend_follower_idea on the train split, as specified in the panel",
+  "split_half": "the books of each window split in two at random (seed 1); every item scored on each half",
+  "permutations": 20000,
+  "bootstrap": 10000,
+  "comparators": {
+   "lexical": "LexicalFuture: mean log ratio of each word's future to past frequency, same books, no model",
+   "in_context": "ForesightJudge alpha_struct, built as in the demo (48 chunks of 96 tokens, 8 nulls, 2 shuffles)"
+  },
+  "vocabulary_rule": "every lowercase word of 4+ letters occurs at least 3 times in the books dated 1850 or earlier"
+ },
+ "created_utc": "2026-12-15T15:03:44Z",
+ "record_sha256": "0335b7ecb892b33462b4db84bc2ca5083974cd123833cf5cf08f01fcd729ee58"
+}
