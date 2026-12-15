@@ -176,8 +176,7 @@ def figures() -> str:
     return "".join(f'<div class="fig"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in items)
 
 
-def fixes() -> str:
-    rows = [
+FIXES = [
         ("Next-decade reward pays fads", "Council of Future Selves scores several later windows; graveyard tasks", "built"),
         ("Word lists game the reward", "Word-Salad control: only word order earns credit", "built, measured"),
         ("Reprints and wrong dates leak", "Archaeology Stack: asymmetric dating, terminus post quem, carbon dating", "built, measured"),
@@ -188,7 +187,18 @@ def fixes() -> str:
         ("Einstein test is one anecdote", "Einstein Arena; Amnesia Cartridges make every discovery a test", "Arena built"),
         ("Text can't test a law", "Era Labs with instrument gates and crucial experiments", "built"),
         ("Law heads have read the answers", "Microverse Gym: trained on invented universes only", "built"),
-    ]
+        ("Test ideas give away their answers", "Period-vocabulary rule, a blind word-count baseline, and pre-registration", "built, measured"),
+        ("The in-context reward is unstable", "Prospective Influence: the idea's gradient against the future books', knowable directions removed", "built; failed its test"),
+        ("Being talked about is not being right", "Stance contrast: score an idea against its own negation", "designed"),
+        ("Loss probes cannot rule out a leak", "Replay audit: hashed recipe, data and weights; anyone can rerun it", "built, measured"),
+        ("Search misses laws that repair old ones", "Structured search with paradigm repair", "built, measured"),
+        ("A search prior built from hindsight", "Prior check on random laws of equal length; a hybrid search that leaves the simple families when the era's own data reject them", "built, measured"),
+        ("Only ideas were graded, not connections", "Swanson engine: which concepts will meet", "built, measured"),
+]
+
+
+def fixes() -> str:
+    rows = FIXES
     return "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td><span class="chip{" d" if s == "designed" else ""}">{e(s)}</span></td></tr>'
                    for a, b, s in rows)
 
@@ -266,7 +276,7 @@ def unlearn_bars() -> str:
 
 def labs_rows() -> str:
     labs = R.get("era_labs", {})
-    arms = [a for a in ("grammar", "microverse") if any(a in v for v in labs.values())]
+    arms = [a for a in ("grammar", "microverse", "structured", "hybrid") if any(a in v for v in labs.values())]
     out = []
     for w, d in labs.items():
         cells = []
@@ -320,6 +330,23 @@ def arena_controls_txt() -> str:
                    "length, searched at the same budget: " + "; ".join(parts) + ". A search that found history far more "
                    "often than chance at equal length would be suspected of being built to find answers we already "
                    "know.</p>")
+    pc = R.get("prior_check", {})
+    st, hy = pc.get("structured"), pc.get("hybrid")
+    if st and hy:
+        txt = (f"One-sided Fisher test that history is easier: structured p = {st['p_history_easier']:.2g}"
+               + (" (flagged)" if st["flagged"] else "") + f", hybrid p = {hy['p_history_easier']:.2g}"
+               + (" (flagged)" if hy["flagged"] else "") + ". ")
+        if st["flagged"]:
+            txt += ("The structured families are the shapes physicists already knew laws take, so part of their Era "
+                    "Labs score is built in. ")
+        txt += (f"The hybrid keeps the structured law only when it fits the era's own data within the noise; it "
+                f"escalated on {hy.get('escalated_random', 0)} of {hy['random'][1]} random laws and "
+                f"{hy.get('escalated_history', 0)} of {hy['history'][1]} historical runs, and raises the random-law "
+                f"score from {st['random'][0]} to {hy['random'][0]} of {hy['random'][1]}. "
+                + ("The gap narrows but does not close: some laws fit a simple family within the noise and still fail "
+                   "to extrapolate, and no test on the era's data can see that." if hy["flagged"] else
+                   "At this sample size the gap closes."))
+        out.append(f"<p>{e(txt)}</p>")
     return "\n".join(out)
 
 
@@ -337,6 +364,23 @@ def erase_txt() -> str:
     if ed.get("verdict"):
         out += e(ed["verdict"].replace("**", ""))
     return f"<p>{out}</p>"
+
+
+def repair_txt() -> str:
+    sp = R.get("structured_planck")
+    planck = R.get("era_labs", {}).get("planck", {}).get("structured", [])
+    if not sp or not planck:
+        return ""
+    r0 = planck[0]
+    return (f"The structured search screens straight lines in transformed coordinates, power laws and exponentials by "
+            f"least squares, in a fixed order of simplicity. On Planck it does something new: it starts from the law "
+            f"it selected itself on the 1899 data, {sp['law_1899']}, which fails the 1900 far-infrared test, and "
+            f"tries the edits physicists tried. "
+            + (f"After {r0['first_success']} hypotheses it holds {r0['law']}, which extrapolates: exp(-u) has "
+               "become 1/(exp(u) - 1), the step Planck took in October 1900." if r0["final_success"] else
+               "The repair did not find a law that extrapolates.")
+            + (f" Wherever the radiance is at least 0.1% of its peak, it is within {sp['max_dev_vs_truth']:.1%} of "
+               f"the simulator's law (the noise is 3%)." if sp.get("max_dev_vs_truth") is not None else ""))
 
 
 def labs_compare_txt() -> str:
@@ -359,6 +403,91 @@ def labs_compare_txt() -> str:
             f"(median {min(m for *_, m in both)}-{max(m for *_, m in both)} tries, against "
             f"{min(g for _, g, _ in both)}-{max(g for _, g, _ in both)} for grammar search). It finds laws sooner"
             + (" and more often." if more else ", not more often."))
+
+
+def judge_section() -> str:
+    c = R.get("pi_confirmation")
+    sel = R.get("pi_selection", [])
+    if not c:
+        return ""
+    res, H = c["results"], c["results"]["H"]
+    rows = [("Good ideas (discoveries, ahead of their time) above bad (fads, vague, trend lists)", f"AUC {H['H1']['auc']:.2f}, p = {H['H1']['p']:.2f}", H["H1"]["passed"]),
+            ("Beats the word-count baseline", f"{H['H2']['auc_pi']:.2f} against {H['H2']['auc_lexical']:.2f}", H["H2"]["passed"]),
+            ("Split-half reliability at least 0.9", f"{H['H3']['spearman']:.2f}", H["H3"]["passed"]),
+            ("Discoveries above restatements of the past", f"AUC {H['H4']['auc']:.2f}", H["H4"]["passed"]),
+            ("Attribution points at the books that mention the idea", f"{H['H5']['above_half']} of {H['H5']['n']}, p = {H['H5']['p']:.3f}", H["H5"]["passed"])]
+    body = "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td><span class="chip{"" if ok else " d"}">{"passed" if ok else "failed"}</span></td></tr>'
+                   for a, b, ok in rows)
+    mb = res["pi"]["mean_by_label"]
+    dev_lex = sel[0]["dev_auc_lexical"] if sel else None
+    n_pass = sum(v["passed"] for v in H.values())
+    lead = (f"The judge was tested the way a drug is: {res['n_items']} items, written only in words the books up to "
+            "1850 use, with the panel, the settings and five hypotheses hashed and published before a single item "
+            f"was scored. {n_pass} of 5 passed.")
+    why = ""
+    if dev_lex is not None:
+        why += (f"On the first panel, a word count with no model at all scored {dev_lex:.2f}: modern phrasing gave the "
+                f"answers away. On the period-worded panel it scores {res['lexical']['auc_good_bad']:.2f}, and so does "
+                "nothing else here: the in-context judge reaches "
+                f"{res['in_context']['auc_good_bad']:.2f}. ")
+    if mb["fad"] > mb["discovery"]:
+        why += (f"Fads score well above discoveries (mean z {mb['fad']:+.2f} against {mb['discovery']:+.2f}): the "
+                "books after 1850 discuss the hollow earth and the canals of Mars at length, and a reward for "
+                "predicting the future's text pays for being talked about. The fix is a stance contrast, scoring "
+                "each idea against its own negation so that the topic cancels; it is the first hypothesis of the "
+                "0.4B run.")
+    return (f'<h2>The judge, tested before it was trusted</h2><p>{e(lead)}</p>'
+            f'<div class="scroll"><table class="stack"><thead><tr><th>Pre-registered hypothesis</th><th>Measured</th>'
+            f'<th>Result</th></tr></thead><tbody>{body}</tbody></table></div><p>{e(why)}</p>')
+
+
+def links_section() -> str:
+    sw = R.get("swanson")
+    if not sw:
+        return ""
+    comb = sw["rows"][-1]
+    sim = next((r for r in sw["rows"] if r["score"] == "model similarity"), None)
+    # bars start at chance (AUC 0.5)
+    bars = bar_rows([(r["score"].replace(" (trained on 1830 -> 1850)", ""), r["auc"] - 0.5, "") for r in sw["rows"]], 0.0,
+                    max(r["auc"] for r in sw["rows"]) - 0.5 + 0.02, lambda v: f"{v + 0.5:.2f}",
+                    hi=lambda it: it[0].startswith("combiner"))
+    top = ", ".join(f"{a} + {b}{' *' if ok else ''}" for a, b, ok in sw["top"][:10])
+    return (f'<h2>Which ideas will meet?</h2><p>The Swanson engine reads the concept graph of the books up to 1850 and '
+            f'ranks the {sw["pairs"]:,} concept pairs never yet linked by how likely they are to share a sentence by '
+            f'1870; {sw["base_rate"]:.1%} do. Its weights were fitted on the 1830-1850 slice and frozen. It reaches '
+            f'AUC {comb["auc"]:.2f}, and its top 1000 pairs hold {comb["p1000"] / sw["base_rate"]:.0f} times the base '
+            f'rate of real future links.' + (f' The language model\'s own similarity of the two words scores '
+            f'{sim["auc"]:.2f}: at this size the graph does the work.' if sim else '') + f'</p>{bars}'
+            f'<p class="mut">AUC over all unlinked pairs; bars start at 0.5, which is chance. Top predictions '
+            f'(* = linked by 1870): {e(top)}.</p>')
+
+
+def replay_section() -> str:
+    la = R.get("leak_audit_after_training")
+    if not la:
+        return ""
+    tr = la["trials"]
+    clean = [t for t in tr if t["kind"] == "clean"]
+    fut = [t for t in tr if t["kind"] == "future"]
+    plac = [t for t in tr if t["kind"] == "placebo"]
+    fa = sum(t["p_future"] < 0.05 for t in clean) + sum(x["p_future"] < 0.05 for x in la["loo"])
+    n_null = len(clean) + len(la["loo"])
+    missed = [t["exposure_tokens"] for t in fut if t["p_future"] >= 0.05]
+    sb = la["short_book"]
+    txt = (f"Can a test on the trained model show that it never saw the future? We planted leaks in the 1850 "
+           f"cartridge and tried. Loss-based tests, calibrated against {len(la['replicas'])} cartridges retrained "
+           f"with fresh seeds, catch big leaks but "
+           + (f"miss leaks of {', '.join(f'{m:,}' for m in missed)} tokens, " if missed else "")
+           + f"raise {fa} false alarm{'s' if fa != 1 else ''} in {n_null} audits of clean cartridges, and "
+           + ("flag unseen books from 1807-1830 as readily as books from 1851-1870. " if any(t["p_future"] < 0.05 or t["p_contrast"] < 0.05 for t in plac)
+              else "cannot tell books from just before the cutoff from books just after it. ")
+           + "So the firewall checks the process instead. Each training run records its recipe and the hashes of its "
+           "dated data and of the weights it produced. Rerunning it on the same software is bit-exact: the honest "
+           f"cartridge {'passes' if la['replay_honest']['passed'] else 'FAILS'}, and a cartridge that saw one short "
+           f"book from 1851-1870 (about {sb['exposure_tokens']:,} leaked tokens) "
+           f"{'fails' if not la['replay_forged']['passed'] else 'PASSES'}, while the loss test gives it "
+           f"p = {sb['p_future']:.2f}.")
+    return f"<h3>A time lock you can check</h3><p>{e(txt)}</p>"
 
 
 def limits_txt() -> str:
@@ -386,10 +515,22 @@ def limits_txt() -> str:
                          f"{best:+.3f} bits per token, and its samples are not sentences.")
     items.append("The contingency probe has no power at this size: the models score near chance even on facts they "
                  "read, so \u201cno leak found\u201d means little.")
+    c = R.get("pi_confirmation")
+    if c:
+        H = c["results"]["H"]
+        failed = [k for k, v in H.items() if not v["passed"]]
+        if failed:
+            items.append(f"The judge failed {len(failed)} of its 5 pre-registered hypotheses ({', '.join(failed)}). At "
+                         "2.4M parameters, no judge here tells a discovery from a fad.")
+    st = R.get("prior_check", {}).get("structured")
+    if st and st["flagged"]:
+        items.append(f"The structured law search solves {st['history'][0]} of {st['history'][1]} historical laws but "
+                     f"{st['random'][0]} of {st['random'][1]} random laws of the same length: its families encode "
+                     "what physicists already knew, so its Era Labs score is partly built in.")
     out = "<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
     out += ("<p>These are 2.4M-parameter models trained on 190 MB of books on a CPU. They show that the machinery runs "
             "end to end and that each control does its job on the cases tested. They do not show that a small model "
-            "can make scientific leaps. The reward comparisons rest on 15 ideas and one judged model; gate G1 asks for "
+            "can make scientific leaps. The confirmation rests on 70 items and one judged model; gate G1 asks for "
             "200 ideas per base year. Era Labs data are simulated from known laws with era-accurate ranges and "
             "noise.</p>")
     return out
@@ -422,7 +563,7 @@ def main() -> None:
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hindsight blueprint</title>
-<meta name="description" content="An illustrated blueprint and results page for Hindsight, a small language model frozen at a past date and graded by how well its ideas predict the books that came later. It shows the rolling-clock architecture, the contamination firewall, the reward and its controls, memory unlearning, law-discovery labs and a compute plan, with figures from a CPU demo run. A research proposal and lab report in one page.">
+<meta name="description" content="An illustrated blueprint and results page for Hindsight, a small language model frozen at a past date and graded by how well its ideas predict the books that came later. It shows the rolling-clock architecture, the contamination firewall and replay audit, the reward and its controls, a pre-registered test of the idea judge, memory unlearning, law-discovery labs, concept link prediction and a compute plan, with figures from a CPU demo run. A research proposal and lab report in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -470,14 +611,14 @@ a{{color:inherit;text-underline-offset:3px}}
 <body>
 <header class="band hero"><div class="in">
 <h1>Hindsight blueprint</h1>
-<p class="lead">A small language model frozen at 1850, asked for ideas, and graded by how much each idea helps it read the books of the following decades. This version closes the holes in the first plan with mechanisms, runs end to end on {fw['n_in']} real books, and reports what worked and what did not.</p>
+<p class="lead">A small language model frozen at 1850, asked for ideas, and graded by how much each idea helps it read the books of the following decades. This version closes the holes in the first plan with mechanisms, runs end to end on {fw['n_in']} real books, tests its own judge against a pre-registered panel, and reports what worked and what did not.</p>
 {clock_rail()}
 <div class="figs">{figures()}</div>
-<nav class="scroll" aria-label="Sections"><a href="#fixes">Fixes</a><a href="#machine">Machine</a><a href="#reward">Reward</a><a href="#memory">Memory</a><a href="#labs">Labs</a><a href="#plan">0.4B plan</a><a href="#limits">Limits</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#fixes">Fixes</a><a href="#machine">Machine</a><a href="#reward">Reward</a><a href="#judge">Judge test</a><a href="#memory">Memory</a><a href="#labs">Labs</a><a href="#links">Links</a><a href="#plan">0.4B plan</a><a href="#limits">Limits</a></nav>
 </div></header>
 
 <section class="band" id="fixes"><div class="in">
-<h2>Ten ways the first plan could fool itself, and the fix for each</h2>
+<h2>{len(FIXES)} ways the plan could fool itself, and the fix for each</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Weakness</th><th>Fix</th><th>Status</th></tr></thead><tbody>{fixes()}</tbody></table></div>
 </div></section>
 
@@ -497,17 +638,23 @@ a{{color:inherit;text-underline-offset:3px}}
 {erase_txt()}
 </div></section>
 
+<section class="band" id="judge"><div class="in">
+{judge_section()}
+</div></section>
+
 <section class="band" id="memory"><div class="in">
 <h2>Memory that can be audited, and forgotten on request</h2>
 <p>{e(memory_txt())}</p>
 <div class="unl">{unlearn_bars()}</div>
-<p class="mut">Exposure: 9 bits means the secret ranks first of 500 candidates; about 1 bit is chance. The figure at the end of each row is held-out 1851-1870 text, in bits per token.</p>
+<p class="mut">Exposure after each reset: 9 bits means the secret ranks first of 500 candidates; about 1 bit is chance.</p>
+{replay_section()}
 </div></section>
 
 <section class="band" id="labs"><div class="in">
 <h2>Era Labs: laws from the data each era could measure</h2>
 <p>Each world gives era-limited measurements, simulated from the true law with the era's ranges and noise. Success means extrapolating to what the era could not yet measure. The microverse proposer has never seen a human law: it learned from {e(prop.get('universes', '?'))} invented universes under a hashed prior (<code>{e(prop.get('prior_signature', ''))}</code>). Runs solved: {', '.join(f'{k} {v[0]}/{v[1]}' for k, v in tot.items())}. {e(labs_compare_txt())}</p>
 {labs_rows()}
+<p>{e(repair_txt())}</p>
 <h3>The existence engine</h3>
 {spec}
 <p>From the four visible lines alone, the selected law ({e(spec_src)}, <code>{e(spec_pred.get('law', '')[:60])}</code>) predicts {e(spec_pred.get('n_novel_predictions', 0))} unseen lines, {pct(spec_pred.get('precision', 0))} of them real, in these series: {e(', '.join(by_year(spec_pred.get('series_found', []))) or 'none')}. {e(balmer_txt)}</p>
@@ -517,11 +664,15 @@ a{{color:inherit;text-underline-offset:3px}}
 {arena_controls_txt()}
 </div></section>
 
+<section class="band" id="links"><div class="in">
+{links_section()}
+</div></section>
+
 <section class="band" id="plan"><div class="in">
 <h2>The 0.4B run fits the original budget</h2>
 <div class="cols"><div><div class="big">0.39B</div>core: d 1024, 32 layers, GQA, SwiGLU, 32k period tokenizer</div><div><div class="big">29</div>cartridges, 135M sparse parameters each: every 5 years 1855-1930, Federal Bridge every decade 1940-1990, modern track 1995-2025</div><div><div class="big">6.5e19</div>FLOPs: core 3.7e19, cartridges 2.3e19, judges and RL 0.5e19. About 45 H100-hours at 40% MFU</div></div>
 <h3>Gates</h3>
-<p><b>G0 firewall:</b> under 1% leaks in a hand audit of 200 books; canaries above chance before each cutoff and at chance after.<br><b>G1 reward:</b> over 200 ideas per base year, discoveries beat fads and the trend follower at p &lt; 0.01; the ranking's split-half stability is at least 0.9; and Erase-X lowers X's score wherever X's score is significant.<br><b>G2 labs:</b> the proposer beats grammar search; history is no easier than random laws of equal length.<br><b>G3 oracle:</b> sealed 2027 forecasts beat a base-rate forecaster on Brier score.</p>
+<p><b>G0 firewall:</b> under 1% leaks in a hand audit of 200 books; canaries above chance before each cutoff and at chance after; every cartridge's training record replays to its weight hashes.<br><b>G1 reward:</b> over 200 pre-registered ideas per base year in period vocabulary, discoveries beat fads and the trend follower on the stance-contrast reward at p &lt; 0.01; the reward beats the word-count baseline; split-half stability is at least 0.9; and Erase-X lowers X's score wherever X's score is significant.<br><b>G1b links:</b> the core's concept similarity adds at least 0.02 AUC to the Swanson engine's graph.<br><b>G2 labs:</b> the proposer beats grammar search; history is no easier than random laws of equal length.<br><b>G3 oracle:</b> sealed 2027 forecasts beat a base-rate forecaster on Brier score.</p>
 <p>Sealed Oracle backtest: {e(sealed.get('count', '?'))} predictions committed to a Merkle root, each revealed and verified, and a tampered record rejected.</p>
 </div></section>
 

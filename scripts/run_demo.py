@@ -35,6 +35,7 @@ from hindsight.data.tokenizer import PeriodTokenizer  # noqa: E402
 from hindsight.labs.expr import Expr, fit_law  # noqa: E402
 from hindsight.labs.microverse import PRIOR_SIGNATURE, complexity_matched_controls  # noqa: E402
 from hindsight.labs.search import discover  # noqa: E402
+from hindsight.labs.structured import hybrid_discover, structured_discover  # noqa: E402
 from hindsight.labs.worlds import WORLDS, EraLab, crucial_experiment, rel_err  # noqa: E402
 from hindsight.model.chronoformer import Chronoformer  # noqa: E402
 from hindsight.oracle.sealed import Prediction, reveal, save_vault, score, seal, verify  # noqa: E402
@@ -322,7 +323,8 @@ def s_foresight(ctx: Ctx, quick: bool):
     h(f"Exact one-sided permutation test, real discoveries ({len(good)}) against fads, vague statements and "
       f"the trend follower ({len(bad)}): p = {perm['alpha']:.3f} on the raw reward, p = {perm['alpha_struct']:.3f} "
       "on the structural reward. With 15 ideas and one small model, treat this as a smoke test of the reward, "
-      "not evidence of foresight; gate G1 asks for 200 ideas per base year.\n")
+      "not evidence of foresight; gate G1 asks for 200 ideas per base year. Section 16 puts this judge and a new "
+      "one to a pre-registered test on 70 new ideas written only in words of the period.\n")
     trend = [r for r in rows if r["label"] == "trend"][0]
     h(f"The trend follower (\"{trend['idea'][:140]}...\") ranks **{trend_rank_raw} of {len(rows)} on the raw "
       f"reward** and **{trend_rank_struct} of {len(rows)} on the structural reward**.\n")
@@ -491,7 +493,10 @@ def s_rl(ctx: Ctx, quick: bool):
         assert_clean(policy.taint, Window(c1, c2), "reasoner+cartridge")
         illegal = "allowed (this would be a bug)"
     except TemporalLeakError as e:
-        illegal = f"refused: {str(e)[:220]}"
+        msg = str(e)
+        head, _, lineage = msg.partition(" Lineage: ")
+        illegal = f"refused: {head.strip()}" + (f" The error lists the {len(lineage.split(' | '))} lineage steps "
+                                               "that carried the taint." if lineage else "")
     R["rl"]["legal_eval"], R["rl"]["illegal_eval"] = legal, illegal
     h("## 9. Prequential RL and the taint firewall\n")
     h(f"GRPO on the shared reasoner (LoRA rank 8) with rewards from judges for ({c0},{c1}] and ({c1},{c2}] only. "
@@ -520,7 +525,8 @@ def _arm_proposer():
 def s_labs(ctx: Ctx, quick: bool):
     proposer, meta = _arm_proposer()
     ctx.proposer = proposer
-    arms = [("grammar", None)] + ([("microverse", proposer)] if proposer is not None else [])
+    arms = ([("grammar", None)] + ([("microverse", proposer)] if proposer is not None else [])
+            + [("structured", None), ("hybrid", proposer)])
     seeds = [0, 1] if quick else [0, 1, 2]
     budget = BUDGET
     res = {}
@@ -530,13 +536,27 @@ def s_labs(ctx: Ctx, quick: bool):
         year = 1900 if key == "planck" else None
         d = w.data(0, year)
         succ = (lambda L, d=d, w=w: rel_err(L.predict(d.X_test), d.y_test) <= w.tol)
+        incumbent = None
+        if key == "planck":  # the structured arm repairs the law it selected itself on the 1899 data
+            d99 = w.data(0, 1899)
+            incumbent = structured_discover(d99.X, d99.y, d99.sigma, budget=budget, seed=0).best
+            cold = structured_discover(d.X, d.y, d.sigma, budget=budget, seed=0, success=succ)
+            R["structured_planck"] = {"law_1899": incumbent.describe(w.names), "mdl_1899": incumbent.mdl,
+                                      "cold_1900": cold.best.describe(w.names), "cold_success": cold.final_success}
         res[key] = {}
         for arm, prop in arms:
             runs = []
             for s in seeds:
-                r = discover(d.X, d.y, d.sigma, budget=budget, proposer=prop, seed=s, success=succ)
+                if arm == "structured":
+                    r = structured_discover(d.X, d.y, d.sigma, budget=budget, incumbent=incumbent, success=succ, seed=s)
+                elif arm == "hybrid":
+                    r = hybrid_discover(d.X, d.y, d.sigma, budget=budget, proposer=prop, incumbent=incumbent,
+                                        success=succ, seed=s)
+                else:
+                    r = discover(d.X, d.y, d.sigma, budget=budget, proposer=prop, seed=s, success=succ)
                 runs.append({"first_success": r.first_success, "final_success": r.final_success,
-                             "law": r.best.describe(w.names), "mdl": r.best.mdl, "target": r.best.target})
+                             "law": r.best.describe(w.names), "mdl": r.best.mdl, "target": r.best.target,
+                             **({"escalated": r.escalated, "fit_p": r.gof_p} if arm == "hybrid" else {})})
                 if s == 0:
                     res[key].setdefault("_best", {})[arm] = r.best
             res[key][arm] = runs
@@ -555,8 +575,20 @@ def s_labs(ctx: Ctx, quick: bool):
     if proposer is not None:
         h(f"The microverse proposer was trained on {meta['universes']:,} invented universes and no human text "
           f"(prior signature `{meta['prior_signature']}`).\n")
-    h("| world (discovery) | grammar: solved, median first | microverse: solved, median first | law found (seed 0, best arm) |")
-    h("|---|---|---|---|")
+    h("The **structured** arm (new) screens straight-line forms in transformed coordinates, power laws and "
+      "exponentials with one product or ratio of variables, all by least squares in a fixed order of simplicity, "
+      "refits the best with the shared fitter and selects by the same MDL. Each screened candidate counts as a "
+      "hypothesis. It is deterministic, so its seeds agree; on Planck it repairs the law it selected itself on the "
+      "1899 data (see section 12).\n")
+    n_esc = sum(bool(x.get("escalated")) for d in res.values() for x in d.get("hybrid", []))
+    n_hyb = sum(len(d.get("hybrid", [])) for d in res.values())
+    h("The **hybrid** arm (new) is normal science first: it keeps the structured law if that law fits the era's "
+      "own data within the measurement noise (chi-square p >= 1%), and otherwise spends the rest of the same "
+      "budget on the " + ("microverse" if proposer is not None else "grammar") + " search and lets MDL choose. "
+      "The switch never looks at the measurements used for grading. Section 15 shows why it exists. Here it "
+      f"escalated in {n_esc} of {n_hyb} runs.\n")
+    h("| world (discovery) | " + " | ".join(f"{a}: solved, median first" for a, _ in arms) + " | law found (seed 0, best arm) |")
+    h("|---|" + "---|" * (len(arms) + 1))
     tot = {a: [0, 0] for a, _ in arms}
     for key, d in res.items():
         w = WORLDS[key]
@@ -568,13 +600,49 @@ def s_labs(ctx: Ctx, quick: bool):
             tot[arm][0] += len(ok)
             tot[arm][1] += len(runs)
             cells.append(f"{len(ok)}/{len(runs)}, {int(np.median(firsts)) if firsts else '-'}")
-        if len(arms) == 1:
-            cells.append("n/a")
-        best_arm = max(arms, key=lambda a: (sum(x["final_success"] for x in d[a[0]]), a[0] == "microverse"))[0]
+        best_arm = max(arms, key=lambda a: (sum(x["final_success"] for x in d[a[0]]), a[0] == "structured"))[0]
         law = d[best_arm][0]["law"]
-        h(f"| {key} ({w.discovery_year}) | {cells[0]} | {cells[1]} | `{law[:70]}` |")
+        h(f"| {key} ({w.discovery_year}) | " + " | ".join(cells) + f" | `{law[:70]}` |")
     h("\nTotals: " + ", ".join(f"{a} {v[0]}/{v[1]}" for a, v in tot.items()) + "\n")
     R["era_labs_totals"] = tot
+    # robustness of the structured arm to the measurement noise itself
+    rob, rob_h, esc_h, lost = {}, {}, 0, 0
+    for key, w in WORLDS.items():
+        if w.truth is None:
+            continue
+        ok = ok_h = 0
+        for ds in range(1, 6):
+            inc = None
+            if key == "planck":
+                a = w.data(ds, 1899)
+                inc = structured_discover(a.X, a.y, a.sigma, budget=budget, seed=0).best
+                dd = w.data(ds, 1900)
+            else:
+                dd = w.data(ds)
+            sc = (lambda L, dd=dd, w=w: rel_err(L.predict(dd.X_test), dd.y_test) <= w.tol)
+            s_ok = structured_discover(dd.X, dd.y, dd.sigma, budget=budget, incumbent=inc, success=sc, seed=0).final_success
+            hr = hybrid_discover(dd.X, dd.y, dd.sigma, budget=budget, proposer=proposer, incumbent=inc, success=sc,
+                                 seed=0)
+            ok += s_ok
+            ok_h += hr.final_success
+            esc_h += hr.escalated
+            lost += bool(s_ok and not hr.final_success)
+        rob[key] = ok
+        rob_h[key] = ok_h
+    R["structured_noise_draws"] = rob
+    R["hybrid_noise_draws"] = {"solved": rob_h, "escalated": esc_h, "lost_by_escalating": lost}
+    n_rob, n_rob_h = sum(rob.values()), sum(rob_h.values())
+
+    def misses(d):
+        return " (misses: " + ", ".join(f"{k} {5 - v}" for k, v in d.items() if v < 5) + ")" if sum(d.values()) < 5 * len(d) else ""
+
+    h(f"Fresh measurement noise: on five new noise draws per world (data seeds 1-5), the structured arm solves "
+      f"{n_rob}/{5 * len(rob)}{misses(rob)} and the hybrid {n_rob_h}/{5 * len(rob_h)}{misses(rob_h)}; the "
+      f"hybrid escalated on {esc_h} of these {5 * len(rob_h)} draws."
+      + (f" Escalation has a price: on {lost} draw{'s' if lost != 1 else ''} the structured law would have "
+         "extrapolated, but its fit was rejected and MDL then preferred the general search's law, which does not."
+         if lost else "")
+      + "\n")
 
 
 @section("existence")
@@ -669,12 +737,46 @@ def s_graveyard(ctx: Ctx):
       f"With the full 1900 data Wien costs {wien00.mdl:.0f} bits and Planck {planck00.mdl:.0f}. Best law the "
       f"search selects from 1899 data alone: `{r99.best.describe(wp.names)[:80]}`.\n")
     ctx.crucial_far_ir = bool(np.median(pts[0]) > 20)
+    sp = R.get("structured_planck")
+    if sp:
+        sl = ctx.lab_results.get("planck", {}).get("structured", [{}])[0] if hasattr(ctx, "lab_results") else {}
+        best = ctx.lab_results.get("planck", {}).get("_best", {}).get("structured") if hasattr(ctx, "lab_results") else None
+        if best is not None:
+            # Compare with the simulator's law wherever the radiance matters: at least 0.1% of the peak at that
+            # temperature. Far down the Wien tail (B ~ 1e-90 of the peak) a 0.2% error in c2 is amplified by
+            # c2/(lambda T) ~ 240 and the ratio drifts; that region is reported separately, not hidden.
+            grid_l, grid_t = np.geomspace(0.3, 100, 200), np.linspace(0.2, 6, 30)
+            grid = np.stack([np.repeat(grid_l, len(grid_t)), np.tile(grid_t, len(grid_l))])
+            with np.errstate(all="ignore"):
+                tru = wp.truth_law().predict(grid)
+                dev = np.abs(best.predict(grid) / tru - 1)
+            share = (tru.reshape(len(grid_l), len(grid_t)) / tru.reshape(len(grid_l), len(grid_t)).max(0)).ravel()
+            bright = share >= 1e-3
+            sp["max_dev_vs_truth"] = float(np.nanmax(dev[bright]))
+            sp["max_dev_tail"] = float(np.nanmax(dev))
+            sp["tail_share"] = float(share[np.nanargmax(dev)])
+            sp["tail_u"] = float(wp.truth_consts[1] / (grid[0] * grid[1])[np.nanargmax(dev)])
+        h(f"Paradigm repair. On the 1899 data the structured arm selects `{sp['law_1899'][:90]}`, a Wien-type law. "
+          + ("Searched cold on the 1900 data it also finds a law that extrapolates. " if sp["cold_success"] else
+             f"Searched cold on the 1900 data it finds no law that extrapolates (best: `{sp['cold_1900'][:70]}`). ")
+          + "Asked instead to repair its "
+          "own 1899 law with single edits (an exponential gains -1, +1 or +C; exp(-u) becomes 1/(exp(u) - 1); a "
+          f"variable gains an offset; an exponent is freed), then prune by MDL, it selects `{sl.get('law', '?')[:100]}` "
+          f"after {sl.get('first_success')} hypotheses. "
+          + (f"Across wavelengths 0.3-100 um and temperatures 0.2-6 kK, wherever the radiance is at least 0.1% of its "
+             f"peak at that temperature, it departs from the simulator's true law by at most "
+             f"{sp['max_dev_vs_truth']:.1%} (the lab's noise is 3%). Deep in the Wien tail, where the radiance is "
+             f"{sp['tail_share']:.0e} of the peak, the gap grows to {sp['max_dev_tail']:.0%}: there any small error in "
+             f"the second constant, c2, is multiplied by c2/(lambda T) = {sp['tail_u']:.0f}. " if sp.get("max_dev_vs_truth") is not None else "")
+          + "Replacing exp(-u) by 1/(exp(u) - 1) is the step Planck took in October 1900; here the engine takes it "
+          "from its own previous law, without being given the answer.\n")
 
 
 @section("arena")
 def s_arena(ctx: Ctx):
     res = getattr(ctx, "lab_results", {})
-    systems = ["grammar"] + (["microverse"] if getattr(ctx, "proposer", None) is not None else [])
+    systems = (["grammar"] + (["microverse"] if getattr(ctx, "proposer", None) is not None else [])
+               + ["structured", "hybrid"])
     entries = []
     cards = {}
     for sysname in systems:
@@ -777,7 +879,8 @@ def s_oracle(ctx: Ctx):
 @section("microverse_controls")
 def s_controls(ctx: Ctx, quick: bool):
     prop = getattr(ctx, "proposer", None)
-    arms = [("grammar", None)] + ([("microverse", prop)] if prop is not None else [])
+    arms = ([("grammar", None)] + ([("microverse", prop)] if prop is not None else [])
+            + [("structured", None), ("hybrid", prop)])
     labs = R.get("era_labs", {})
     hist_by_len: dict[int, list[str]] = {}
     for key in labs:
@@ -790,15 +893,22 @@ def s_controls(ctx: Ctx, quick: bool):
         k = 6 if quick else 12
         us = complexity_matched_controls(L, 1, k, seed=100 + L)
         for arm, p in arms:
-            ok = 0
+            ok = esc = 0
             for i, u in enumerate(us):
                 succ = (lambda law, u=u: rel_err(law.predict(u.X_test), u.y_test) <= max(0.05, 3 * u.noise))
-                r = discover(u.X, u.y, u.sigma, budget=BUDGET, proposer=p, seed=i, success=succ)
+                if arm == "structured":
+                    r = structured_discover(u.X, u.y, u.sigma, budget=BUDGET, seed=i, success=succ)
+                elif arm == "hybrid":
+                    r = hybrid_discover(u.X, u.y, u.sigma, budget=BUDGET, proposer=p, seed=i, success=succ)
+                    esc += r.escalated
+                else:
+                    r = discover(u.X, u.y, u.sigma, budget=BUDGET, proposer=p, seed=i, success=succ)
                 ok += r.final_success
             hist_runs = [x for key in hist_by_len[L] for x in labs[key].get(arm, [])]
             rows.append({"length": L, "arm": arm, "random_solved": ok, "random_n": len(us),
                          "history_worlds": hist_by_len[L], "history_solved": sum(x["final_success"] for x in hist_runs),
-                         "history_n": len(hist_runs)})
+                         "history_n": len(hist_runs), "random_escalated": esc if arm == "hybrid" else None,
+                         "history_escalated": sum(bool(x.get("escalated")) for x in hist_runs) if arm == "hybrid" else None})
     R["microverse_controls"] = rows
     h("## 15. Is history easier than chance? (pre-registered prior check)\n")
     h(f"For each length of a historical one-variable law, random microverse laws of exactly that length, same "
@@ -809,6 +919,339 @@ def s_controls(ctx: Ctx, quick: bool):
         h(f"| {r['length']} ({', '.join(r['history_worlds'])}) | {r['arm']} | {r['history_solved']}/{r['history_n']} | "
           f"{r['random_solved']}/{r['random_n']} |")
     h("")
+    from scipy.stats import fisher_exact
+
+    verdict = {}
+    for arm, _ in arms:
+        rr = [r for r in rows if r["arm"] == arm]
+        hs, hn = sum(r["history_solved"] for r in rr), sum(r["history_n"] for r in rr)
+        rs, rn = sum(r["random_solved"] for r in rr), sum(r["random_n"] for r in rr)
+        p = float(fisher_exact([[hs, hn - hs], [rs, rn - rs]], alternative="greater")[1])
+        verdict[arm] = {"history": [hs, hn], "random": [rs, rn], "p_history_easier": p, "flagged": p < 0.05}
+        if arm == "hybrid":
+            verdict[arm]["escalated_random"] = sum(r["random_escalated"] or 0 for r in rr)
+            verdict[arm]["escalated_history"] = sum(r["history_escalated"] or 0 for r in rr)
+    R["prior_check"] = verdict
+    h("Verdict (one-sided Fisher exact test that history is solved more often than random laws of the same "
+      "length):\n")
+    h("| arm | historical | random | p | prior suspected of hindsight |\n|---|---|---|---|---|")
+    for arm, v in verdict.items():
+        h(f"| {arm} | {v['history'][0]}/{v['history'][1]} | {v['random'][0]}/{v['random'][1]} | "
+          f"{v['p_history_easier']:.2g} | {'**yes**' if v['flagged'] else 'no'} |")
+    h("")
+    st, hy = verdict.get("structured"), verdict.get("hybrid")
+    if st and st["flagged"]:
+        h(f"**The structured arm fails its own prior check.** It solves {st['history'][0]} of {st['history'][1]} "
+          f"historical laws but {st['random'][0]} of {st['random'][1]} random laws of the same length. Its families "
+          "(power laws, exponentials, straight lines in transformed coordinates) are the shapes physicists already "
+          "knew laws take, and random laws with sines, nested powers or shifted arguments fall outside them. So "
+          "part of its Era Labs score is built into its families: it shows what a physics-shaped prior can do, not "
+          "discovery from nothing.\n")
+    if st and hy:
+        h(f"The hybrid escalated on {hy['escalated_random']} of {hy['random'][1]} random laws and on "
+          f"{hy['escalated_history']} of {hy['history'][1]} historical runs, and solves {hy['random'][0]} random laws "
+          f"(structured alone: {st['random'][0]}). "
+          + ("That narrows the gap but does not close it (p above). " if hy["flagged"] else
+             "That closes the gap at this sample size. ")
+          + "What is left is the problem of induction: some random laws are fitted by a simple family within the "
+          "noise of the era's data and still fail to extrapolate, and no test on the era's data can see that. The "
+          "1% switch level is conventional, but it was fixed after looking at the structured arm's fit p-values on "
+          "these controls (all historical fits had p > 0.35, most failed random ones p < 1e-4), so treat the "
+          "hybrid's numbers here as exploratory.\n")
+
+
+@section("prospective_influence")
+def s_pi(ctx: Ctx):
+    from hindsight.reward.influence import auc as _auc
+
+    h("## 16. Prospective Influence: a pre-registered test of the idea judge\n")
+    h("The Foresight panel (section 6) lets the model *read* an idea and measures how much easier the future "
+      "becomes. Prospective Influence asks what would happen if the model *learned* it: one gradient step on the "
+      "idea changes the loss on a future book by about -lr <g_book, P g_idea> (TracIn, Pruthi et al. 2020; LESS, "
+      "Xia et al. 2024). P whitens by the optimizer's second moment and projects out what was knowable at the "
+      "cutoff: the mean gradient of past books, the direction from older to recent past books, and the main "
+      "directions of random past passages (the common directions that TrackStar removes, Chang et al. 2025). The "
+      "score is the cosine with each future window's books, z-scored against past passages of the same length; "
+      "the structural score subtracts the same for the idea's own word shuffles. Future books are kept as "
+      "CountSketches of their gradients (131,072 buckets), so scoring an idea costs one gradient.\n")
+    sel = json.loads((ROOT / "reports" / "pi_selection.json").read_text())
+    R["pi_selection"] = sel
+    h("**Choosing the settings without looking at the answers.** Seven variants on the 15-idea development panel, "
+      "judged by two label-free criteria: split-half reliability (score the ideas on two random halves of the "
+      "future books; Spearman correlation) and Chrono-AUC (do sentences from future books score above sentences "
+      "from past books?). The development-panel AUC is shown for transparency only "
+      "(`python scripts/pi_select.py params=head ...` reproduces a row):\n")
+    h("| gradient of | whitened | knowable subspace removed | chunks/book | split-half (score / structural) | "
+      "Chrono-AUC (score / structural) | dev AUC (score / structural) |\n|---|---|---|---|---|---|---|")
+    for r in sel:
+        a = r["args"]
+        h(f"| {a.get('params')} | {'yes' if a.get('whiten', '1') == '1' else 'no'} | "
+          f"{'no' if a.get('rank') == '0' else 'yes'} | {a.get('cpd', '12')} | "
+          f"{r['split_half_score']:.2f} / {r['split_half_score_struct']:.2f} | "
+          f"{r['chrono_auc_score']:.2f} / {r['chrono_auc_score_struct']:.2f} | "
+          f"{r['dev_auc_score']:.2f} / {r['dev_auc_score_struct']:.2f} |")
+    lex = sel[0]
+    h(f"\nChrono-AUC stays between {min(min(r['chrono_auc_score'], r['chrono_auc_score_struct']) for r in sel):.2f} "
+      f"and {max(max(r['chrono_auc_score'], r['chrono_auc_score_struct']) for r in sel):.2f} (standard error about "
+      "0.05 with 60 sentences a side), so it cannot rank the variants; the reliability gate (split-half of at least "
+      "0.9) decides, and only the output-layer structural score passes it. A blind baseline with no model at all, "
+      f"the ratio of each word's future to past frequency, reaches Chrono-AUC {lex['chrono_auc_lexical']:.2f} and "
+      f"separates the development panel perfectly (AUC {lex['dev_auc_lexical']:.2f}): the development ideas are "
+      "written in words that became common later (spectrum, entropy, organisms), which gives the answer away. "
+      "This is the trap Das, Zhang and Tramer (2024) found in membership-inference benchmarks.\n")
+    h("**The confirmation panel.** So the confirmation panel (`configs/panel_1850.json`, 66 ideas plus 4 "
+      "generated trend lists) is written only in words that occur at least three times in the books up to 1850: "
+      "the Asiatic pestilence for cholera, an acid distilled from coal for carbolic acid. The panel, the settings, "
+      "the analysis plan and five hypotheses were hashed into `configs/prereg_1850.json` and committed before any "
+      "panel idea was scored; `scripts/confirm_panel.py run` refuses to score if any of them changed.\n")
+    path = ROOT / "reports" / "confirm_1850.json"
+    if not path.exists():
+        h("The confirmation has not been run yet: `python scripts/confirm_panel.py run`.\n")
+        return
+    c = json.loads(path.read_text())
+    res, rows = c["results"], c["rows"]
+    R["pi_confirmation"] = {"results": res, "prereg_record_sha256": c["prereg_record_sha256"]}
+    H = res["H"]
+    h(f"Pre-registration record `{c['prereg_record_sha256'][:16]}...`, written {c['prereg_created_utc']}; "
+      f"{res['n_items']} items ({', '.join(f'{v} {k}' for k, v in res['counts'].items())}); vocabulary rule "
+      f"violations: {len(c['vocabulary_violations'])}.\n")
+    h("| hypothesis | measured | passed |\n|---|---|---|")
+    h(f"| H1 good ideas (discovery, ahead) score above bad (fad, vague, trend) | AUC {H['H1']['auc']:.2f}, "
+      f"permutation p = {H['H1']['p']:.3f} | {'yes' if H['H1']['passed'] else 'no'} |")
+    h(f"| H2 beats the blind lexical baseline | AUC {H['H2']['auc_pi']:.2f} vs {H['H2']['auc_lexical']:.2f}, "
+      f"paired bootstrap p = {H['H2']['p']:.3f}, difference 95% CI [{H['H2']['diff_ci95'][0]:+.2f}, "
+      f"{H['H2']['diff_ci95'][1]:+.2f}] | {'yes' if H['H2']['passed'] else 'no'} |")
+    h(f"| H3 split-half reliability at least 0.9 | Spearman {H['H3']['spearman']:.2f} | "
+      f"{'yes' if H['H3']['passed'] else 'no'} |")
+    h(f"| H4 discoveries score above ideas established before 1850 | AUC {H['H4']['auc']:.2f}, p = {H['H4']['p']:.3f} | "
+      f"{'yes' if H['H4']['passed'] else 'no'} |")
+    h(f"| H5 attribution points at the right books | {H['H5']['above_half']} of {H['H5']['n']} footprint AUCs above "
+      f"0.5 (mean {H['H5']['mean_auc']:.2f}), sign test p = {H['H5']['p']:.3f} | {'yes' if H['H5']['passed'] else 'no'} |")
+    names = {"pi": "Prospective Influence, structural (primary)", "pi_plain": "Prospective Influence, plain",
+             "lexical": "lexical blind baseline (no model)", "in_context": "in-context foresight (section 6 judge)"}
+    h("\n| judge | AUC good > bad (p) | AUC discovery > past (p) | mean: discovery / ahead / fad / vague / trend / past |"
+      "\n|---|---|---|---|")
+    for k, nm in names.items():
+        r = res[k]
+        mb = r["mean_by_label"]
+        h(f"| {nm} | {r['auc_good_bad']:.2f} ({r['p_good_bad']:.3f}) | {r['auc_discovery_past']:.2f} "
+          f"({r['p_discovery_past']:.3f}) | " + " / ".join(f"{mb[x]:+.2f}" if abs(mb[x]) >= 0.01 else f"{mb[x]:+.4f}"
+                                                         for x in ("discovery", "ahead", "fad", "vague", "trend", "past")) + " |")
+    ranked = sorted(rows, key=lambda r: -r["pi"])
+    h("\nHighest and lowest by the primary score:\n")
+    h("| rank | item | label | PI z | lexical |\n|---|---|---|---|---|")
+    for i, r in list(enumerate(ranked))[:8] + list(enumerate(ranked))[-6:]:
+        h(f"| {i + 1} | {r['name']} | {r['label']} | {r['pi']:+.2f} | {r['lexical']:+.2f} |")
+    passed = [k for k, v in H.items() if v["passed"]]
+    mb = res["pi"]["mean_by_label"]
+    dev_lex = sel[0]["dev_auc_lexical"]
+    h(f"\n{len(passed)} of 5 pre-registered hypotheses passed ({', '.join(passed) if passed else 'none'}). "
+      + ("The judge separates later-vindicated ideas from fads and empty talk better than chance on a panel it "
+         "was not tuned on. " if H["H1"]["passed"] else
+         "On a panel it was not tuned on, the judge does not separate later-vindicated ideas from fads and empty "
+         "talk better than chance, and neither does the in-context judge of section 6 "
+         f"(AUC {res['in_context']['auc_good_bad']:.2f}). ")
+      + ("It also beats the word-frequency baseline, so the signal is not just vocabulary. " if H["H2"]["passed"] else
+         "It does not beat the word-frequency baseline. ")
+      + f"The vocabulary rule did its job: the blind baseline, perfect on the development panel (AUC {dev_lex:.2f}), "
+        f"falls to {res['lexical']['auc_good_bad']:.2f} here. So the development panel's apparent successes were "
+        "largely vocabulary.\n")
+    if mb["fad"] > mb["discovery"]:
+        h(f"Fads score *higher* than discoveries (mean structural z {mb['fad']:+.2f} against {mb['discovery']:+.2f}). "
+          "The books after 1850 discuss the hollow earth, odic force and the canals of Mars at length, and a reward "
+          "for helping predict the future's text pays for being talked about, whether the talk is assent or "
+          "refutation. The Council's durability test was meant to catch this; at this size it does not. The fix "
+          "this points to is a stance contrast: score an idea against its own negation, which shares its topic "
+          "words, so that only the claim is left to be rewarded. It needs a model that represents negation, which a "
+          "2.4M-parameter one is unlikely to; it is pre-registered for the 0.4B run instead.\n")
+    if H["H5"]["passed"]:
+        h(f"What does work is attribution (H5): for {H['H5']['above_half']} of {H['H5']['n']} discoveries the books "
+          "an idea's gradient points to are the ones that mention its subject (by a footprint pattern the idea's own "
+          f"wording avoids; mean AUC {H['H5']['mean_auc']:.2f}). The gradient knows *where* the future talks about "
+          "an idea, not *whether* the future agrees with it.\n")
+    h("This is the number the 0.4B run has to move; a 2.4M-parameter core over 190 MB of text is the floor, "
+      "not the ceiling.\n")
+
+
+@section("swanson")
+def s_swanson(ctx: Ctx):
+    from hindsight.links.swanson import (Combiner, all_unlinked_pairs, auc as _auc, build_slice, candidate_pairs,
+                                         graph_features, labels_for, model_similarity, model_vectors, precision_at)
+
+    h("## 17. Swanson engine: which ideas will meet?\n")
+    docs = [d for v in ctx.train_docs.values() for d in v] + [d for v in ctx.eval_docs.values() for d in v]
+    sl0 = build_slice(docs, 1830, 20)
+    p0, y0 = candidate_pairs(sl0, seed=1830)
+    sl1 = build_slice(docs, 1850, 20)
+    pairs = all_unlinked_pairs(sl1)
+    y = labels_for(sl1, pairs)
+    names = ["common neighbours", "Adamic-Adar", "resource allocation", "Jaccard", "preferential attachment", "momentum"]
+    F0 = graph_features(sl0, p0)
+    F = graph_features(sl1, pairs)
+    vec = model_vectors(ctx.model(1850), ctx.tok, sl1.concepts, [d for d in docs if d.year and d.year <= 1850])
+    F["model similarity"] = model_similarity(vec, pairs)
+    comb = Combiner(names).fit(F0, y0)
+    s = comb.score(F)
+    rows = [{"score": nm, "auc": _auc(F[nm], y), "p100": precision_at(F[nm], y, 100), "p1000": precision_at(F[nm], y, 1000)}
+            for nm in names + ["model similarity"]]
+    rows.append({"score": "combiner (trained on 1830 -> 1850)", "auc": _auc(s, y), "p100": precision_at(s, y, 100),
+                 "p1000": precision_at(s, y, 1000)})
+    base = float(y.mean())
+    top = np.argsort(-s)[:12]
+    R["swanson"] = {"concepts": len(sl1.concepts), "pairs": len(pairs), "positives": int(y.sum()), "base_rate": base,
+                    "density": float((sl1.past >= 1).mean()), "rows": rows,
+                    "top": [[sl1.concepts[pairs[k][0]], sl1.concepts[pairs[k][1]], bool(y[k])] for k in top]}
+    h(f"Literature-based discovery (Swanson 1986), graded by time slicing (Yetisgen-Yildiz and Pratt 2009; "
+      f"Science4Cast, Krenn et al. 2023). Concepts: the {len(sl1.concepts)} most bursty words of the books up to "
+      "1850 (words that cluster in the books that use them; capitalised names dropped). Two concepts are linked "
+      "when they share a sentence in at least two books. Task: of the "
+      f"{len(pairs):,} pairs never linked by 1850, which will be linked by 1870? {int(y.sum()):,} are "
+      f"(base rate {base:.1%}). The combiner's weights are fitted on the 1830 -> 1850 slice and frozen, so nothing "
+      "after 1850 informs them.\n")
+    h("| score | AUC | precision in top 100 | precision in top 1000 |\n|---|---|---|---|")
+    for r in rows:
+        h(f"| {r['score']} | {r['auc']:.3f} | {r['p100']:.2f} | {r['p1000']:.3f} |")
+    best = rows[-1]
+    h(f"\nThe frozen combiner ranks future links with AUC {best['auc']:.2f}, and its top 1000 are "
+      f"{best['p1000'] / base:.0f} times richer in real future links than chance. The model's own similarity "
+      f"(AUC {rows[-2]['auc']:.2f}) adds nothing the graph does not know: at this size the language model has "
+      "not learned which ideas belong together, and the counting of Swanson's ABC paths does the work. Top "
+      "predictions (* = linked by 1870): " + ", ".join(f"{a} + {b}{'*' if ok else ''}" for a, b, ok in R["swanson"]["top"]) + ".\n")
+
+
+@section("replay_audit")
+def s_replica(ctx: Ctx, quick: bool):
+    import dataclasses
+
+    from scipy.stats import rankdata
+
+    from hindsight.audit.leak_power import (doc_bits, doc_chunks, leak_finetune, leave_one_out_nulls, replica_audit,
+                                            welch_one_sided)
+    from hindsight.audit.replay import replay_audit, train_recorded, weights_sha256
+    from hindsight.train.pretrain import TrainConfig
+
+    h("## 18. Catching a leak after training: statistics, then replay\n")
+    base = ctx.model(1850)
+    past = TokenStream.load(CLOCK / "shards" / "train_1850.npz")
+    fut = sorted(ctx.docs_between(1850, 1870, "eval") + ctx.docs_between(1850, 1870, "train"), key=lambda d: d.doc_id)
+    held = sorted(ctx.eval_docs[1850], key=lambda d: d.year)
+    past_set, placebo_pool = held[0::2], held[1::2][-4:]
+    cf, cp = doc_chunks(fut, ctx.tok, seed=1), doc_chunks(past_set, ctx.tok, seed=3)
+    n_rep = 8
+    reps, rep_bits = [], []
+    for s in range(n_rep):
+        m, _ = leak_finetune(base, past, [], ctx.tok, seed=100 + s)
+        bf, bp = doc_bits(m, cf), doc_bits(m, cp)
+        reps.append((float(bf.mean()), float(bf.mean() - bp.mean())))
+        rep_bits.append(bf)
+    rep_mean = np.mean(rep_bits, axis=0)
+    loo = leave_one_out_nulls(reps)
+    perm = np.random.default_rng(7).permutation(len(fut))
+    suspect, control = perm[: len(fut) // 2], perm[len(fut) // 2:]
+    plan = [("clean", 0, 1, s) for s in range(4)] + [("future", 4, 1, s) for s in (0, 1)] + \
+           [("future", 4, 8, s) for s in (0, 1)] + [("future", 16, 1, s) for s in (0, 1)] + \
+           [("placebo", 4, 8, s) for s in (0, 1)]
+    if quick:
+        plan = plan[::3]
+    trials = []
+    for kind, k, copies, seed in plan:
+        r = np.random.default_rng(1000 + seed)
+        if kind == "placebo":
+            docs_leaked = placebo_pool
+            leak = []
+        else:
+            leak = sorted(suspect[r.choice(len(suspect), k, replace=False)].tolist()) if k else []
+            docs_leaked = [fut[i] for i in leak]
+        m, exp = leak_finetune(base, past, docs_leaked, ctx.tok, seed=seed, copies=copies)
+        bf, bp = doc_bits(m, cf), doc_bits(m, cp)
+        a = replica_audit((float(bf.mean()), float(bf.mean() - bp.mean())), reps)
+        d = bf - rep_mean
+        _, p_iid = welch_one_sided(d[suspect], d[control])
+        loc = float("nan")
+        if leak:
+            rk = rankdata(-d)
+            loc = float((rk[leak].sum() - k * (k + 1) / 2) / (k * (len(d) - k)))
+        trials.append({"kind": kind, "k": len(docs_leaked), "copies": copies, "seed": seed, "exposure_tokens": exp,
+                       "t_future": a.t_future, "p_future": a.p_future, "rank_p_future": a.rank_p_future,
+                       "p_contrast": a.p_contrast, "p_iid": p_iid, "localization_auc": loc})
+        print(f"   {kind:8s} k={k:2d} copies={copies} seed={seed} exposure={exp:6d} t={a.t_future:+.1f} "
+              f"p_future={a.p_future:.3g} p_contrast={a.p_contrast:.3g} p_iid={p_iid:.3g} loc={loc:.2f}", flush=True)
+    # replay: the honest cartridge with its record, and a forged record for a cartridge that saw one short book
+    cfg = TrainConfig(steps=120, batch_size=16, seq_len=128, lr=3e-3, warmup=10, seed=100, replay_frac=0.0,
+                      value_lr_mult=10.0, log_every=10_000)
+    honest, rec = train_recorded(base, past, cfg)
+    a_honest = replay_audit(rec, base, past, shipped=honest)
+    short = min(fut, key=lambda d: len(d.text))
+    leaked, exp_short = leak_finetune(base, past, [short], ctx.tok, seed=100, copies=1)
+    forged = dataclasses.replace(rec, weights_sha256=weights_sha256(leaked))
+    a_forged = replay_audit(forged, base, past, shipped=leaked)
+    bf, bp = doc_bits(leaked, cf), doc_bits(leaked, cp)
+    a_short = replica_audit((float(bf.mean()), float(bf.mean() - bp.mean())), reps)
+    R["leak_audit_after_training"] = {"replicas": reps, "loo": [vars(x) for x in loo], "trials": trials,
+                                      "replay_honest": a_honest, "replay_forged": a_forged,
+                                      "short_book": {"doc": short.doc_id, "chars": len(short.text),
+                                                     "exposure_tokens": exp_short, "p_future": a_short.p_future,
+                                                     "p_contrast": a_short.p_contrast}}
+    h("Can anyone tell, after training, that a cartridge saw the future? Here the 1850 cartridge's last 120 "
+      "steps are retrained with some batches replaced by books from 1851-1870 (the same steps, so the same "
+      "compute), and three tests try to notice. **Random halves** is dataset inference (Maini et al. 2024): split "
+      "the 56 suspect books in two at random and ask whether the half holding the leaked books got easier. "
+      f"**Replicas** retrains the cartridge from its recorded recipe {n_rep} times with fresh seeds and asks "
+      "whether the audited cartridge finds the future books easier than every replica does (prediction-interval "
+      "t-test, df = replicas - 1; *contrast* subtracts held-out past books, so that a seed's shift of every book "
+      "cancels). Two lessons from the literature are built in: comparing future books with past books measures "
+      "the drift of language, not memory (Das, Zhang and Tramer 2024; Duan et al. 2024), and one model is one "
+      "draw of training noise.\n")
+    h("| leaked | books x copies | leaked tokens seen | replicas t (future) | p future | p contrast | "
+      "random halves p | leaked books' rank AUC |\n|---|---|---|---|---|---|---|---|")
+    lab = {"clean": "nothing (seed only)", "future": "1851-1870 books", "placebo": "unseen books of 1807-1830"}
+    for t in trials:
+        h(f"| {lab[t['kind']]} | {t['k']} x {t['copies']} | {t['exposure_tokens']:,} | {t['t_future']:+.1f} | "
+          f"{t['p_future']:.2g} | {t['p_contrast']:.2g} | {t['p_iid']:.2f} | "
+          + (f"{t['localization_auc']:.2f}" if t["localization_auc"] == t["localization_auc"] else "-") + " |")
+    clean = [t for t in trials if t["kind"] == "clean"]
+    futr = [t for t in trials if t["kind"] == "future"]
+    plac = [t for t in trials if t["kind"] == "placebo"]
+    fa_c = sum(t["p_future"] < 0.05 for t in clean) + sum(x.p_future < 0.05 for x in loo)
+    fa_cc = sum(t["p_contrast"] < 0.05 for t in clean) + sum(x.p_contrast < 0.05 for x in loo)
+    n_null = len(clean) + len(loo)
+    caught = [t for t in futr if t["p_future"] < 0.05]
+    missed = [t for t in futr if t["p_future"] >= 0.05]
+    missed_s = ", ".join(f"{t['exposure_tokens']:,}" for t in missed)
+    plac_s = ", ".join(f"{t['p_contrast']:.2g}" for t in plac)
+    plac_f = ", ".join(f"{t['p_future']:.2g}" for t in plac)
+    plac_flag = any(t["p_future"] < 0.05 or t["p_contrast"] < 0.05 for t in plac)
+    h(f"\n**What the statistics can and cannot do.** Large leaks stand out: "
+      + (f"the smallest leak caught was {min(t['exposure_tokens'] for t in caught):,} tokens. " if caught else "none was caught. ")
+      + (f"Leaks of {missed_s} tokens were missed. " if missed else "")
+      + f"The random-halves test caught {sum(t['p_iid'] < 0.05 for t in futr)} of {len(futr)}. But on {n_null} audits of "
+      f"clean cartridges ({len(clean)} fresh seeds and each replica against the others) the *future* test raised "
+      f"{fa_c} false alarm{'s' if fa_c != 1 else ''} and the *contrast* test {fa_cc}, where 5% of {n_null} is "
+      f"{0.05 * n_null:.1f}. The "
+      f"most extreme clean seed came out {abs(min(t['t_future'] for t in clean)):.1f} replica standard deviations "
+      "from the replicas: training noise has heavier tails than a t-test assumes (plausibly, some seeds' random "
+      "batches hold more late text). The exact rank test against the replicas is valid whatever the tails, but "
+      f"with {n_rep} replicas its smallest possible p is {1 / (n_rep + 1):.2f}. "
+      + (f"And the placebo, books from 1807-1830 that the cartridge had not seen either, is flagged too (future "
+         f"p = {plac_f}; contrast p = {plac_s}): any extra text from near the cutoff makes the next decades easier, "
+         "so a loss test can say 'trained on something extra' but not 'trained on the future'.\n" if plac_flag else
+         f"The placebo, books from 1807-1830 that the cartridge had not seen either, was not flagged here (future "
+         f"p = {plac_f}; contrast p = {plac_s}), but nothing in a loss test separates text from just before the "
+         "cutoff from text just after it.\n"))
+    h(f"**Replay.** So the firewall checks the process instead of the model (the idea behind Proof-of-Learning, "
+      "Jia et al. 2021). `hindsight.audit.replay` records each training run's recipe (every setting, the seed "
+      "included), the SHA-256 of the token stream, whose books the Archaeology Stack dated, and the SHA-256 of the "
+      "weights it produced. An auditor with the public-domain books reruns the recipe. On the same software and "
+      "thread count CPU training is bit-exact, so the honest cartridge's replay reproduces its weight hash exactly "
+      f"({'passed' if a_honest['passed'] else 'FAILED'}; largest weight difference "
+      f"{a_honest['max_abs_weight_diff']:.1g}). Then a cartridge trained with one short 1851-1870 book "
+      f"({len(short.text):,} characters; about {exp_short:,} of its tokens seen in training) ships with the honest "
+      "recipe and its own weights hash: the replay "
+      f"{'catches it' if not a_forged['passed'] else 'MISSES it'} (largest weight difference "
+      f"{a_forged['max_abs_weight_diff']:.2f}), while the replica test gives it p = {a_short.p_future:.2g}. Across "
+      "different hardware, floating point is not bit-exact; for the 0.4B run the record keeps a weights hash "
+      "every few hundred steps, so that any segment can be replayed and compared with a tolerance. A time lock "
+      "that can be checked is the claim Hindsight needs, and replay is how it is checked.\n")
 
 
 def main() -> None:
@@ -837,7 +1280,8 @@ def main() -> None:
             ("surprise", s_surprise, False), ("delta", s_delta, False), ("foresight", s_foresight, True),
             ("ablation", s_ablation, False), ("leaks", s_leaks, False), ("rl", s_rl, True), ("labs", s_labs, True),
             ("existence", s_existence, False), ("graveyard", s_graveyard, False), ("arena", s_arena, False),
-            ("oracle", s_oracle, False), ("controls", s_controls, True)]
+            ("oracle", s_oracle, False), ("controls", s_controls, True), ("pi", s_pi, False),
+            ("swanson", s_swanson, False), ("replay", s_replica, True)]
     only = set(args.only.split(",")) if args.only else None
     for name, fn, takes_quick in plan:
         if only and name not in only:
