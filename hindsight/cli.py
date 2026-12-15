@@ -2,7 +2,7 @@
 
     hindsight judge "IDEA" ["IDEA" ...] [--cutoff 1850]   score ideas with the judge frozen at a cutoff
     hindsight links [--year 1850] [--top 25]              which concepts will meet in the next 20 years
-    hindsight lab [WORLD] [--budget 300]                  rediscover a law from an Era Lab's data
+    hindsight lab [WORLD] [--budget 300] [--search hybrid] rediscover a law from an Era Lab's data
     hindsight demo [--quick] [--only SECTIONS]            run the demo, write runs/demo/REPORT.md
     hindsight confirm                                     the pre-registered confirmation of the judge
     hindsight page                                        rebuild the explainer page from the demo results
@@ -56,6 +56,8 @@ def cmd_judge(args) -> None:
     lex = LexicalFuture([d for d in every if d.year is not None and d.year <= args.cutoff], [d for f in fut for d in f])
     vocab = period_vocabulary(every, args.cutoff)
     print(f"judge frozen at {args.cutoff}; future windows: {', '.join(f'{w.start}-{w.end}' for w in wins)}")
+    print("note: with the 2.4M-parameter demo core this judge failed its pre-registered test (BLUEPRINT.md, "
+          "section 4); read the numbers as a demonstration of the machinery, not as a verdict on the idea.")
     for idea in args.ideas:
         s = pi.score(idea)
         print(f"\n{idea}\n  structural z by window: {', '.join(f'{z:+.2f}' for z in s.z_struct)}"
@@ -80,7 +82,7 @@ def cmd_links(args) -> None:
     docs = [d for v in ctx.train_docs.values() for d in v] + [d for v in ctx.eval_docs.values() for d in v]
     names = ["common neighbours", "Adamic-Adar", "resource allocation", "Jaccard", "preferential attachment", "momentum"]
     sl0 = build_slice(docs, args.year - args.horizon, args.horizon)
-    p0, y0 = candidate_pairs(sl0, seed=args.year)
+    p0, y0 = candidate_pairs(sl0, seed=args.year - args.horizon)
     comb = Combiner(names).fit(graph_features(sl0, p0), y0)
     sl = build_slice(docs, args.year, args.horizon)
     pairs = all_unlinked_pairs(sl)
@@ -96,8 +98,24 @@ def cmd_links(args) -> None:
               f"(base rate {y.mean():.3f})")
 
 
+def _proposer():
+    """The microverse law proposer, if it has been trained (scripts/train_proposer.py)."""
+    p = ROOT / "runs" / "proposer" / "proposer.pt"
+    if not p.exists():
+        return None
+    import torch
+
+    from .labs.proposer import LawProposer
+
+    ck = torch.load(p, map_location="cpu", weights_only=False)
+    m = LawProposer(d=ck["d"])
+    m.load_state_dict(ck["state"])
+    m.eval()
+    return m
+
+
 def cmd_lab(args) -> None:
-    from .labs.structured import structured_discover
+    from .labs.structured import hybrid_discover, structured_discover
     from .labs.worlds import WORLDS, rel_err
 
     if not args.world:
@@ -107,8 +125,14 @@ def cmd_lab(args) -> None:
     w = WORLDS[args.world]
     d = w.data(args.seed, args.year)
     ok = (lambda L: rel_err(L.predict(d.X_test), d.y_test) <= w.tol) if w.truth is not None else None
-    r = structured_discover(d.X, d.y, d.sigma, budget=args.budget, success=ok, seed=args.seed)
+    if args.search == "hybrid":
+        r = hybrid_discover(d.X, d.y, d.sigma, budget=args.budget, proposer=_proposer(), success=ok, seed=args.seed)
+    else:
+        r = structured_discover(d.X, d.y, d.sigma, budget=args.budget, success=ok, seed=args.seed)
     print(f"{args.world}: {len(d.y)} measurements; {r.n_evaluated} hypotheses in {r.wall_s:.1f}s")
+    if args.search == "hybrid":
+        print(f"  structured fit p = {r.gof_p:.3g}: " + ("rejected, so the general search ran; the law below came from "
+                                                        f"the {r.stage} search" if r.escalated else "kept"))
     print(f"  law: {r.best.describe(w.names)}   (MDL {r.best.mdl:.1f} bits)")
     if ok is not None:
         print(f"  extrapolates to the later measurements: {'yes' if r.final_success else 'no'} "
@@ -154,6 +178,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--budget", type=int, default=300)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--year", type=int, default=None, help="the lab's year (only some worlds change with it)")
+    p.add_argument("--search", choices=["hybrid", "structured"], default="hybrid",
+                   help="hybrid: structured families first, a general search if the era's data reject them")
     p.set_defaults(fn=cmd_lab)
     p = sub.add_parser("demo", help="run the demo and write runs/demo/REPORT.md")
     p.add_argument("--quick", action="store_true")

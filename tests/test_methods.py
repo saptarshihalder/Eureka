@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from hindsight.audit.leak_power import (calibrated_audit, hc_null, higher_criticism, leave_one_out_nulls,  # noqa: E402
                                         replica_audit)
 from hindsight.data.document import Document  # noqa: E402
-from hindsight.labs.structured import structured_discover  # noqa: E402
+from hindsight.labs.structured import fit_p_value, hybrid_discover, structured_discover  # noqa: E402
 from hindsight.links.swanson import all_unlinked_pairs, build_slice, graph_features, labels_for  # noqa: E402
 from hindsight.reward.influence import CountSketch, LexicalFuture, auc, perm_test_auc, spearman  # noqa: E402
 from hindsight.reward.panel import (period_vocabulary, preregister, verify_prereg,  # noqa: E402
@@ -160,3 +160,19 @@ def test_replay_audit_passes_the_honest_run_and_catches_a_forged_record():
     out = replay_audit(forged, base, past, shipped=leaked)
     assert not out["passed"] and not out["weights_match"] and out["max_abs_weight_diff"] > 0
     assert replay_audit(rec_leak, base, past, replay=[leak], shipped=leaked)["passed"]
+
+
+def test_hybrid_keeps_a_fitting_law_and_escalates_on_a_rejected_one():
+    rng = np.random.default_rng(0)
+    x = np.linspace(1.0, 4.0, 40)[None]
+    y = 2.5 * x[0] ** 1.5
+    s = 0.02 * y
+    kept = hybrid_discover(x, y + rng.normal(0, s), s, budget=120, seed=0)
+    assert not kept.escalated and kept.gof_p >= 0.01 and kept.stage == "structured"
+    assert fit_p_value(kept.best) == kept.gof_p
+    y2 = 2 + np.sin(x[0] ** 2)                   # no power law, exponential or straight line fits this
+    s2 = 0.02 * y2
+    esc = hybrid_discover(x, y2 + rng.normal(0, s2), s2, budget=120, seed=0)
+    assert esc.escalated and esc.gof_p < 0.01
+    assert esc.n_evaluated <= 120               # the general search only gets what is left of the budget
+

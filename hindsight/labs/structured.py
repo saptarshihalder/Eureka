@@ -403,3 +403,62 @@ def structured_discover(X: np.ndarray, y: np.ndarray, sigma: np.ndarray, budget:
     return StructuredResult(best=best_law, top=top, n_evaluated=n, first_success=first,
                             final_success=bool(success(best_law)) if success else False,
                             wall_s=time.time() - t0, families=families)
+
+
+# ----------------------------------------------------------------------------- hybrid
+@dataclass
+class HybridResult:
+    best: Law
+    n_evaluated: int
+    first_success: int | None
+    final_success: bool
+    wall_s: float
+    stage: str                     # which stage produced the selected law: 'structured' or 'general'
+    gof_p: float                   # chi-square p-value of the structured law on the era's own data
+    escalated: bool                # whether the general search was run
+    structured: StructuredResult
+    general: object | None = None
+
+
+def fit_p_value(law: Law) -> float:
+    """Chi-square goodness of fit of a law on the data it was fitted to (the noise sigma is known)."""
+    from scipy.stats import chi2 as chi2_dist
+
+    return float(chi2_dist.sf(law.chi2, max(law.n - law.expr.n_consts, 1)))
+
+
+def hybrid_discover(X: np.ndarray, y: np.ndarray, sigma: np.ndarray, budget: int = 300, proposer=None,
+                    incumbent: Law | None = None, success: Callable[[Law], bool] | None = None, seed: int = 0,
+                    alpha: float = 0.01, min_rest: int = 20) -> HybridResult:
+    """Normal science first; a wider search only when the era's own data reject it.
+
+    The structured families run first. If the law they select fits the era's data within the
+    measurement noise (chi-square p >= alpha), it stands. If not, the families have failed on data
+    the era already had, so the rest of the same hypothesis budget goes to the general search (the
+    microverse proposer when one is given) and MDL chooses between the two winners. The switch looks
+    at the era's data only, never at the measurements used to grade extrapolation.
+
+    Why: the structured families are the shapes physicists already knew laws take (power laws,
+    exponentials, straight lines in transformed coordinates). On their own they solve history far
+    more often than random laws of the same length, which is the signature of a prior built from
+    hindsight. Escalating on a failed fit keeps their speed where they work and their bias out of
+    the cases where they do not.
+    """
+    t0 = time.time()
+    r1 = structured_discover(X, y, sigma, budget=budget, incumbent=incumbent, success=success, seed=seed)
+    p = fit_p_value(r1.best)
+    rest = budget - r1.n_evaluated
+    if p >= alpha or rest < min_rest:
+        return HybridResult(r1.best, r1.n_evaluated, r1.first_success, r1.final_success, time.time() - t0,
+                            "structured", p, False, r1)
+    from .search import discover
+
+    r2 = discover(X, y, sigma, budget=rest, proposer=proposer, seed=seed, success=success)
+    if r2.best.mdl < r1.best.mdl:
+        best, stage = r2.best, "general"
+        first = r1.n_evaluated + r2.first_success if r2.first_success is not None else None
+    else:
+        best, stage, first = r1.best, "structured", r1.first_success
+    ok = bool(success(best)) if success else False
+    return HybridResult(best, r1.n_evaluated + r2.n_evaluated, first if ok else None, ok, time.time() - t0,
+                        stage, p, True, r1, r2)
