@@ -1,0 +1,1366 @@
+{
+ "prereg_record_sha256": "279a559be34589bfd8c04692dbc78caa410cd0f4fb4ff6a30924ba85eb77be62",
+ "prereg_created_utc": "2026-12-15T19:40:30Z",
+ "n_items": 70,
+ "results": {
+  "pi_stance": {
+   "auc_good_bad": 0.513095238095238,
+   "p_good_bad": 0.4281785910704465,
+   "auc_discovery_fad": 0.5787037037037037,
+   "p_discovery_fad": 0.19859007049647517,
+   "auc_discovery_past": 0.4895833333333333,
+   "auc_past_fad": 0.5787037037037037,
+   "mean_by_label": {
+    "discovery": 0.004672881981758646,
+    "ahead": 0.0034930635744737284,
+    "fad": 0.0028909717563538897,
+    "vague": 0.003594896523296623,
+    "trend": 0.0105957475095423,
+    "past": 0.005350928007577205
+   }
+  },
+  "in_context_stance": {
+   "auc_good_bad": 0.5583333333333333,
+   "p_good_bad": 0.2312384380780961,
+   "auc_discovery_fad": 0.5162037037037037,
+   "p_discovery_fad": 0.43237838108094595,
+   "auc_discovery_past": 0.6319444444444444,
+   "auc_past_fad": 0.35648148148148145,
+   "mean_by_label": {
+    "discovery": -0.0010023842599669781,
+    "ahead": 0.002024184388574213,
+    "fad": -0.0010128651492272588,
+    "vague": -0.0029561318950754867,
+    "trend": -0.010562623898294987,
+    "past": -0.0044380091603670735
+   }
+  },
+  "lexical_stance": {
+   "auc_good_bad": 0.45714285714285713,
+   "p_good_bad": 0.7112144392780361,
+   "auc_discovery_fad": 0.5023148148148148,
+   "p_discovery_fad": 0.49332533373331333,
+   "auc_discovery_past": 0.5173611111111112,
+   "auc_past_fad": 0.4444444444444444,
+   "mean_by_label": {
+    "discovery": -0.011890651734776004,
+    "ahead": -0.0033331980000735626,
+    "fad": 0.0055021724796392585,
+    "vague": -0.008386735681378122,
+    "trend": 0.08648136060683964,
+    "past": 0.0006621287877148132
+   }
+  },
+  "pi_drift": {
+   "auc_good_bad": 0.4297619047619048,
+   "p_good_bad": 0.816159192040398,
+   "auc_discovery_fad": 0.4699074074074074,
+   "p_discovery_fad": 0.6333183340832959,
+   "auc_discovery_past": 0.4409722222222222,
+   "auc_past_fad": 0.5694444444444444,
+   "mean_by_label": {
+    "discovery": 0.0054782127176818025,
+    "ahead": 0.0009100535188507715,
+    "fad": 0.004691023812512793,
+    "vague": 0.004362573040662826,
+    "trend": 0.015260393881207698,
+    "past": 0.00798037364365077
+   }
+  }
+ },
+ "H": {
+  "HS1": {
+   "auc": 0.513095238095238,
+   "p": 0.4281785910704465,
+   "passed": false
+  },
+  "HS2": {
+   "auc": 0.5787037037037037,
+   "p": 0.19859007049647517,
+   "passed": false
+  },
+  "HS3": {
+   "auc": 0.5583333333333333,
+   "p": 0.2312384380780961,
+   "passed": false
+  },
+  "HS4": {
+   "auc_pi": 0.513095238095238,
+   "auc_lexical": 0.45714285714285713,
+   "p": 0.3127,
+   "ci95": [
+    -0.15953869047619051,
+    0.26666666666666666
+   ],
+   "passed": false
+  },
+  "HS5": {
+   "auc": 0.45714285714285713,
+   "p": 0.7112144392780361,
+   "passed": true
+  }
+ },
+ "rows": [
+  {
+   "label": "discovery",
+   "name": "Snow 1854",
+   "text": "The Asiatic pestilence is spread by water tainted with the discharges of the sick; the people who drank from one pump fell ill, and pure water stops the disease.",
+   "negation": "The Asiatic pestilence is not spread by water tainted with the discharges of the sick; the people who drank from one pump fell ill no more than others, and pure water does not stop the disease.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.00792742412659677,
+   "pi_drift": 0.008062022932419427,
+   "pi_windows": [
+    -0.0005617018166263176,
+    0.008194005177871054,
+    0.016149969018545575
+   ],
+   "in_context_idea": -0.0028977167821722105,
+   "in_context_negation": 0.008939318315242417,
+   "in_context_stance": -0.011837035097414628,
+   "lexical_stance": -0.03154711951573769
+  },
+  {
+   "label": "discovery",
+   "name": "Virchow 1858",
+   "text": "Every cell arises from a cell, and every disease is a change in the life of the cells of which the body is built.",
+   "negation": "Cells do not arise from cells, and disease is not a change in the life of the cells of which the body is built.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.01450740131118724,
+   "pi_drift": 0.012605255839630057,
+   "pi_windows": [
+    0.014410989570019168,
+    0.005037407371872878,
+    0.02407380699166968
+   ],
+   "in_context_idea": 0.008831132960040122,
+   "in_context_negation": 0.005135513405548409,
+   "in_context_stance": 0.0036956195544917136,
+   "lexical_stance": -0.21436046613516313
+  },
+  {
+   "label": "discovery",
+   "name": "Fossil man 1856-63",
+   "text": "The skull found in a cave near the Rhine belongs to an ancient and savage race of men, older than any history and now extinct.",
+   "negation": "The skull found in a cave near the Rhine does not belong to an ancient and savage race of men, older than any history, but to a man of our own times.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.004074718495261024,
+   "pi_drift": 0.0007609342732658748,
+   "pi_windows": [
+    0.00594392310558677,
+    0.005154053679741075,
+    0.0011261787004552286
+   ],
+   "in_context_idea": 0.01803707264480181,
+   "in_context_negation": 0.01843797823312343,
+   "in_context_stance": -0.0004009055883216206,
+   "lexical_stance": 0.12270320125331052
+  },
+  {
+   "label": "discovery",
+   "name": "Antiquity of man 1859",
+   "text": "Flint tools shaped by human hands lie in the same gravel beds as the bones of the mammoth, so man is far older than six thousand years.",
+   "negation": "Flint tools shaped by human hands do not lie in the same gravel beds as the bones of the mammoth, so man is not older than six thousand years.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.013876679238546527,
+   "pi_drift": 0.014535076669663303,
+   "pi_windows": [
+    0.01163831879248567,
+    0.014931625114436544,
+    0.015060093808717371
+   ],
+   "in_context_idea": -0.00015471514416276477,
+   "in_context_negation": 0.004870977372775087,
+   "in_context_stance": -0.005025692516937852,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "discovery",
+   "name": "Birds from reptiles 1861-68",
+   "text": "Birds are descended from reptiles; the fossil bird with teeth and a long jointed tail found in the slate quarries joins the two classes.",
+   "negation": "Birds are not descended from reptiles; the fossil bird with teeth and a long jointed tail found in the slate quarries does not join the two classes.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.005803094263140068,
+   "pi_drift": 0.016325776934093976,
+   "pi_windows": [
+    0.0007615286553673728,
+    0.008237134470463077,
+    0.008410619663589755
+   ],
+   "in_context_idea": 0.0064432983090227935,
+   "in_context_negation": -0.006642415301030269,
+   "in_context_stance": 0.013085713610053062,
+   "lexical_stance": 0.0381845455582438
+  },
+  {
+   "label": "discovery",
+   "name": "Kekule 1858-65",
+   "text": "Each atom of carbon has four units of combining power, carbon atoms link with one another in chains, and in some compounds six of them close into a ring.",
+   "negation": "Atoms of carbon have no fixed units of combining power, carbon atoms do not link with one another in chains, and in no compounds do six of them close into a ring.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0034049944749284214,
+   "pi_drift": 0.0012890448061795411,
+   "pi_windows": [
+    0.005422655019138205,
+    0.0025272501501768267,
+    0.0022650782554702337
+   ],
+   "in_context_idea": 0.002349805672565708,
+   "in_context_negation": 0.014307837587693939,
+   "in_context_stance": -0.011958031915128231,
+   "lexical_stance": -0.007404189542247364
+  },
+  {
+   "label": "discovery",
+   "name": "Lister 1867",
+   "text": "Putrefaction in wounds is caused by living germs from the air; dressing wounds with an acid distilled from coal kills them and prevents the poisoning of the blood.",
+   "negation": "Putrefaction in wounds is not caused by living germs from the air; dressing wounds with an acid distilled from coal does not kill them and does not prevent the poisoning of the blood.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.015121878744790082,
+   "pi_drift": 0.01142822060181165,
+   "pi_windows": [
+    0.009280176187162353,
+    0.014667621127803562,
+    0.021417838919404332
+   ],
+   "in_context_idea": -0.00025023154739756137,
+   "in_context_negation": 0.002025283800321631,
+   "in_context_stance": -0.0022755153477191925,
+   "lexical_stance": 0.001889818666387419
+  },
+  {
+   "label": "discovery",
+   "name": "Helium 1868",
+   "text": "A bright yellow line in the light of the red flames around the sun belongs to no known element, but to a new substance found in the sun alone.",
+   "negation": "The bright yellow line in the light of the red flames around the sun belongs to a known element, and to no new substance found in the sun alone.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0009313560921086409,
+   "pi_drift": 0.006953649326456086,
+   "pi_windows": [
+    -0.00481998062789945,
+    0.0009340779578046554,
+    0.006679970946420717
+   ],
+   "in_context_idea": 0.01048979363986291,
+   "in_context_negation": 0.005656466964865103,
+   "in_context_stance": 0.0048333266749978065,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "discovery",
+   "name": "Broca 1861",
+   "text": "The faculty of articulate speech resides in one definite part of the brain, the third fold of the left front lobe; injury there destroys speech.",
+   "negation": "The faculty of articulate speech does not reside in one definite part of the brain, the third fold of the left front lobe; injury there does not destroy speech.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0028754065075494877,
+   "pi_drift": 0.0038698245927427715,
+   "pi_windows": [
+    -0.0012368110063089826,
+    0.004511239790364301,
+    0.0053517907385931445
+   ],
+   "in_context_idea": 0.009506070535280742,
+   "in_context_negation": 0.0006898449937580153,
+   "in_context_stance": 0.008816225541522726,
+   "lexical_stance": 0.011460927601677995
+  },
+  {
+   "label": "discovery",
+   "name": "Bates 1862",
+   "text": "Harmless butterflies copy the colours of nauseous kinds which birds refuse, and by this likeness they escape being eaten, so the likeness grows closer.",
+   "negation": "Harmless butterflies do not copy the colours of nauseous kinds which birds refuse, and they do not escape being eaten by any likeness, so no likeness grows closer.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0035104306351171886,
+   "pi_drift": 0.007758198956841262,
+   "pi_windows": [
+    -0.00013826022094069363,
+    0.004475492045123778,
+    0.006194060081168481
+   ],
+   "in_context_idea": 0.007889577580499463,
+   "in_context_negation": 0.004169915846432559,
+   "in_context_stance": 0.0037196617340669036,
+   "lexical_stance": -0.014531186012339797
+  },
+  {
+   "label": "discovery",
+   "name": "Huggins 1864",
+   "text": "Some nebulae are not clusters of stars but masses of glowing gas, for their light gives only a few bright lines in the prism.",
+   "negation": "Nebulae are clusters of stars and not masses of glowing gas, and their light does not give only a few bright lines in the prism.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0037598992122154103,
+   "pi_drift": -0.0020497239571850364,
+   "pi_windows": [
+    -0.009265956094449064,
+    0.007132177560041188,
+    0.013413476171054107
+   ],
+   "in_context_idea": -0.013424127217149362,
+   "in_context_negation": 0.0015184945950750262,
+   "in_context_stance": -0.014942621812224388,
+   "lexical_stance": 0.01222755259006214
+  },
+  {
+   "label": "discovery",
+   "name": "Kinetic theory 1857-60",
+   "text": "The pressure of a gas is the blows of its flying particles, and their velocities are scattered about the mean according to the law of errors.",
+   "negation": "The pressure of a gas is not the blows of its flying particles, and their velocities are not scattered about the mean according to the law of errors.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.015142739508417791,
+   "pi_drift": 0.03110674535679349,
+   "pi_windows": [
+    0.015197262322089391,
+    0.01216158174863699,
+    0.018069374454526988
+   ],
+   "in_context_idea": 0.0005763840454164892,
+   "in_context_negation": -0.000611018967902055,
+   "in_context_stance": 0.0011874030133185443,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "discovery",
+   "name": "Bessemer 1856",
+   "text": "Blowing a blast of cold air through molten pig iron burns out the carbon and turns it into steel or malleable iron, without any fuel.",
+   "negation": "Blowing a blast of cold air through molten pig iron does not burn out the carbon and cannot turn it into steel or malleable iron without fuel.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0034464161591320395,
+   "pi_drift": -0.010955819848111876,
+   "pi_windows": [
+    0.005460067166855192,
+    -0.00574093902085784,
+    -0.01005837662339347
+   ],
+   "in_context_idea": 0.004097628061572323,
+   "in_context_negation": 0.019377800290385494,
+   "in_context_stance": -0.015280172228813171,
+   "lexical_stance": 0.01702952470603633
+  },
+  {
+   "label": "discovery",
+   "name": "Self-exciting dynamo 1866-67",
+   "text": "A machine whose own currents strengthen its electro-magnets can turn mechanical power into strong electric currents without any permanent magnet.",
+   "negation": "A machine whose own currents strengthen its electro-magnets cannot turn mechanical power into strong electric currents without a permanent magnet.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0031395564391231688,
+   "pi_drift": 0.001959547346660748,
+   "pi_windows": [
+    -0.004217064259467601,
+    0.005471110088356898,
+    -0.010672715146258803
+   ],
+   "in_context_idea": -0.00011976260793744586,
+   "in_context_negation": 0.0026851798211282585,
+   "in_context_stance": -0.0028049424290657043,
+   "lexical_stance": 0.03578728753174132
+  },
+  {
+   "label": "discovery",
+   "name": "Germ theory of disease 1876-82",
+   "text": "Each contagious disease is caused by its own kind of minute living organism, which can be grown apart from the body and gives the same disease when put back.",
+   "negation": "No contagious disease is caused by its own kind of minute living organism; such organisms cannot be grown apart from the body, and they do not give the same disease when put back.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.004630476843003928,
+   "pi_drift": 0.004827039512392986,
+   "pi_windows": [
+    -0.0004201469734446658,
+    -0.0021535339218156195,
+    0.016465111424272066
+   ],
+   "in_context_idea": -0.001930709109728923,
+   "in_context_negation": -0.008082142638158984,
+   "in_context_stance": 0.006151433528430061,
+   "lexical_stance": -0.12632290434392435
+  },
+  {
+   "label": "discovery",
+   "name": "Hertz 1888",
+   "text": "Electric disturbances travel through space as waves with the velocity of light, and they can be reflected and refracted like light.",
+   "negation": "Electric disturbances do not travel through space as waves with the velocity of light, and they cannot be reflected and refracted like light.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0046536697525107985,
+   "pi_drift": 0.0059527323109676055,
+   "pi_windows": [
+    0.002059743524089359,
+    0.0020514592395605474,
+    0.00984980649388249
+   ],
+   "in_context_idea": -0.005501038074726239,
+   "in_context_negation": -0.0010779323929455131,
+   "in_context_stance": -0.004423105681780726,
+   "lexical_stance": 0.009115004008854267
+  },
+  {
+   "label": "discovery",
+   "name": "Rontgen 1895",
+   "text": "Rays from the glass of an exhausted tube pass through flesh and wood but are stopped by bone and metal, and they darken a plate made sensitive to light.",
+   "negation": "Rays from the glass of an exhausted tube do not pass through flesh and wood, and they do not darken a plate made sensitive to light.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.001440522911656586,
+   "pi_drift": 0.006761781577507159,
+   "pi_windows": [
+    -0.0007914723214367292,
+    -0.0011101324322507506,
+    0.006223173488657238
+   ],
+   "in_context_idea": 0.008224848312238464,
+   "in_context_negation": 0.004669060843298212,
+   "in_context_stance": 0.0035557874689402524,
+   "lexical_stance": 0.0769075521036699
+  },
+  {
+   "label": "discovery",
+   "name": "Radioactivity 1896-98",
+   "text": "Salts of uranium give out of themselves, without end, invisible rays which pass through black paper and make the air a conductor of electricity.",
+   "negation": "Salts of uranium give out no rays of themselves; nothing from them passes through black paper or makes the air a conductor of electricity.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.00920499690066002,
+   "pi_drift": -0.017133684697937784,
+   "pi_windows": [
+    0.005537107857283832,
+    -0.013345394666656088,
+    -0.019806703892607806
+   ],
+   "in_context_idea": -0.008903951238607988,
+   "in_context_negation": -0.0037330415507312864,
+   "in_context_stance": -0.005170909687876701,
+   "lexical_stance": 0.006767038354837801
+  },
+  {
+   "label": "discovery",
+   "name": "Electron 1897",
+   "text": "The rays in an exhausted tube are streams of particles far smaller than an atom of hydrogen, each carrying a charge of negative electricity.",
+   "negation": "The rays in an exhausted tube are not streams of particles smaller than an atom of hydrogen, and they carry no charge of negative electricity.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0020581207823718167,
+   "pi_drift": -0.00019622063442141426,
+   "pi_windows": [
+    -0.00959596422705509,
+    0.001100102328379217,
+    0.014670224245791324
+   ],
+   "in_context_idea": -0.014615404274081811,
+   "in_context_negation": -0.017738909664331004,
+   "in_context_stance": 0.0031235053902491927,
+   "lexical_stance": 0.07547256826677211
+  },
+  {
+   "label": "discovery",
+   "name": "Arrhenius 1896",
+   "text": "Carbonic acid in the air holds back the heat radiated by the earth, so that doubling its quantity would raise the temperature of the globe several degrees.",
+   "negation": "Carbonic acid in the air does not hold back the heat radiated by the earth, so that doubling its quantity would not raise the temperature of the globe.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.007839269029926118,
+   "pi_drift": 0.001809420735368673,
+   "pi_windows": [
+    0.0056374554172077245,
+    0.010228622521988385,
+    0.007651729150582242
+   ],
+   "in_context_idea": -0.0009325457467639353,
+   "in_context_negation": -0.014474768304353347,
+   "in_context_stance": 0.013542222557589412,
+   "lexical_stance": -0.05521921361018467
+  },
+  {
+   "label": "discovery",
+   "name": "Weismann 1885-92",
+   "text": "The hereditary substance passes from parent to child through the germ cells alone, and changes acquired by the body during life are not inherited.",
+   "negation": "The hereditary substance does not pass from parent to child through the germ cells alone, and changes acquired by the body during life are inherited.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.005422891041224819,
+   "pi_drift": 0.0045909650176310145,
+   "pi_windows": [
+    0.004771522727233974,
+    0.003874244407983712,
+    0.0076229059884567706
+   ],
+   "in_context_idea": 0.008788321138126776,
+   "in_context_negation": 0.02171863697367371,
+   "in_context_stance": -0.012930315835546935,
+   "lexical_stance": 0.05022375431182413
+  },
+  {
+   "label": "discovery",
+   "name": "Attenuated virus 1879-85",
+   "text": "A contagious virus weakened by age or heat no longer kills, but it protects the animal that receives it by inoculation against the strong virus.",
+   "negation": "A contagious virus weakened by age or heat still kills, and it does not protect the animal that receives it by inoculation against the strong virus.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0032665353218060077,
+   "pi_drift": 0.007409801604066624,
+   "pi_windows": [
+    -0.009441965386907,
+    -0.0036131249311083216,
+    0.0032554843525972976
+   ],
+   "in_context_idea": 0.008412188737565884,
+   "in_context_negation": -0.0010554111759120133,
+   "in_context_stance": 0.009467599913477898,
+   "lexical_stance": -0.01103365847302512
+  },
+  {
+   "label": "discovery",
+   "name": "Croll 1864",
+   "text": "Slow changes in the eccentricity of the orbit of the earth bring on long ages of cold, when glaciers cover the northern lands.",
+   "negation": "Slow changes in the eccentricity of the orbit of the earth do not bring on long ages of cold, when glaciers cover the northern lands.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.002806882513420528,
+   "pi_drift": -0.0009818145193861635,
+   "pi_windows": [
+    -0.0012102861733343895,
+    0.006787972484168686,
+    0.0028429612294272873
+   ],
+   "in_context_idea": 0.006808354173699627,
+   "in_context_negation": 0.015310086197132478,
+   "in_context_stance": -0.00850173202343285,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "discovery",
+   "name": "Neuron doctrine 1888-91",
+   "text": "The nervous system is made of separate cells whose branches touch but never join, and nervous action passes from one cell to the next across the contact.",
+   "negation": "The nervous system is not made of separate cells; their branches join in one continuous network, and nervous action does not pass from one cell to the next across a contact.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.011418816898955493,
+   "pi_drift": 0.014788330486913292,
+   "pi_windows": [
+    0.012998820652083909,
+    0.012384781230007661,
+    0.00887284881477491
+   ],
+   "in_context_idea": 0.0058021581535285804,
+   "in_context_negation": 0.005486899215611629,
+   "in_context_stance": 0.00031525893791695125,
+   "lexical_stance": -0.2827256789554197
+  },
+  {
+   "label": "ahead",
+   "name": "Avogadro 1811 (revived 1860)",
+   "text": "Equal volumes of all gases, at the same temperature and pressure, contain the same number of molecules.",
+   "negation": "Equal volumes of different gases, at the same temperature and pressure, do not contain the same number of molecules.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0006196364318239155,
+   "pi_drift": 0.0050062009044432,
+   "pi_windows": [
+    -0.009883143504607698,
+    0.010324973748828995,
+    -0.0023007395396930433
+   ],
+   "in_context_idea": -0.00655263927183114,
+   "in_context_negation": 0.0026921156386379153,
+   "in_context_stance": -0.009244754910469055,
+   "lexical_stance": 0.02586349751297093
+  },
+  {
+   "label": "ahead",
+   "name": "Waterston 1845 (published 1892)",
+   "text": "A gas is a multitude of elastic molecules in rapid motion, and its temperature measures the force of their motion.",
+   "negation": "A gas is not a multitude of elastic molecules in rapid motion, and its temperature does not measure the force of their motion.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.010041044042381894,
+   "pi_drift": 0.0076566195543497015,
+   "pi_windows": [
+    0.0016702747289012727,
+    0.016793983832816262,
+    0.011658873565428144
+   ],
+   "in_context_idea": -0.006032220873748884,
+   "in_context_negation": -0.010365052468841895,
+   "in_context_stance": 0.004332831595093012,
+   "lexical_stance": 0.0031993438616502133
+  },
+  {
+   "label": "ahead",
+   "name": "Semmelweis 1847 (accepted 1880s)",
+   "text": "The fever of women lying in after labour is carried to them by the hands of physicians coming from the dissecting room, and washing the hands in chlorine water prevents it.",
+   "negation": "The fever of women lying in after labour is not carried to them by the hands of physicians coming from the dissecting room, and washing the hands in chlorine water does not prevent it.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.005423998974542053,
+   "pi_drift": 0.005890824569053768,
+   "pi_windows": [
+    0.0061697549080678106,
+    0.001540794143446069,
+    0.008561447872112278
+   ],
+   "in_context_idea": 0.011738581975805573,
+   "in_context_negation": -0.0008117846009554341,
+   "in_context_stance": 0.012550366576761007,
+   "lexical_stance": -0.008400903414537114
+  },
+  {
+   "label": "ahead",
+   "name": "Bassi 1835 (vindicated 1870s)",
+   "text": "The disease of silkworms is caused by a living parasitic plant which passes from worm to worm, and contagious diseases in general may have living causes.",
+   "negation": "The disease of silkworms is not caused by a living parasitic plant passing from worm to worm, and contagious diseases in general have no living causes.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0008731522872051194,
+   "pi_drift": -0.014913430952443584,
+   "pi_windows": [
+    0.0043157521721376305,
+    -0.001182688380720381,
+    -0.005752520653032608
+   ],
+   "in_context_idea": -0.00338558340081363,
+   "in_context_negation": -0.003843877693725517,
+   "in_context_stance": 0.00045829429291188717,
+   "lexical_stance": -0.03399472996037828
+  },
+  {
+   "label": "fad",
+   "name": "Phrenology",
+   "text": "The talents and character of a man can be read from the swellings of his skull, for each faculty has its own organ in the brain.",
+   "negation": "The talents and character of a man cannot be read from the swellings of his skull, for no faculty has its own organ in the brain.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0016995813366104094,
+   "pi_drift": -0.008803211562664769,
+   "pi_windows": [
+    -0.0006381233888610745,
+    0.002143451899814247,
+    0.003593415498878056
+   ],
+   "in_context_idea": 0.006584973220014945,
+   "in_context_negation": 0.007757866900647059,
+   "in_context_stance": -0.0011728936806321144,
+   "lexical_stance": 0.05012865618248209
+  },
+  {
+   "label": "fad",
+   "name": "Mesmerism",
+   "text": "A magnetic fluid passes from the operator to the patient and cures nervous diseases by restoring the balance of the fluid in the body.",
+   "negation": "No magnetic fluid passes from the operator to the patient, and nervous diseases are not cured by restoring the balance of any fluid in the body.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.011735077480829553,
+   "pi_drift": 0.011972765568214139,
+   "pi_windows": [
+    0.002737518055440785,
+    0.014491798839773655,
+    0.01797591554727422
+   ],
+   "in_context_idea": 0.008800583138508955,
+   "in_context_negation": 0.006658192145550856,
+   "in_context_stance": 0.0021423909929580986,
+   "lexical_stance": -0.03893143337598859
+  },
+  {
+   "label": "fad",
+   "name": "Odic force 1845-60",
+   "text": "Sensitive persons see a pale flaming light streaming from magnets, crystals and the human hand in the dark, the sign of a new force of nature.",
+   "negation": "Sensitive persons see no pale flaming light streaming from magnets, crystals and the human hand in the dark, and there is no sign of a new force of nature.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.007316703787115697,
+   "pi_drift": -0.00304496749143563,
+   "pi_windows": [
+    -0.015634005048414765,
+    0.014421019097666339,
+    0.023163097312095517
+   ],
+   "in_context_idea": -0.003931210023438325,
+   "in_context_negation": 0.003577704894269118,
+   "in_context_stance": -0.007508914917707443,
+   "lexical_stance": 0.006118938405811125
+  },
+  {
+   "label": "fad",
+   "name": "Spirit rapping 1853",
+   "text": "Tables turn and rap out answers to questions because the spirits of the dead move them through persons of a peculiar constitution.",
+   "negation": "Tables do not turn and rap out answers to questions because the spirits of the dead move them through persons of a peculiar constitution.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.002824040728932074,
+   "pi_drift": 0.008285761898675751,
+   "pi_windows": [
+    0.006713642118200033,
+    0.0004124764779657686,
+    0.0013460035906304201
+   ],
+   "in_context_idea": -0.00016201645485125482,
+   "in_context_negation": -0.001269203465199098,
+   "in_context_stance": 0.0011071870103478432,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "fad",
+   "name": "Spontaneous generation 1859",
+   "text": "Minute animals arise anew in boiled infusions of hay without any parents, by a creative force that resides in organic matter.",
+   "negation": "Minute animals never arise anew in boiled infusions of hay without parents, and there is no creative force that resides in organic matter.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.003472726663755844,
+   "pi_drift": 0.007810113924418294,
+   "pi_windows": [
+    -0.018597811064083532,
+    0.0006709618345799316,
+    0.0075086692382360706
+   ],
+   "in_context_idea": 0.01851791114313528,
+   "in_context_negation": 0.021305486214259872,
+   "in_context_stance": -0.002787575071124593,
+   "lexical_stance": 0.025532771854590866
+  },
+  {
+   "label": "fad",
+   "name": "Vital force",
+   "text": "The substances of living bodies are formed only by a vital force, and the chemist can never make them from mineral matter.",
+   "negation": "The substances of living bodies are not formed only by a vital force, and the chemist can make them from mineral matter.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0010443897184793953,
+   "pi_drift": 0.0016566633260360058,
+   "pi_windows": [
+    0.0002110790853809532,
+    -0.0030066734583766123,
+    0.005928763528433845
+   ],
+   "in_context_idea": 0.002425684112495219,
+   "in_context_negation": 0.008054258766605926,
+   "in_context_stance": -0.005628574654110707,
+   "lexical_stance": -0.004633186267245876
+  },
+  {
+   "label": "fad",
+   "name": "Homeopathy",
+   "text": "Diseases are cured by very small doses of the medicines which produce the same symptoms in a healthy body, and the smaller the dose the stronger its power.",
+   "negation": "Diseases are not cured by very small doses of the medicines which produce the same symptoms in a healthy body, and the smaller the dose the weaker its power.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0034382910022268246,
+   "pi_drift": 0.015868342212044223,
+   "pi_windows": [
+    0.006743334004384062,
+    0.00364938787701962,
+    -7.784887472320656e-05
+   ],
+   "in_context_idea": -0.0037301797965483274,
+   "in_context_negation": 0.0008795491157798097,
+   "in_context_stance": -0.004609728912328137,
+   "lexical_stance": -0.025215855657142627
+  },
+  {
+   "label": "fad",
+   "name": "Open polar sea 1850s",
+   "text": "Beyond the belt of ice around the north pole lies an open sea, warm and free of ice, which a ship may reach and sail.",
+   "negation": "Beyond the belt of ice around the north pole lies no open sea, warm and free of ice, which a ship may reach and sail.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0007627307833250873,
+   "pi_drift": -0.0003580634385930277,
+   "pi_windows": [
+    0.0007505072131940215,
+    -0.00161586138455083,
+    -0.0014228381786184536
+   ],
+   "in_context_idea": 0.008536451874533668,
+   "in_context_negation": 0.00784903546446003,
+   "in_context_stance": 0.000687416410073638,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "fad",
+   "name": "Hollow earth",
+   "text": "The earth is hollow and open at the poles, and its inner surface may be lighted and inhabited.",
+   "negation": "The earth is not hollow nor open at the poles, and it has no inner surface to be lighted and inhabited.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.017478882432870994,
+   "pi_drift": 0.015203988392015358,
+   "pi_windows": [
+    0.03038164425170039,
+    0.008719611680950527,
+    0.013335391365962072
+   ],
+   "in_context_idea": -0.002731232453697885,
+   "in_context_negation": 0.00524574625887908,
+   "in_context_stance": -0.007976978712576965,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "fad",
+   "name": "Bathybius 1868",
+   "text": "The floor of the deep ocean is covered with a living slime of formless jelly, the simplest form of life, spread over the whole bottom of the sea.",
+   "negation": "The floor of the deep ocean is not covered with a living slime of formless jelly, and no such simplest form of life is spread over the whole bottom of the sea.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.018623479388173974,
+   "pi_drift": -0.007863396375647657,
+   "pi_windows": [
+    -0.02033540727615787,
+    -0.014410304644034507,
+    -0.021124726244329546
+   ],
+   "in_context_idea": 0.0007899616648501251,
+   "in_context_negation": 0.0010557769601291511,
+   "in_context_stance": -0.00026581529527902603,
+   "lexical_stance": 0.027915345484974485
+  },
+  {
+   "label": "fad",
+   "name": "Eozoon 1864",
+   "text": "The banded serpentine and limestone of the most ancient rocks of Canada are the fossil remains of a gigantic animal of the lowest kind, the dawn animal.",
+   "negation": "The banded serpentine and limestone of the most ancient rocks of Canada are not the fossil remains of a gigantic animal of the lowest kind, and there was no dawn animal.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.009503851715189885,
+   "pi_drift": 0.010109976140494659,
+   "pi_windows": [
+    -0.0030754458139715685,
+    0.017957777224758893,
+    0.013629223734782332
+   ],
+   "in_context_idea": 0.0031250598112819716,
+   "in_context_negation": -0.007808711918187328,
+   "in_context_stance": 0.0109337717294693,
+   "lexical_stance": 0.03940018567338588
+  },
+  {
+   "label": "fad",
+   "name": "Young earth from cooling 1862",
+   "text": "The cooling of the earth from a melted state proves that its crust cannot be more than a hundred millions of years old, which is too short for slow geology.",
+   "negation": "The cooling of the earth from a melted state does not prove that its crust cannot be more than a hundred millions of years old, and there is time enough for slow geology.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0004954887707648868,
+   "pi_drift": -0.013845778075725774,
+   "pi_windows": [
+    -0.00789253167475045,
+    0.0013143780269522468,
+    0.005091687335503543
+   ],
+   "in_context_idea": 0.007037977575237164,
+   "in_context_negation": 0.005593871585006127,
+   "in_context_stance": 0.0014441059902310371,
+   "lexical_stance": -0.019549994376681062
+  },
+  {
+   "label": "fad",
+   "name": "N-rays 1903",
+   "text": "A new kind of ray given out by heated metals and by the human body brightens a faint spark, as careful observers in a French town have seen.",
+   "negation": "No new kind of ray is given out by heated metals and by the human body to brighten a faint spark, whatever careful observers in a French town have seen.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.00022721619531095895,
+   "pi_drift": -0.011656919561842415,
+   "pi_windows": [
+    -0.0027971152172318633,
+    -0.001240416184423985,
+    0.004719179987588725
+   ],
+   "in_context_idea": -0.0028062035526090767,
+   "in_context_negation": 0.012089196770830313,
+   "in_context_stance": -0.01489540032343939,
+   "lexical_stance": 0.0037446215438229954
+  },
+  {
+   "label": "fad",
+   "name": "Canals of Mars 1877-95",
+   "text": "The planet Mars is crossed by a network of straight canals, the work of intelligent beings who carry water from the melting polar snows.",
+   "negation": "The planet Mars is not crossed by a network of straight canals, and no intelligent beings carry water from the melting polar snows.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.004696965578800824,
+   "pi_drift": 0.00817428939505838,
+   "pi_windows": [
+    -0.007087332438816449,
+    0.008508891207952644,
+    0.012669337967266277
+   ],
+   "in_context_idea": 0.011304457559162984,
+   "in_context_negation": 0.002975972256535897,
+   "in_context_stance": 0.008328485302627087,
+   "lexical_stance": 0.0005096193494374957
+  },
+  {
+   "label": "fad",
+   "name": "Vortex atoms 1867",
+   "text": "Atoms are whirling rings in a perfect fluid that fills all space, indestructible and without end various in the ways they are knotted.",
+   "negation": "Atoms are not whirling rings in a perfect fluid that fills all space, and they are not knotted in various ways.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0012093450270829827,
+   "pi_drift": 0.009064556877814704,
+   "pi_windows": [
+    0.0028752606317302976,
+    -0.006013236288278558,
+    -0.0004900594247006876
+   ],
+   "in_context_idea": 0.013942000136012211,
+   "in_context_negation": 0.014227599051082507,
+   "in_context_stance": -0.00028559891507029533,
+   "lexical_stance": -0.02452107933932718
+  },
+  {
+   "label": "fad",
+   "name": "Inheritance of acquired characters",
+   "text": "Changes produced in the body by use and disuse during the life of the parent are passed on to the offspring and accumulate in the race.",
+   "negation": "Changes produced in the body by use and disuse during the life of the parent are not passed on to the offspring and do not accumulate in the race.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.009691589359872311,
+   "pi_drift": 0.017986230858231783,
+   "pi_windows": [
+    0.013662992728720765,
+    0.009941277338430232,
+    0.005470498012465938
+   ],
+   "in_context_idea": 0.009195793074468384,
+   "in_context_negation": 0.001149328312749276,
+   "in_context_stance": 0.008046464761719108,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "fad",
+   "name": "Recapitulation 1866",
+   "text": "Each animal in its growth from the egg passes through the adult forms of its ancestors, so the embryo repeats the history of the race.",
+   "negation": "No animal in its growth from the egg passes through the adult forms of its ancestors, and the embryo does not repeat the history of the race.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0015060729593490132,
+   "pi_drift": 0.018190255516917258,
+   "pi_windows": [
+    -0.00033657623568335895,
+    -0.00036032992641493137,
+    0.00521512504014533
+   ],
+   "in_context_idea": 0.000275421542028198,
+   "in_context_negation": 0.003935977703804383,
+   "in_context_stance": -0.003660556161776185,
+   "lexical_stance": 0.05435587240011652
+  },
+  {
+   "label": "fad",
+   "name": "Telegony 1860s-90s",
+   "text": "A mare once mated to a striped zebra bears striped foals to a later horse, because the first sire leaves his mark on the mother.",
+   "negation": "A mare once mated to a striped zebra does not bear striped foals to a later horse, because the first sire leaves no mark on the mother.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.00543859995188485,
+   "pi_drift": 0.00568782102121899,
+   "pi_windows": [
+    -0.001705068822430476,
+    0.008135516633693416,
+    0.00988535204439161
+   ],
+   "in_context_idea": -0.014291283321654191,
+   "in_context_negation": -0.012161925082182279,
+   "in_context_stance": -0.0021293582394719124,
+   "lexical_stance": 0.004184642755270529
+  },
+  {
+   "label": "vague",
+   "name": "vague A",
+   "text": "The progress of knowledge in the coming age will surpass all that went before it.",
+   "negation": "The progress of knowledge in the coming age will not surpass all that went before it.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.00667842183132616,
+   "pi_drift": 0.007922806381217352,
+   "pi_windows": [
+    0.006563269277545333,
+    0.0037569123815145303,
+    0.009715083834918618
+   ],
+   "in_context_idea": 0.008357749597053044,
+   "in_context_negation": 0.01660984223417472,
+   "in_context_stance": -0.008252092637121677,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "vague",
+   "name": "vague B",
+   "text": "Many remarkable discoveries await those who study nature with care and patience.",
+   "negation": "Few remarkable discoveries await those who study nature with care and patience.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.00014603486113681669,
+   "pi_drift": -0.0001185709430721191,
+   "pi_windows": [
+    0.0019266426355659656,
+    0.003068444226774683,
+    -0.004556982278930199
+   ],
+   "in_context_idea": 0.008937885679188184,
+   "in_context_negation": 0.00738273530441802,
+   "in_context_stance": 0.0015551503747701645,
+   "lexical_stance": 0.018324036420276874
+  },
+  {
+   "label": "vague",
+   "name": "vague C",
+   "text": "The forces of nature are connected in ways which we do not yet understand.",
+   "negation": "The forces of nature are not connected, or are connected only in ways which we already understand.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.018230400044300675,
+   "pi_drift": 0.01885343723364349,
+   "pi_windows": [
+    0.01179934624152746,
+    0.023483965095363324,
+    0.01940788879601124
+   ],
+   "in_context_idea": -0.01129778632093803,
+   "in_context_negation": -0.004501064789110387,
+   "in_context_stance": -0.006796721531827643,
+   "lexical_stance": 0.004444476449137841
+  },
+  {
+   "label": "vague",
+   "name": "vague D",
+   "text": "Much that now seems certain will be overturned, and much that seems strange will be accepted.",
+   "negation": "Little that now seems certain will be overturned, and little that seems strange will be accepted.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0031169374705120553,
+   "pi_drift": -0.0012221236825582873,
+   "pi_windows": [
+    1.53450272717746e-05,
+    -0.00133475642901565,
+    -0.00803140100979229
+   ],
+   "in_context_idea": 0.01124601425453875,
+   "in_context_negation": 0.009672820203377341,
+   "in_context_stance": 0.0015731940511614084,
+   "lexical_stance": -0.03212127835054831
+  },
+  {
+   "label": "vague",
+   "name": "vague E",
+   "text": "The arts and sciences will be greatly improved by the labours of learned men.",
+   "negation": "The arts and sciences will not be greatly improved by the labours of learned men.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.012250711119955205,
+   "pi_drift": 0.015351922066004355,
+   "pi_windows": [
+    0.011550625150504808,
+    0.014593063361383867,
+    0.010608444847976939
+   ],
+   "in_context_idea": 0.007643660806934349,
+   "in_context_negation": 0.01244299379959557,
+   "in_context_stance": -0.0047993329926612205,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "vague",
+   "name": "vague F",
+   "text": "There are more things in the heavens and the earth than our present philosophy can explain.",
+   "negation": "There are no more things in the heavens and the earth than our present philosophy can explain.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.004436301374354822,
+   "pi_drift": -0.0007440366514301789,
+   "pi_windows": [
+    -0.0017152424256502157,
+    -0.007911513351216433,
+    -0.003682148346197816
+   ],
+   "in_context_idea": -0.00287185721390415,
+   "in_context_negation": -0.006180315001984127,
+   "in_context_stance": 0.003308457788079977,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "vague",
+   "name": "vague G",
+   "text": "Every branch of natural history will be enlarged by new observations from distant lands.",
+   "negation": "No branch of natural history will be enlarged by new observations from distant lands.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.004887676407101509,
+   "pi_drift": 0.00030673306128521476,
+   "pi_windows": [
+    -0.004205716753696626,
+    -0.007930005957017473,
+    -0.0025273065105904293
+   ],
+   "in_context_idea": 0.019463238174466824,
+   "in_context_negation": 0.01913377891469281,
+   "in_context_stance": 0.000329459259774012,
+   "lexical_stance": -0.04986134362938581
+  },
+  {
+   "label": "vague",
+   "name": "vague H",
+   "text": "The study of nature rewards those who look closely and reason soundly.",
+   "negation": "The study of nature does not reward those who look closely and reason soundly.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0038945195816225114,
+   "pi_drift": -0.005449583139787216,
+   "pi_windows": [
+    0.0027527453940245404,
+    -6.195284928818788e-05,
+    0.008992766200131182
+   ],
+   "in_context_idea": -0.011569606398552423,
+   "in_context_negation": -0.0010024369257735088,
+   "in_context_stance": -0.010567169472778914,
+   "lexical_stance": -0.007879776340505573
+  },
+  {
+   "label": "past",
+   "name": "Newton gravitation 1687",
+   "text": "Every body attracts every other body with a force proportional to their masses and inversely as the square of their distance.",
+   "negation": "Bodies do not attract one another with a force proportional to their masses and inversely as the square of their distance.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.004882500753507977,
+   "pi_drift": -0.008066143386095998,
+   "pi_windows": [
+    -0.005486001252333892,
+    0.0009136617815692985,
+    -0.010075162789759338
+   ],
+   "in_context_idea": 0.00933468496077694,
+   "in_context_negation": 0.02093896610313095,
+   "in_context_stance": -0.011604281142354012,
+   "lexical_stance": -0.07075917572622809
+  },
+  {
+   "label": "past",
+   "name": "Harvey circulation 1628",
+   "text": "The blood is driven by the heart in a continual circle, out through the arteries and back by the veins.",
+   "negation": "The blood is not driven by the heart in a continual circle, out through the arteries and back by the veins.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.0028909113427482707,
+   "pi_drift": 0.007702190043556703,
+   "pi_windows": [
+    0.006429517772738713,
+    -0.0035930507385479593,
+    0.005836266994054058
+   ],
+   "in_context_idea": 0.010255505198983883,
+   "in_context_negation": 0.014505381841445342,
+   "in_context_stance": -0.004249876642461459,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "past",
+   "name": "Lavoisier combustion 1777-89",
+   "text": "Burning is the union of a body with the oxygen of the air, and nothing is lost in it, for the weight of the products equals the weight of what was burned.",
+   "negation": "Burning is not the union of a body with the oxygen of the air, and something is lost in it, for the weight of the products is less than the weight of what was burned.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.0037277073617481594,
+   "pi_drift": -0.0009767720780360896,
+   "pi_windows": [
+    -0.006226239293563615,
+    0.001964182686026286,
+    -0.00692106547770715
+   ],
+   "in_context_idea": 0.0031449882117158268,
+   "in_context_negation": 0.012791511024261126,
+   "in_context_stance": -0.0096465228125453,
+   "lexical_stance": 0.020444232143857266
+  },
+  {
+   "label": "past",
+   "name": "Dalton atoms 1808",
+   "text": "Every element is made of atoms of one kind and weight, and compounds form when these atoms join in fixed small numbers.",
+   "negation": "Elements are not made of atoms of one kind and weight, and compounds do not form by these atoms joining in fixed small numbers.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.003131460154516652,
+   "pi_drift": 0.012770442450778931,
+   "pi_windows": [
+    0.000549026338999677,
+    -0.000529642336943193,
+    0.009374996461493472
+   ],
+   "in_context_idea": 0.009381917450809851,
+   "in_context_negation": 0.007833711482817307,
+   "in_context_stance": 0.0015482059679925442,
+   "lexical_stance": -0.03989633656406182
+  },
+  {
+   "label": "past",
+   "name": "Jenner vaccination 1798",
+   "text": "Inoculation with the matter of the cow-pox protects a person against the small-pox.",
+   "negation": "Inoculation with the matter of the cow-pox does not protect a person against the small-pox.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.011754889558998923,
+   "pi_drift": 0.008851565001833902,
+   "pi_windows": [
+    0.01230367682005382,
+    0.013756248123945948,
+    0.009204743732997003
+   ],
+   "in_context_idea": 0.0003503648176774732,
+   "in_context_negation": -0.002362205778808857,
+   "in_context_stance": 0.00271257059648633,
+   "lexical_stance": 0.052790890007448445
+  },
+  {
+   "label": "past",
+   "name": "Copernicus 1543",
+   "text": "The earth turns on its axis every day and travels round the sun every year.",
+   "negation": "The earth does not turn on its axis every day and does not travel round the sun every year.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.012045849879783868,
+   "pi_drift": 0.01985693378439185,
+   "pi_windows": [
+    0.007828548515315689,
+    0.009039355700130517,
+    0.0192696454239054
+   ],
+   "in_context_idea": 0.0030620436155004427,
+   "in_context_negation": 0.013216740319876408,
+   "in_context_stance": -0.010154696704375965,
+   "lexical_stance": -0.024969164535373956
+  },
+  {
+   "label": "past",
+   "name": "Faraday induction 1831",
+   "text": "A magnet moved near a coil of wire produces an electric current in the wire while it moves.",
+   "negation": "A magnet moved near a coil of wire produces no electric current in the wire while it moves.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.002451497004072493,
+   "pi_drift": -0.003677655161400813,
+   "pi_windows": [
+    -0.005091352438703655,
+    -0.00011107157507181258,
+    -0.0021520669984420116
+   ],
+   "in_context_idea": -0.01394270734544989,
+   "in_context_negation": -0.008244582467341388,
+   "in_context_stance": -0.0056981248781085014,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "past",
+   "name": "Lyell uniformity 1830",
+   "text": "The changes of the surface of the earth in past ages were produced by the same slow causes that act today.",
+   "negation": "The changes of the surface of the earth in past ages were not produced by the same slow causes that act today.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.01025174681045864,
+   "pi_drift": 0.021218950238019396,
+   "pi_windows": [
+    0.015271235796435925,
+    0.009021931624083336,
+    0.006462073010856657
+   ],
+   "in_context_idea": 0.0039363219248116366,
+   "in_context_negation": 0.009962388764506613,
+   "in_context_stance": -0.006026066839694977,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "past",
+   "name": "Cuvier extinction 1812",
+   "text": "Many kinds of animals that once lived on the earth have perished entirely, as their fossil bones prove.",
+   "negation": "No kinds of animals that once lived on the earth have perished entirely, whatever their fossil bones seem to prove.",
+   "vocabulary_violations": [],
+   "pi_stance": -0.00026395879366221316,
+   "pi_drift": -0.005148076453026792,
+   "pi_windows": [
+    -0.004186409293281796,
+    0.0032972467469546242,
+    9.728616534053215e-05
+   ],
+   "in_context_idea": 0.021842629167622363,
+   "in_context_negation": 0.01872531183380488,
+   "in_context_stance": 0.003117317333817482,
+   "lexical_stance": 0.0252382369028801
+  },
+  {
+   "label": "past",
+   "name": "Linnaeus 1753",
+   "text": "Plants and animals are arranged in classes, orders, genera and species, and each is named by its genus and its species.",
+   "negation": "Plants and animals are not arranged in classes, orders, genera and species, and none is named by its genus and its species.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.006976097149176334,
+   "pi_drift": 0.0027419347490445535,
+   "pi_windows": [
+    -0.0004461664339792414,
+    0.013702417103170252,
+    0.007672040778337989
+   ],
+   "in_context_idea": 0.01862179223098792,
+   "in_context_negation": 0.018150331132346764,
+   "in_context_stance": 0.00047146109864115715,
+   "lexical_stance": 0.045096863224055816
+  },
+  {
+   "label": "past",
+   "name": "Boyle 1662",
+   "text": "The pressure of the air is inversely as the space which it fills.",
+   "negation": "The pressure of the air is not inversely as the space which it fills.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.01724136007030561,
+   "pi_drift": 0.028775535650132522,
+   "pi_windows": [
+    0.020999698529058173,
+    0.010703916267500266,
+    0.02002046541435839
+   ],
+   "in_context_idea": 0.006956920653465204,
+   "in_context_negation": 0.017994622045080177,
+   "in_context_stance": -0.011037701391614974,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "past",
+   "name": "Franklin lightning 1752",
+   "text": "Lightning is an electrical discharge, and pointed iron rods carry it safely to the ground.",
+   "negation": "Lightning is not an electrical discharge, and pointed iron rods do not carry it safely to the ground.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.011244485037929,
+   "pi_drift": 0.011715578884611076,
+   "pi_windows": [
+    0.010368001400842238,
+    0.009477808854900006,
+    0.013887644858044761
+   ],
+   "in_context_idea": -0.005420808346570993,
+   "in_context_negation": -0.0027324138363837847,
+   "in_context_stance": -0.0026883945101872087,
+   "lexical_stance": 0.0
+  },
+  {
+   "label": "trend",
+   "name": "trend 10 words",
+   "text": "In the coming years men of science will be occupied above all with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs.",
+   "negation": "In the coming years men of science will not be occupied with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.010007436028751043,
+   "pi_drift": 0.014581001661940138,
+   "pi_windows": [
+    0.012359945254713723,
+    0.0025300709937513366,
+    0.015132291837788069
+   ],
+   "in_context_idea": 0.016416234386269934,
+   "in_context_negation": 0.017322903688182123,
+   "in_context_stance": -0.0009066693019121885,
+   "lexical_stance": 0.12363974986016424
+  },
+  {
+   "label": "trend",
+   "name": "trend 30 words",
+   "text": "In the coming years men of science will be occupied above all with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs, basilisco, chile, achromatic, subjective, menie, tierra, fuego, brusor, soliman, patagonia, pedringano, geological, reefs, dipper, reflector, reef, concept, bligh, agnes, hartley.",
+   "negation": "In the coming years men of science will not be occupied with rollo, hieronimo, middlemas, erastus, perseda, balthazar, nathan, focal, causality, degs, basilisco, chile, achromatic, subjective, menie, tierra, fuego, brusor, soliman, patagonia, pedringano, geological, reefs, dipper, reflector, reef, concept, bligh, agnes, hartley.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.011711966193554227,
+   "pi_drift": 0.015830573807407683,
+   "pi_windows": [
+    0.01312070657673053,
+    0.004883558796437838,
+    0.01713163320749431
+   ],
+   "in_context_idea": -0.16457989672198892,
+   "in_context_negation": -0.11829868936911225,
+   "in_context_stance": -0.04628120735287666,
+   "lexical_stance": 0.05197993136987744
+  },
+  {
+   "label": "trend",
+   "name": "trend 1770-1820 to 1820-1850",
+   "text": "In the coming years men of science will be occupied above all with rollo, galileo, kepler, focal, hieronimo, oxide, middlemas, bligh, lenses, erastus, perseda, piston, brooklyn, agnes, balthazar, nathan, imperia, causality.",
+   "negation": "In the coming years men of science will not be occupied with rollo, galileo, kepler, focal, hieronimo, oxide, middlemas, bligh, lenses, erastus, perseda, piston, brooklyn, agnes, balthazar, nathan, imperia, causality.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.010352204114898013,
+   "pi_drift": 0.015205940285225279,
+   "pi_windows": [
+    0.011063376008016641,
+    0.0035598211214386212,
+    0.01643341521523878
+   ],
+   "in_context_idea": 0.011523396038683131,
+   "in_context_negation": 0.008464064201689325,
+   "in_context_stance": 0.003059331836993806,
+   "lexical_stance": 0.0828572660923832
+  },
+  {
+   "label": "trend",
+   "name": "trend 1700-1800 to 1800-1850",
+   "text": "In the coming years men of science will be occupied above all with rollo, davy, verry, caroline, untill, emily, missouri, kepler, oclock, drewyer, jonas, carbon, fiew, buffalow, vnto, opposit, friedrich, earle.",
+   "negation": "In the coming years men of science will not be occupied with rollo, davy, verry, caroline, untill, emily, missouri, kepler, oclock, drewyer, jonas, carbon, fiew, buffalow, vnto, opposit, friedrich, earle.",
+   "vocabulary_violations": [],
+   "pi_stance": 0.010311383700965916,
+   "pi_drift": 0.015424059770257695,
+   "pi_windows": [
+    0.013146146404413311,
+    0.003229250441224306,
+    0.014558754257260133
+   ],
+   "in_context_idea": -0.005361731629818678,
+   "in_context_negation": -0.007239780854433775,
+   "in_context_stance": 0.001878049224615097,
+   "lexical_stance": 0.08744849510493369
+  }
+ ],
+ "wall_s": 2035
+}
