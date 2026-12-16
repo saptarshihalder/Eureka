@@ -1,0 +1,323 @@
+{
+ "survey": {
+  "brackets": [
+   "[P,P]->J",
+   "[K,K]->J",
+   "[H,P]->K",
+   "[H,K]->P",
+   "[P,K]->H"
+  ],
+  "free": [
+   "[H,P]->K",
+   "[H,K]->P",
+   "[P,K]->H"
+  ],
+  "solved": {
+   "[P,P]->J": "[H,P]->K*[P,K]->H",
+   "[K,K]->J": "-[H,K]->P*[P,K]->H"
+  },
+  "dimensions": {
+   "[P,P]->J": "1/length^2",
+   "[K,K]->J": "1/speed^2",
+   "[H,P]->K": "1/time^2",
+   "[H,K]->P": "a pure number",
+   "[P,K]->H": "1/speed^2"
+  },
+  "groebner": [
+   "-[H,P]->K*[P,K]->H + [P,P]->J",
+   "[H,K]->P*[P,K]->H + [K,K]->J"
+  ],
+  "algebras": [
+   {
+    "algebra": "static",
+    "[H,P]->K": 0,
+    "[H,K]->P": 0,
+    "[P,K]->H": 0,
+    "H2": 3,
+    "H2_rotations_only": 9
+   },
+   {
+    "algebra": "Galilei",
+    "[H,P]->K": 0,
+    "[H,K]->P": 1,
+    "[P,K]->H": 0,
+    "H2": 2,
+    "H2_rotations_only": 4
+   },
+   {
+    "algebra": "Carroll",
+    "[H,P]->K": 0,
+    "[H,K]->P": 0,
+    "[P,K]->H": 1,
+    "H2": 2,
+    "H2_rotations_only": 3
+   },
+   {
+    "algebra": "para-Galilei",
+    "[H,P]->K": 1,
+    "[H,K]->P": 0,
+    "[P,K]->H": 0,
+    "H2": 2,
+    "H2_rotations_only": 4
+   },
+   {
+    "algebra": "Newton-Hooke, expanding",
+    "[H,P]->K": 1,
+    "[H,K]->P": 1,
+    "[P,K]->H": 0,
+    "H2": 1,
+    "H2_rotations_only": 2
+   },
+   {
+    "algebra": "Newton-Hooke, oscillating",
+    "[H,P]->K": -1,
+    "[H,K]->P": 1,
+    "[P,K]->H": 0,
+    "H2": 1,
+    "H2_rotations_only": 2
+   },
+   {
+    "algebra": "Poincare",
+    "[H,P]->K": 0,
+    "[H,K]->P": 1,
+    "[P,K]->H": 1,
+    "H2": 1,
+    "H2_rotations_only": 1
+   },
+   {
+    "algebra": "Euclidean",
+    "[H,P]->K": 0,
+    "[H,K]->P": 1,
+    "[P,K]->H": -1,
+    "H2": 1,
+    "H2_rotations_only": 1
+   },
+   {
+    "algebra": "para-Poincare",
+    "[H,P]->K": 1,
+    "[H,K]->P": 0,
+    "[P,K]->H": 1,
+    "H2": 1,
+    "H2_rotations_only": 1
+   },
+   {
+    "algebra": "de Sitter",
+    "[H,P]->K": 1,
+    "[H,K]->P": 1,
+    "[P,K]->H": 1,
+    "H2": 0,
+    "H2_rotations_only": 0
+   },
+   {
+    "algebra": "anti-de Sitter",
+    "[H,P]->K": -1,
+    "[H,K]->P": 1,
+    "[P,K]->H": 1,
+    "H2": 0,
+    "H2_rotations_only": 0
+   }
+  ],
+  "directions_from_galilei": [
+   {
+    "bracket": "[H,P]->K",
+    "dimension": "1/time^2",
+    "reading": "a universal time scale, tau = alpha^(-1/2)"
+   },
+   {
+    "bracket": "[P,K]->H",
+    "dimension": "1/speed^2",
+    "reading": "an invariant speed, c* = kappa^(-1/2)"
+   }
+  ],
+  "basis_changes_at_galilei": [
+   "[H,K]->P"
+  ],
+  "plane": {
+   "brackets": [
+    "[P,P]->J"
+   ],
+   "dimension": "1/length^2",
+   "geometries": [
+    {
+     "geometry": "Euclidean plane",
+     "[P,P]->J": 0,
+     "H2": 1
+    },
+    {
+     "geometry": "sphere",
+     "[P,P]->J": 1,
+     "H2": 0
+    },
+    {
+     "geometry": "hyperbolic plane",
+     "[P,P]->J": -1,
+     "H2": 0
+    }
+   ]
+  }
+ },
+ "derived": {
+  "boost": "[[cosh(sqrt(kappa)*s), -sqrt(kappa)*sinh(sqrt(kappa)*s)], [-sinh(sqrt(kappa)*s)/sqrt(kappa), cosh(sqrt(kappa)*s)]]",
+  "velocity_of_boost": "tanh(sqrt(kappa)*s)/sqrt(kappa)",
+  "time_dilation": "1/sqrt(-kappa*v**2 + 1)",
+  "velocity_addition": "(v1 + v2)/(kappa*v1*v2 + 1)",
+  "drag_law": "f = -c**2*kappa/n**2 - dn_dlambda*lambda/n + 1",
+  "michelson_morley_ratio": "-c**2*kappa + 1",
+  "thomas_factor": 0.5000000025000002,
+  "rest_energy_shift": "H' = H + (mu/kappa) M",
+  "rest_energy_coefficient": 1,
+  "frame_changes": {
+   "uniform motion a = V t": {
+    "symmetry": "always",
+    "condition": null
+   },
+   "uniform acceleration a = A t^2/2": {
+    "symmetry": "only if",
+    "condition": "m1/q1 = m2/q2 (m1 = m2*q1/q2)"
+   },
+   "any motion a(t)": {
+    "symmetry": "only if",
+    "condition": "m1/q1 = m2/q2 (m1 = m2*q1/q2)"
+   }
+  }
+ },
+ "kappa": {
+  "kc2": 1.0327058708730867,
+  "sigma": 0.03559275628034369,
+  "z_vs_galilei": 29.014495610821932,
+  "n_at_570nm": 1.3340306645715398,
+  "dispersion_term": 0.014289912216438707,
+  "cauchy": {
+   "A": 1.3244990740261575,
+   "B_nm2": 3096.8137681947246
+  },
+  "without_dispersion": {
+   "kc2": 1.00748,
+   "sigma": 0.0356,
+   "n2": 1.78
+  },
+  "law": "f = -c**2*kappa/n**2 - dn_dlambda*lambda/n + 1"
+ },
+ "consilience_1887": {
+  "predicted_shift_over_expected": -0.03270587087308674,
+  "sigma": 0.03559275628034369,
+  "observed": 0.0,
+  "observed_sigma": 0.025,
+  "z": 0.7519397131801047,
+  "agrees": true,
+  "z_galilean_ether": -40.0,
+  "predicted_fringes": -0.013082348349234697
+ },
+ "invariant_speed_km_s": {
+  "value": 295156.16295917786,
+  "sigma": 5086.356952713826,
+  "light_speed_1879": 299944
+ },
+ "alpha": {
+  "bound_s-2": 3.7201746550293905e-20,
+  "time_scale_years": 164.29122509364697,
+  "lambda_bound_m-2": 1.240521303071001e-36
+ },
+ "decisions": {
+  "kappa": {
+   "jump": true,
+   "z": 29.014495610821932,
+   "second_experiment_agrees": true,
+   "why": "the 1886 drag needs kappa > 0 and the 1887 null result agrees with the same value"
+  },
+  "alpha": {
+   "jump": false,
+   "z": null,
+   "second_experiment_agrees": false,
+   "why": "only Mercury's orbit bears on alpha; with no second experiment the rule keeps alpha = 0 and reports a bound"
+  },
+  "equivalence_principle": {
+   "promote": true,
+   "why": "every frame change is a symmetry if m/q is universal, and Eotvos saw no difference to 5e-08"
+  }
+ },
+ "predictions": {
+  "muon": {
+   "value": 29.80527726671167,
+   "sigma": 0.5130491765325654,
+   "formula": "sqrt(1 + kappa c^2 (p/mc)^2)",
+   "galilei": 1.0
+  },
+  "rest_energy": {
+   "value": 1.0327058708730867,
+   "sigma": 0.03559275628034369,
+   "formula": "Delta(m c^2)/E = kappa c^2 (rest energy M/kappa)",
+   "electromagnetic_mass": 1.3333333333333333,
+   "note": "the electromagnetic theories of the electron (1902-1905) gave 4/3"
+  },
+  "redshift": {
+   "value": 2.4509149228370902e-15,
+   "sigma": 2.6361592343658428e-18,
+   "formula": "g*h/c**2"
+  },
+  "deflection": {
+   "value_arcsec": 0.8730549324136634,
+   "sigma": 0.0,
+   "formula": "2 tan(k)^2 (1 - e^2) / sin(rho)",
+   "ppn_gamma": 0.0,
+   "note": "light falls like a body; nothing in the engine bends space"
+  },
+  "mercury": {
+   "explained": false,
+   "alpha_needed_s-2": 3.7201746550293905e-20,
+   "lambda_needed_m-2": 1.240521303071001e-36,
+   "note": "the rule does not jump along alpha on one experiment, so the 43 arcseconds stay unexplained"
+  },
+  "lambda": {
+   "alpha_bound_s-2": 3.7201746550293905e-20,
+   "lambda_bound_m-2": 1.240521303071001e-36,
+   "note": "a direction that exists, with a size 1899 data cannot fix"
+  }
+ },
+ "counterfactual": {
+  "worlds": [
+   {
+    "kc2_true": 0.0,
+    "worlds": 400,
+    "jump_rate": 0.0,
+    "kc2_mean": 0.002538101344157525,
+    "muon_2sigma_coverage": 1.0,
+    "muon_2sigma_coverage_when_jumped": null,
+    "muon_true": 1.0
+   },
+   {
+    "kc2_true": 0.5,
+    "worlds": 400,
+    "jump_rate": 0.95,
+    "kc2_mean": 0.4988174840264362,
+    "muon_2sigma_coverage": 0.9325,
+    "muon_2sigma_coverage_when_jumped": 0.9815789473684211,
+    "muon_true": 20.751529690603533
+   },
+   {
+    "kc2_true": 1.0,
+    "worlds": 400,
+    "jump_rate": 0.9475,
+    "kc2_mean": 1.0023389999492034,
+    "muon_2sigma_coverage": 0.92,
+    "muon_2sigma_coverage_when_jumped": 0.9709762532981531,
+    "muon_true": 29.330052318398614
+   },
+   {
+    "kc2_true": 2.0,
+    "worlds": 400,
+    "jump_rate": 0.945,
+    "kc2_mean": 2.0011515036731797,
+    "muon_2sigma_coverage": 0.915,
+    "muon_2sigma_coverage_when_jumped": 0.9682539682539683,
+    "muon_true": 41.46690171691152
+   }
+  ],
+  "unequal_masses": {
+   "mass_ratio_difference": 0.001,
+   "measured": 0.0010000101089937502,
+   "violation_seen": true,
+   "promote": false
+  }
+ }
+}

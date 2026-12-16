@@ -1,0 +1,27 @@
+{
+ "about": "What the engine is asked to predict. Conditions only: no outcome is in this file.",
+ "questions": {
+  "muon": {
+   "ask": "How much longer than at rest do muons live when they circulate in a ring at momentum p?",
+   "p_over_mc": 29.313,
+   "condition_source": "CERN muon storage ring (Bailey et al. 1977): published gamma = 29.33, turned back into the ring's momentum with the experimenters' own relation gamma^2 = 1 + (p/mc)^2"
+  },
+  "rest_energy": {
+   "ask": "A nucleus at rest emits a gamma ray of energy E. What is its loss of mass times c^2, divided by E?"
+  },
+  "redshift": {
+   "ask": "What is the fractional frequency shift of gamma rays sent down a tower of height h at the Earth's surface?",
+   "height_m": 22.5,
+   "condition_source": "Jefferson tower, Harvard (Pound and Rebka 1960)"
+  },
+  "deflection": {
+   "ask": "By how much is starlight bent when it grazes the Sun's limb?"
+  },
+  "mercury": {
+   "ask": "Which of the engine's deformations explains Mercury's anomalous perihelion advance?"
+  },
+  "lambda": {
+   "ask": "What does the engine say about the cosmological deformation parameter alpha?"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "panel": "jump_predictions.json",
+ "panel_sha256": "b604a8159fcfd5af73a49a52c2388ecd270039404cc5e7f68e0cf8efa244579c",
+ "config": {
+  "inputs": "configs/jump_inputs_1899.json",
+  "inputs_sha256": "7b5e71e98925bbb7ecfa80e406b4379d0b7bdef8d0d0415a980021998cf37546",
+  "questions": "configs/jump_questions.json",
+  "questions_sha256": "62e9dbb71a4c4a4c13c229404966200a4c33a1b84fae7c797142d2b4760f13c3",
+  "engine_sha256": "258bf628991c575221ccbc0a37319187783bd9f21cdb6b23e2556a9312dc6f1c",
+  "jump_sigma": 5.0,
+  "consilience_z": 2.0,
+  "z_pass": 2.0,
+  "worlds": 400,
+  "seed": 0
+ },
+ "config_sha256": "a203a699a845b537474b5d33b1d2ca83e1775b8bd02ef8de45f34a016c0624eb",
+ "hypotheses": [
+  "H1 (muon, CERN 1977). Muons circulating at p = 29.313 mc live sqrt(1 + kappa c^2 (p/mc)^2) times longer than at rest, with kappa c^2 taken from the 1886 drag. Passes if mu+ and mu- each lie within 2 combined standard deviations. Expected: pass.",
+  "H2 (rest energy, Rainville et al. 2005). A nucleus that emits a gamma ray of energy E loses mass with Delta(m c^2)/E = kappa c^2. Passes within 2 combined standard deviations. Expected: pass.",
+  "H3 (redshift, Pound and Rebka 1960). Gamma rays sent down 22.5 m shift in frequency by g h / c^2. Passes within 2 combined standard deviations. Expected: pass.",
+  "H4 (light bending, 1919 and Cassini 2003). Starlight grazing the Sun bends by 2 tan(k)^2 (1 - e^2) / sin(rho), and PPN gamma = 0. Expected: FAIL. The engine has the equivalence principle but nothing that curves space, so it should miss half the bending.",
+  "H5 (Mercury). The engine leaves Mercury's 43 arcseconds per century unexplained: its only candidate, the cosmological deformation, rests on one experiment. Expected: FAIL.",
+  "H6 (cosmological constant, Planck 2018). The cosmological constant lies below the engine's bound. Expected: pass, though the bound is far too loose to mean much."
+ ],
+ "analysis": {
+  "primary_kappa": "the 1886 drag with the dispersion term of Lorentz (1895), water indices of the Fraunhofer lines",
+  "sensitivity": "kappa c^2 without the dispersion term and with n^2 = 1.78, as Michelson and Morley computed it; reported alongside, not used for the verdicts",
+  "dependence": "H1 and H2 use the same kappa estimate, so they stand or fall together",
+  "known_in_advance": "The later measurements are famous and were known while the engine was written. Registration fixes the predictions, the thresholds and the expected failures before the scorer runs; it cannot make the test blind.",
+  "pipeline_check": "the simulated worlds in the predictions file were run before registration and are a check of the estimator and the rule, not a test"
+ },
+ "created_utc": "2026-12-16T01:06:53Z",
+ "record_sha256": "fcd2eef0b965c43aeb92899c8d1087fdec023cbf4771a8d5147c9df05b17e08d"
+}

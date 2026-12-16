@@ -5,6 +5,7 @@
     hindsight lab [WORLD] [--budget 300] [--search hybrid] rediscover a law from an Era Lab's data
     hindsight demo [--quick] [--only SECTIONS]            run the demo, write runs/demo/REPORT.md
     hindsight confirm                                     the pre-registered confirmation of the judge
+    hindsight jump [score|register|predict]               the jump test: 1899 inputs, later measurements
     hindsight page                                        rebuild the explainer page from the demo results
 
 `judge`, `links` and `demo` need the dated corpus (scripts/fetch_corpus.py, then
@@ -154,6 +155,18 @@ def cmd_confirm(args) -> None:
     confirm_panel.cmd_run()
 
 
+def cmd_jump(args) -> None:
+    _scripts()
+    import jump_test as JT
+
+    if args.step == "register":
+        JT.cmd_register(args.force)
+    elif args.step == "score":
+        JT.cmd_score()
+    else:
+        print(JT.predict()[1])
+
+
 def cmd_page(args) -> None:
     _scripts()
     import build_page
@@ -186,6 +199,10 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--only", default="")
     p.set_defaults(fn=cmd_demo)
     sub.add_parser("confirm", help="the pre-registered confirmation of the judge").set_defaults(fn=cmd_confirm)
+    p = sub.add_parser("jump", help="the jump test: predictions from 1899 inputs, scored against later measurements")
+    p.add_argument("step", nargs="?", choices=["score", "register", "predict"], default="score")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(fn=cmd_jump)
     sub.add_parser("page", help="rebuild the explainer page").set_defaults(fn=cmd_page)
     args = ap.parse_args(argv)
     args.fn(args)

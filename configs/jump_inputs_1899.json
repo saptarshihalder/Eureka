@@ -1,0 +1,121 @@
+{
+ "about": "Everything the jump engine is allowed to read. Every item is dated no later than 1899. Later measurements are in jump_checks.json, which only the scorer opens.",
+ "cutoff": 1899,
+ "items": {
+  "galilean_relativity": {
+   "date": 1687,
+   "kind": "symmetry",
+   "quote": "The motions of bodies included in a given space are the same among themselves, whether that space is at rest, or moves uniformly forwards in a right line without any circular motion.",
+   "source": "Newton, Principia (1687), Corollary V; Motte's translation (1729)"
+  },
+  "parallel_accelerations": {
+   "date": 1687,
+   "kind": "precedent",
+   "quote": "If bodies, any how moved among themselves, are urged in the direction of parallel lines by equal accelerative forces; they will all continue to move among themselves, after the same manner as if they had been urged by no such forces.",
+   "source": "Newton, Principia (1687), Corollary VI; Motte's translation (1729)",
+   "note": "Not read by the engine. Listed because it already states the uniform-field case of what the engine finds."
+  },
+  "discrete_symmetries": {
+   "date": 1899,
+   "kind": "symmetry",
+   "statement": "Space looks the same in every direction, and the laws of mechanics and of electrodynamics are unchanged by reflecting space (parity) and by reversing the direction of time.",
+   "source": "Newtonian mechanics; Maxwell's equations, with the magnetic field reversed under time reversal"
+  },
+  "drag_1886": {
+   "date": 1886,
+   "kind": "measurement",
+   "value": 0.434,
+   "sigma": 0.02,
+   "medium": "water",
+   "wavelength_nm": 570,
+   "n_squared_used_by_authors": 1.78,
+   "quote": "x=.434 with a possible error of ±.02.",
+   "source": "Michelson and Morley, Influence of Motion of the Medium on the Velocity of Light, Am. J. Sci. 31, 377 (1886)",
+   "note": "x is the fraction of the water's speed added to the speed of light in it. The paper prints 'λ was taken as .00057 cm'; yellow light is 5.7e-5 cm, i.e. 570 nm. '±.02' is read as one standard deviation, the stricter of the possible readings."
+  },
+  "water_dispersion": {
+   "date": 1817,
+   "kind": "measurement",
+   "refractive_index": {"B": 1.3309, "D": 1.3335, "E": 1.3358, "H": 1.3441},
+   "source": "Water row of the table of indices for the lines B, D, E and H in Lommel, Lehrbuch der Experimentalphysik (digitized later edition, ed. W. Konig). Fraunhofer measured water at his lines in 1817.",
+   "note": "Used only for the dispersion term of Lorentz (1895)."
+  },
+  "line_wavelengths": {
+   "date": 1868,
+   "kind": "measurement",
+   "wavelength_nm": {"B": 686.7, "D": 589.3, "E": 527.0, "H": 396.8},
+   "source": "Wavelengths of the Fraunhofer lines, measured by Angstrom (1868); rounded to 0.1 nm",
+   "note": "Angstrom's scale was off by about one part in 7000, which changes nothing here."
+  },
+  "dispersion_theory": {
+   "date": 1895,
+   "kind": "theory",
+   "statement": "Light in a moving medium sees the frequency Doppler-shifted by the medium's motion, so the index is taken at the shifted frequency.",
+   "source": "Lorentz, Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Korpern (1895)"
+  },
+  "light_speed_1879": {
+   "date": 1879,
+   "kind": "measurement",
+   "value_km_s": 299944,
+   "limit_km_s": 51,
+   "quote": "Velocity of light in vacuo 299944±51",
+   "source": "Michelson, Experimental Determination of the Velocity of Light (1880), Final Result",
+   "note": "±51 km/s is Michelson's limit of error in the most unfavourable case, used here as one standard deviation."
+  },
+  "null_1887": {
+   "date": 1887,
+   "kind": "measurement",
+   "expected_fringe": 0.4,
+   "bound_certain": 0.05,
+   "bound_probable": 0.025,
+   "quote": "the displacement to be expected was 0•4 fringe. The actual displacement was certainly less than the twentieth part of this, and probably less than the fortieth part.",
+   "source": "Michelson and Morley, On the Relative Motion of the Earth and the Luminiferous Ether, Am. J. Sci. 34, 333 (1887)",
+   "note": "Read as an observed shift of 0 with a standard deviation of 1/40 of the expected 0.4 fringe."
+  },
+  "eotvos_1890": {
+   "date": 1890,
+   "kind": "measurement",
+   "bound": 5e-8,
+   "statement": "No difference between materials in the ratio of inertial to gravitational mass, to one part in twenty million.",
+   "source": "Eotvos (1890)"
+  },
+  "mercury_1882": {
+   "date": 1882,
+   "kind": "measurement",
+   "anomaly_arcsec_per_century": 43.0,
+   "source": "Newcomb (1882): Mercury's perihelion advances about 43 arcseconds per century more than Newtonian theory gives"
+  },
+  "mercury_orbit": {
+   "date": 1895,
+   "kind": "measurement",
+   "period_days": 87.969,
+   "eccentricity": 0.2056,
+   "source": "Nineteenth-century planetary tables (Le Verrier 1859; Newcomb 1895)"
+  },
+  "aberration_1896": {
+   "date": 1896,
+   "kind": "measurement",
+   "value_arcsec": 20.47,
+   "source": "Constant of aberration adopted by the Paris conference on astronomical constants (1896)"
+  },
+  "sun_radius_1891": {
+   "date": 1891,
+   "kind": "measurement",
+   "value_arcsec": 959.63,
+   "source": "Auwers (1891), the Sun's angular radius at one astronomical unit"
+  },
+  "earth_orbit": {
+   "date": 1895,
+   "kind": "measurement",
+   "eccentricity": 0.01675,
+   "source": "Newcomb, Tables of the Sun (1895)"
+  },
+  "gravity_surface": {
+   "date": 1899,
+   "kind": "measurement",
+   "value_m_s2": 9.80,
+   "sigma": 0.01,
+   "source": "Pendulum measurements of surface gravity at middle latitudes"
+  }
+ }
+}
