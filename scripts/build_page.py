@@ -16,6 +16,9 @@ R = json.loads((ROOT / "runs" / "demo" / "results.json").read_text())
 OUT = ROOT / "runs" / "demo" / "hindsight.html"
 _STAB = ROOT / "runs" / "demo" / "panel_stability.json"   # from scripts/compare_panels.py
 S = json.loads(_STAB.read_text()) if _STAB.exists() else {}
+_JR, _JP = ROOT / "reports" / "jump_1899.json", ROOT / "reports" / "jump_predictions.json"   # scripts/jump_test.py
+JR = json.loads(_JR.read_text()) if _JR.exists() else {}
+JP = json.loads(_JP.read_text()) if _JP.exists() else {}
 
 
 def e(x) -> str:
@@ -173,6 +176,12 @@ def figures() -> str:
          f"{un.get('of_slots', '?')} memory slots"),
         (f"{len(found)}", "unseen hydrogen series predicted from four visible lines: " + (", ".join(s.split(' (')[0] for s in found) or "none")),
     ]
+    if JR and JP:
+        mu = JP["predictions"]["muon"]
+        got = [r["measured"] for r in JR["results"] if r["id"].startswith("muon")]
+        items.append((f"{mu['value']:.1f} ± {mu['sigma']:.1f}",
+                      "times longer a circulating muon lives, as the symbolic jump engine predicts from data dated 1899 "
+                      f"or earlier; CERN measured {min(got):.1f} in 1977"))
     return "".join(f'<div class="fig"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in items)
 
 
@@ -195,6 +204,7 @@ FIXES = [
         ("A search prior built from hindsight", "Prior check on random laws of equal length; a hybrid search that leaves the simple families when the era's own data reject them", "built, measured"),
         ("Only ideas were graded, not connections", "Swanson engine: which concepts will meet", "built, measured"),
         ("Rounding noise hides small leaks across hardware", "Routing witness: the memory's slot choices are recorded, checked by the auditor and replayed", "built, measured"),
+        ("Nothing tests the jump itself", "Jump engine: bend the symmetry algebra only when 1899 data demand it; predictions registered before scoring", "built, measured"),
 ]
 
 
@@ -502,9 +512,9 @@ def links_section() -> str:
 _SUP = str.maketrans("0123456789-", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207b")
 
 
-def sci(v: float) -> str:
+def sci(v: float, digits: int = 0) -> str:
     """6e-07 -> 6\u00d710\u207b\u2077"""
-    m, ex = f"{v:.0e}".split("e")
+    m, ex = f"{v:.{digits}e}".split("e")
     return f"{m}\u00d710{str(int(ex)).translate(_SUP)}"
 
 
@@ -566,6 +576,168 @@ def replay_section() -> str:
     return f"<h3>A time lock you can check</h3><p>{e(txt)}</p><p>{e(txt2)}</p>"
 
 
+def ladder() -> str:
+    """The four corners of the family the engine finds, and the step the 1899 data take."""
+    h = {r["algebra"]: r["H2"] for r in JP["survey"]["algebras"]}
+    k = JP["kappa"]
+
+    def bends(n):
+        return "rigid" if n == 0 else f"bends {n} way{'s' if n != 1 else ''}"
+
+    def node(x, y, name, n, hot=False, w=160, ht=66):
+        return (f'<rect class="box{" hot" if hot else ""}" x="{x}" y="{y}" width="{w}" height="{ht}" rx="8"/>'
+                f'<text class="t" x="{x + w // 2}" y="{y + ht * 0.42:.0f}" text-anchor="middle">{e(name)}</text>'
+                f'<text class="ts" x="{x + w // 2}" y="{y + ht * 0.76:.0f}" text-anchor="middle">{e(bends(n))}</text>')
+
+    def marker(i):
+        return (f'<defs><marker id="{i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+                'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>')
+    taken = JP["decisions"]["kappa"]["jump"]
+    nh = h["Newton-Hooke, expanding"]
+    label = (f"The family of space-time algebras the engine finds. Galilei {bends(h['Galilei'])}, Poincare "
+             f"{bends(h['Poincare'])}, Newton-Hooke {bends(nh)}, de Sitter {bends(h['de Sitter'])}. "
+             + ("The 1899 data take the step from Galilei to Poincare, adding an invariant speed; "
+                if taken else "The 1899 data take no step; ")
+             + "the step that adds a cosmological time stays a bound.")
+    hot = " hot" if taken else ""
+    v = ('<line class="ln" x1="{x}" y1="76" x2="{x}" y2="190" stroke-dasharray="6 5" marker-end="url(#jan)"/>'
+         '<text class="ts" x="{tx}" y="128" text-anchor="{a}">+ τ</text>'
+         '<text class="ts" x="{tx}" y="146" text-anchor="{a}">bound only</text>')
+    narrow = (
+        f'<svg class="fig-n" viewBox="0 0 360 320" role="img" aria-label="{e(label)}">' + marker("jan")
+        + node(8, 10, "Galilei", h["Galilei"], w=132, ht=60) + node(220, 10, "Poincaré", h["Poincare"], taken, w=132, ht=60)
+        + node(8, 196, "Newton–Hooke", nh, w=132, ht=60) + node(220, 196, "de Sitter", h["de Sitter"], w=132, ht=60)
+        + f'<line class="ln{hot}" x1="144" y1="40" x2="214" y2="40" marker-end="url(#jan)"/>'
+        '<text class="ts" x="179" y="30" text-anchor="middle">+ c*</text>'
+        + (f'<text class="th" x="179" y="60" text-anchor="middle">taken</text>'
+           f'<text class="th" x="179" y="77" text-anchor="middle">{k["z_vs_galilei"]:.0f}σ</text>' if taken else '')
+        + '<line class="ln" x1="144" y1="226" x2="214" y2="226" marker-end="url(#jan)"/>'
+        '<text class="ts" x="179" y="216" text-anchor="middle">+ c*</text>'
+        + v.format(x=74, tx=84, a="start") + v.format(x=286, tx=276, a="end")
+        + '<text class="ts" x="8" y="288">c*: an invariant speed</text>'
+        '<text class="ts" x="8" y="308">τ: a cosmological time scale</text></svg>')
+    return (
+        f'<figure><svg class="fig-w" viewBox="0 0 640 300" role="img" aria-label="{e(label)}">' + marker("jar")
+        + node(20, 30, "Galilei", h["Galilei"]) + node(460, 30, "Poincaré", h["Poincare"], taken)
+        + node(20, 204, "Newton–Hooke", nh) + node(460, 204, "de Sitter", h["de Sitter"])
+        + f'<line class="ln{" hot" if taken else ""}" x1="184" y1="63" x2="452" y2="63" marker-end="url(#jar)"/>'
+        '<text class="ts" x="318" y="52" text-anchor="middle">+ an invariant speed</text>'
+        + (f'<text class="th" x="318" y="86" text-anchor="middle">taken: {k["z_vs_galilei"]:.0f}σ in 1886, 1887 agrees</text>'
+           if taken else '')
+        + '<line class="ln" x1="184" y1="237" x2="452" y2="237" marker-end="url(#jar)"/>'
+        '<text class="ts" x="318" y="226" text-anchor="middle">+ an invariant speed</text>'
+        '<line class="ln" x1="100" y1="100" x2="100" y2="196" stroke-dasharray="6 5" marker-end="url(#jar)"/>'
+        '<text class="ts" x="112" y="144">+ a cosmological time</text><text class="ts" x="112" y="162">bound only</text>'
+        '<line class="ln" x1="540" y1="100" x2="540" y2="196" stroke-dasharray="6 5" marker-end="url(#jar)"/>'
+        '<text class="ts" x="528" y="144" text-anchor="end">+ a cosmological time</text>'
+        '<text class="ts" x="528" y="162" text-anchor="end">bound only</text>'
+        '</svg>' + narrow + '<figcaption class="mut">Each corner is a possible symmetry of space and time; an arrow adds one new '
+        'constant. The engine takes a step only when one experiment needs the constant and a second agrees on its '
+        'value.</figcaption></figure>')
+
+
+def jump_rows() -> str:
+    R_ = {r["id"]: r for r in JR["results"]}
+    P = JP["predictions"]
+
+    def verdict(*ids):
+        rs = [R_[i] for i in ids]
+        ok = all(r["pass"] for r in rs)
+        z = ", ".join(f"{r['z']:+.1f}σ".replace("-", "−") for r in rs if r.get("z") is not None and abs(r["z"]) < 1000)
+        if ok:
+            return f"pass{f' ({z})' if z else ''}"
+        return "fails, as registered" if all(r["expected"] == "fail" for r in rs) else "FAILS"
+    mp, mm = R_["muon+"], R_["muon-"]
+    re_, rs_ = R_["rest_energy"], R_["redshift"]
+    so, pr, ca = R_["deflection_sobral"], R_["deflection_principe"], R_["deflection_cassini"]
+    la = R_["lambda"]
+    rows = [
+        ("How much longer muons live circulating at p = 29.3 mc (CERN 1977)",
+         f"{P['muon']['value']:.1f} ± {P['muon']['sigma']:.1f} (Galilei: 1)",
+         f"{mp['measured']:.2f} (μ⁺), {mm['measured']:.2f} (μ⁻)", verdict("muon+", "muon-")),
+        ("Mass lost times c², over the gamma-ray energy (2005)",
+         f"{P['rest_energy']['value']:.3f} ± {P['rest_energy']['sigma']:.3f} (electromagnetic mass, 1902–1905: 4/3)",
+         f"{re_['measured']:.7f} ± {re_['sigma_meas']:.7f}", verdict("rest_energy")),
+        ("Frequency shift of gamma rays falling 22.5 m (1960)", f"{P['redshift']['value'] * 1e15:.2f}×10⁻¹⁵",
+         f"({rs_['measured'] * 1e15:.2f} ± {rs_['sigma_meas'] * 1e15:.2f})×10⁻¹⁵", verdict("redshift")),
+        ("Starlight bent at the Sun's limb (1919)", f"{so['predicted']:.3f}″",
+         f"{so['measured']:.2f} ± {so['sigma_meas']:.2f}″ (Sobral), {pr['measured']:.2f} ± {pr['sigma_meas']:.2f}″ (Príncipe)",
+         verdict("deflection_sobral", "deflection_principe")),
+        ("Space curvature, PPN γ (Cassini 2003)", f"{ca['predicted']:.0f}", f"{ca['measured']:.5f} ± {ca['sigma_meas']:.5f}",
+         verdict("deflection_cassini")),
+        ("Mercury's extra 43″ per century", "unexplained", "curvature (general relativity)", verdict("mercury")),
+        ("The cosmological constant", f"below {sci(P['lambda']['lambda_bound_m-2'], 2)} m⁻²",
+         f"{sci(la['measured'], 2)} m⁻² (Planck 2018)",
+         f"pass, {la['orders_of_magnitude_below_bound']:.0f} orders of magnitude below the bound" if la["pass"] else verdict("lambda")),
+    ]
+    return "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>" for a, b, c, d in rows)
+
+
+def jump_section() -> str:
+    if not (JR and JP):
+        return ""
+    k, con, cs = JP["kappa"], JP["consilience_1887"], JP["invariant_speed_km_s"]
+    sv = JP["survey"]
+    h = {r["algebra"]: r["H2"] for r in sv["algebras"]}
+    dims = ", one with ".join(d["dimension"].replace("^2", "²") for d in sv["directions_from_galilei"])
+    items_ = json.loads((ROOT / "configs" / "jump_inputs_1899.json").read_text())["items"]
+    n_in, n_q = len(items_), sum("quote" in v for v in items_.values())
+    fc = JP["derived"]["frame_changes"]
+    any_a = fc["any motion a(t)"]
+    cf = {w["kc2_true"]: w for w in JP["counterfactual"]["worlds"]}
+    others = [w for kk, w in cf.items() if kk > 0]
+    lead = ("Zahavy (ICML 2026) argues that language models can run the deductive half of discovery but not the "
+            "abductive jump from experience to new axioms, with Einstein's road to general relativity as the case "
+            "study. The jump engine tries two jumps on that road, the kinematics of special relativity and the "
+            "equivalence principle, as a mechanical search. It is a separate symbolic program, not the language "
+            f"model: linear algebra and sympy, reading only {n_in} inputs dated 1899 or earlier, each stored with "
+            f"its date and source, {n_q} with the sentence they are quoted from.")
+    p1 = (f"Rule one: bend the symmetry. From rotations, parity, time reversal and the Jacobi identity alone, the "
+          "engine finds every possible algebra of time and space translations, boosts and rotations (the family "
+          "Bacry and Lévy-Leblond classified in 1968) and counts the ways each can be bent. Galilei's algebra, "
+          f"Newton's Corollary V, bends {h['Galilei']} ways, each adding one constant, one with the units of {dims}; Poincaré's "
+          f"bends {h['Poincare']} way and de Sitter's is rigid. The drag of light by moving water (1886), with "
+          f"Lorentz's dispersion term (1895), puts the first constant at κc² = {k['kc2']:.3f} ± {k['sigma']:.3f}, "
+          f"{k['z_vs_galilei']:.0f}σ from Galilei, and the 1887 null result agrees with that value "
+          f"({abs(con['z']):.1f}σ; Galilean kinematics with a resting ether misses it by {abs(con['z_galilean_ether']):.0f}σ). "
+          f"So the engine takes the step. Its invariant speed comes out at {cs['value']:,.0f} ± {cs['sigma']:,.0f} "
+          f"km/s, against Michelson's {cs['light_speed_1879']:,} km/s for light, which it was never told to equate. "
+          "Only Mercury's orbit bears on the second constant, and one experiment cannot meet the rule, so that "
+          "constant stays a bound.")
+    p2 = ("Rule two: enlarge the symmetry. Searching the changes of frame of Newton's equations, the engine finds "
+          "that uniform motions are always symmetries, and that every accelerated change of frame is one "
+          + ("exactly when inertial over gravitational mass is the same for all bodies" if any_a["symmetry"] == "only if" else "always")
+          + ". Eötvös had checked that to 5×10⁻⁸ in 1890. Promoted to light and clocks, this is the equivalence principle.")
+    reg = JR["prereg"]["created_utc"][:10]
+    coef = JP["derived"]["rest_energy_coefficient"]
+    p3 = (f"{'Every outcome landed as registered' if JR['as_registered'] else 'Not every outcome landed as registered'}: "
+          f"the predictions, thresholds and expected failures were hashed and pushed on {reg}, before the scorer "
+          "read a single later measurement. The two muon rows and the rest-energy row share one κ, so they are one "
+          f"test, not three. The algebra also gives Thomas's factor of {JP['derived']['thomas_factor']:.2f} (1926) "
+          + ("and a rest energy of exactly mc*², with c* its invariant speed" if coef == 1 else
+             f"and a rest energy of {coef} mc*², with c* its invariant speed")
+          + ", where the electromagnetic theories of the electron of 1902–1905 gave m = (4/3)E/c².")
+    g = cf.get(0.0, {})
+    cov = [w["muon_2sigma_coverage_when_jumped"] for w in others]
+    p4 = ("What it does not show. It is not the language model and says nothing about what language models can do. "
+          "Its search space and rules were written in 2026 by someone who knew the answers, and the later "
+          "measurements were known too, so registering in advance fixes the predictions but cannot make the test "
+          f"blind. In {g.get('worlds', 0)} simulated Galilean worlds it takes the step {g.get('jump_rate', 0):.0%} "
+          f"of the time; in worlds with other invariant speeds it takes it {min(w['jump_rate'] for w in others):.0%} "
+          f"to {max(w['jump_rate'] for w in others):.0%} of the time, and its 2σ muon interval then holds the true "
+          f"value {min(cov):.0%} to {max(cov):.0%} of the time. So the rule follows the data, but that does not show "
+          "anyone in 1899 would have chosen it. The ingredients are old: Lorentz's ether theory fits the same "
+          "data, von Laue tied the water drag to velocity addition in 1907, and Newton's sixth corollary already "
+          "treats a uniform field like a change of frame. Where relativity needed curved space it fails: half the "
+          "bending of light, none of Mercury. And no program can reach the discoveries that needed new "
+          "observations, which is most of what was found after 1899.")
+    return (f"<h2>The jump test: 1899 data, later measurements</h2><p>{e(lead)}</p>{ladder()}<p>{e(p1)}</p><p>{e(p2)}</p>"
+            '<h3>Registered predictions, scored</h3>'
+            '<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Engine, from 1899 inputs</th>'
+            f'<th>Measured later</th><th>Verdict</th></tr></thead><tbody>{jump_rows()}</tbody></table></div>'
+            f"<p>{e(p3)}</p><p>{e(p4)}</p>")
+
+
 def limits_txt() -> str:
     items = []
     if S:
@@ -609,6 +781,12 @@ def limits_txt() -> str:
         items.append(f"Even the hybrid law search finds history more easily than fresh random laws "
                      f"({hc['history'][0]} of {hc['history'][1]} against {hc['solved']['hybrid']} of {hc['n_laws']}, "
                      "pre-registered): gate G2 is not met.")
+    if JR and JP:
+        items.append("The jump engine is symbolic, not the language model, and its search space was chosen by someone "
+                     "who knew relativity. It misses half the bending of light and all of Mercury's anomaly, because "
+                     "nothing in it curves space, and the cosmological constant it allows is bounded "
+                     f"{next(r for r in JR['results'] if r['id'] == 'lambda')['orders_of_magnitude_below_bound']:.0f} "
+                     "orders of magnitude above the real value.")
     st = R.get("prior_check", {}).get("structured")
     if st and st["flagged"]:
         items.append(f"The structured law search solves {st['history'][0]} of {st['history'][1]} historical laws but "
@@ -650,7 +828,7 @@ def main() -> None:
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hindsight blueprint</title>
-<meta name="description" content="An illustrated blueprint and results page for Hindsight, a small language model frozen at a past date and graded by how well its ideas predict the books that came later. It shows the rolling-clock architecture, the contamination firewall and replay audit, the reward and its controls, a pre-registered test of the idea judge, memory unlearning, law-discovery labs, concept link prediction and a compute plan, with figures from a CPU demo run. A research proposal and lab report in one page.">
+<meta name="description" content="An illustrated blueprint and results page for Hindsight, a small language model frozen at a past date and graded by how well its ideas predict the books that came later. It shows the rolling-clock architecture, the contamination firewall and replay audit, the reward and its controls, a pre-registered test of the idea judge, memory unlearning, law-discovery labs, concept link prediction, a symbolic engine that derives relativity's kinematics and the equivalence principle from 1899 data and is scored against later measurements, and a compute plan. A research proposal and lab report in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -687,6 +865,7 @@ table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{text-align:lef
 .b{{position:absolute;top:2px;height:12px;background:var(--ink);border-radius:2px}}.b.hi{{background:var(--acc)}}.val{{text-align:right;font-variant-numeric:tabular-nums}}
 .unl .row{{grid-template-columns:minmax(0,17em) minmax(0,1fr) 5em}}
 .dots{{letter-spacing:2px;color:var(--acc)}}
+
 code{{font-size:13px;overflow-wrap:anywhere}}.scroll{{overflow-x:auto}}
 .cols{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}}
 .cols > div{{border-top:2px solid var(--ink);padding-top:10px}}
@@ -694,14 +873,15 @@ code{{font-size:13px;overflow-wrap:anywhere}}.scroll{{overflow-x:auto}}
 nav.scroll{{display:flex;gap:18px;white-space:nowrap;font-size:15px;padding-top:6px}}nav a{{color:inherit}}
 a{{color:inherit;text-underline-offset:3px}}
 @media(max-width:600px){{table{{font-size:13px}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}}.stack td::before{{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}}.stack td:empty{{display:none}}.row{{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.2em}}.unl .row{{grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.4em}}}}
+.fig-n{{display:none}}@media(max-width:600px){{figure{{margin-inline:0}}.fig-w{{display:none}}.fig-n{{display:block;max-width:420px}}}}
 </style><script>new MutationObserver(()=>{{for(const c of document.querySelectorAll('.stack td:not([data-l])')){{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}}}).observe(document,{{childList:true,subtree:true}})</script></head>
 <body>
 <header class="band hero"><div class="in">
 <h1>Hindsight blueprint</h1>
-<p class="lead">A small language model frozen at 1850, asked for ideas, and graded by how much each idea helps it read the books of the following decades. This version closes the holes in the first plan with mechanisms, runs end to end on {fw['n_in']} real books, tests its own judge against a pre-registered panel, and reports what worked and what did not.</p>
+<p class="lead">A small language model frozen at 1850, asked for ideas, and graded by how much each idea helps it read the books of the following decades. This version closes the holes in the first plan with mechanisms, runs end to end on {fw['n_in']} real books, tests its own judge against a pre-registered panel, and reports what worked and what did not.{' A separate symbolic engine tries the jump itself, from 1899 data to the kinematics of relativity and the equivalence principle, and is scored against later measurements.' if JR and JP else ''}</p>
 {clock_rail()}
 <div class="figs">{figures()}</div>
-<nav class="scroll" aria-label="Sections"><a href="#fixes">Fixes</a><a href="#machine">Machine</a><a href="#reward">Reward</a><a href="#judge">Judge test</a><a href="#memory">Memory</a><a href="#labs">Labs</a><a href="#links">Links</a><a href="#plan">0.4B plan</a><a href="#limits">Limits</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#fixes">Fixes</a><a href="#machine">Machine</a><a href="#reward">Reward</a><a href="#judge">Judge test</a><a href="#memory">Memory</a><a href="#labs">Labs</a><a href="#links">Links</a><a href="#jump">Jump test</a><a href="#plan">0.4B plan</a><a href="#limits">Limits</a></nav>
 </div></header>
 
 <section class="band" id="fixes"><div class="in">
@@ -755,6 +935,10 @@ a{{color:inherit;text-underline-offset:3px}}
 {links_section()}
 </div></section>
 
+<section class="band" id="jump"><div class="in">
+{jump_section()}
+</div></section>
+
 <section class="band" id="plan"><div class="in">
 <h2>The 0.4B run fits the original budget</h2>
 <div class="cols"><div><div class="big">0.39B</div>core: d 1024, 32 layers, GQA, SwiGLU, 32k period tokenizer</div><div><div class="big">29</div>cartridges, 135M sparse parameters each: every 5 years 1855-1930, Federal Bridge every decade 1940-1990, modern track 1995-2025</div><div><div class="big">6.5e19</div>FLOPs: core 3.7e19, cartridges 2.3e19, judges and RL 0.5e19. About 45 H100-hours at 40% MFU</div></div>
@@ -766,7 +950,7 @@ a{{color:inherit;text-underline-offset:3px}}
 <section class="band" id="limits"><div class="in">
 <h2>What did not work, and what this run cannot show</h2>
 {limits_txt()}
-<p class="mut">Every number on this page is read from runs/demo/results.json, produced by scripts/run_demo.py.</p>
+<p class="mut">Every number on this page is read from runs/demo/results.json, produced by scripts/run_demo.py, except the jump test's, which come from reports/jump_predictions.json and reports/jump_1899.json, produced by scripts/jump_test.py.</p>
 </div></section>
 </body></html>"""
     OUT.write_text(page)

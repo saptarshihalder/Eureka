@@ -19,10 +19,18 @@ fetch PG-19 -> Archaeology Stack firewall -> period tokenizer -> rolling clock
 -> replay audit -> Einstein Arena -> Sealed Oracle
 ```
 
+Beside the language model sits a symbolic **jump engine**. From 16 measurements and
+principles dated 1899 or earlier, it derives the kinematics of special relativity and the
+equivalence principle as a search over symmetry algebras, registers what they predict, and
+is scored against what was measured later. It passes where those two ideas suffice and
+fails, as registered, where general relativity needed curved space.
+
 - [`BLUEPRINT.md`](BLUEPRINT.md): the strengthened plan. Every v1 weakness and its fix, the
   architectures, the 0.4B run, gates, and an honest account of what the demo did and didn't
   show.
 - [`runs/demo/REPORT.md`](runs/demo/REPORT.md): every number from the latest demo run.
+- [`reports/jump_1899.json`](reports/jump_1899.json): the jump test, scored against its
+  pre-registration ([`configs/prereg_jump.json`](configs/prereg_jump.json)).
 - [`configs/hindsight-0.4b.json`](configs/hindsight-0.4b.json): the production config and
   compute budget (about 6.5e19 FLOPs, about 45 H100-hours).
 
@@ -40,6 +48,7 @@ python scripts/run_firewall.py data/raw/pg19_demo.jsonl data/clean/pg19_demo_dat
 python scripts/confirm_hybrid.py run        # optional, ~25 min: pre-registered test of the hybrid law search
 python scripts/stance_panel.py run          # optional, ~30 min: pre-registered stance-contrast test of the judges
 python scripts/segment_replay.py            # optional, ~6 min: replay noise floor across thread counts, and leaks
+python scripts/jump_test.py score           # ~10 s, no books needed: rerun the jump engine on 1899 data and score it
 python scripts/run_demo.py                                             # ~27 min on 4 CPU cores
 python scripts/compare_panels.py                                       # reward stability against the first run
 python scripts/build_page.py                                           # one-page explainer: runs/demo/hindsight.html
@@ -54,6 +63,7 @@ hindsight links --year 1850 --top 25      # concept pairs most likely to meet by
 hindsight lab                             # list the Era Lab worlds
 hindsight lab planck --year 1900          # rediscover a law from the era's data
 hindsight confirm                         # rerun the pre-registered test of the judge
+hindsight jump                            # rerun the jump engine and score its registered predictions
 ```
 
 To retrain from scratch instead (this overwrites the checkpoints):
@@ -128,6 +138,18 @@ is missing, and the numbers from our run are in `runs/demo/REPORT.md`.
   floor. Replaying with the recorded slot choices, each checked by the auditor, lowers the
   floor 3,400-fold, and every one-sequence leak lands at least 8,000 times above it. The
   loss-based statistical tests miss leaks of thousands of tokens.
+- **Jump engine**: search for new axioms in symmetry algebras, not sentences. From rotations,
+  parity, time reversal and the Jacobi identity, it finds every algebra of time and space
+  translations, boosts and rotations, and counts how each can bend (its second cohomology).
+  Galilei's bends two ways. The engine bends it only when one experiment needs the new
+  constant at 5σ and a second agrees within 2σ: the drag of light by moving water (1886)
+  puts κc² at 1.033 ± 0.036, and the 1887 null result agrees. A second rule enlarges a
+  symmetry whose only condition has been tested: frames in free fall are equivalent if
+  inertial and gravitational mass agree for all bodies, as Eötvös found to 5×10⁻⁸ (1890).
+  Registered before scoring: muons circulating at CERN live 29.8 ± 0.5 times longer
+  (measured 29.3), E = mc² holds to 1.033 ± 0.036 (1.0000001), and light falling 22.5 m
+  shifts by 2.45×10⁻¹⁵ (2.56 ± 0.25). The bending of light comes out at half the measured
+  value and Mercury is unexplained, both registered as expected failures.
 
 ## Caveats
 
@@ -135,6 +157,17 @@ The demo models have 2.4M parameters. They show that the plumbing works and that
 control does its job on the cases tested. They do not show that a small model can make
 scientific leaps; that is what the 0.4B run and its gates are for. Era Labs data are
 simulated from known laws with era-accurate ranges and noise, and are labelled as such.
+
+The jump engine is a symbolic program, not the language model, and says nothing about what
+language models can do. It does not, and nothing could, derive every discovery up to 2026
+from 1899 data: most of them needed observations no one had made, such as superconductivity
+(1911), the expanding universe (1929), fission (1938) and the cosmic microwave background
+(1965). Its search space and rules were written in 2026 by someone who knew relativity, and
+the later measurements were known when it was registered, so the registration fixes its
+predictions but cannot make the test blind. Lorentz's ether theory fits the same 1899 data.
+It misses half the bending of light and all of Mercury, because nothing in it curves space,
+and it only bounds the cosmological constant, 16 orders of magnitude above the measured
+value. Section 7 of the blueprint has the details.
 
 The judge failed its pre-registered test. On 70 period-worded items, neither Prospective
 Influence (AUC 0.41) nor the in-context reward (0.44) put discoveries above fads, vague

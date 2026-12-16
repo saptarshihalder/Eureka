@@ -1,0 +1,174 @@
+{
+ "prereg": {
+  "file": "configs/prereg_jump.json",
+  "created_utc": "2026-12-16T01:06:53Z",
+  "record_sha256": "fcd2eef0b965c43aeb92899c8d1087fdec023cbf4771a8d5147c9df05b17e08d",
+  "predictions_sha256": "b604a8159fcfd5af73a49a52c2388ecd270039404cc5e7f68e0cf8efa244579c"
+ },
+ "results": [
+  {
+   "id": "muon+",
+   "what": "lifetime of circulating mu+ over its rest lifetime (CERN 1977)",
+   "predicted": 29.80527726671167,
+   "sigma_pred": 0.5130491765325654,
+   "measured": 29.321599534925447,
+   "sigma_meas": 0.02639987930372963,
+   "z": -0.941505572376629,
+   "pass": true,
+   "expected": "pass",
+   "galilei": 1.0,
+   "as_registered": true
+  },
+  {
+   "id": "muon-",
+   "what": "lifetime of circulating mu- over its rest lifetime (CERN 1977)",
+   "predicted": 29.80527726671167,
+   "sigma_pred": 0.5130491765325654,
+   "measured": 29.298385862308965,
+   "sigma_meas": 0.01319996409233054,
+   "z": -0.9876708540748282,
+   "pass": true,
+   "expected": "pass",
+   "galilei": 1.0,
+   "as_registered": true
+  },
+  {
+   "id": "rest_energy",
+   "what": "loss of mass times c^2 over the gamma-ray energy (Rainville et al. 2005)",
+   "predicted": 1.0327058708730867,
+   "sigma_pred": 0.03559275628034369,
+   "measured": 1.00000014,
+   "sigma_meas": 4.4e-07,
+   "z": -0.9188872761913518,
+   "pass": true,
+   "expected": "pass",
+   "electromagnetic_mass": 1.3333333333333333,
+   "as_registered": true
+  },
+  {
+   "id": "redshift",
+   "what": "frequency shift of gamma rays over 22.5 m (Pound and Rebka 1960)",
+   "predicted": 2.4509149228370902e-15,
+   "sigma_pred": 2.6361592343658428e-18,
+   "measured": 2.56e-15,
+   "sigma_meas": 2.5e-16,
+   "z": 0.43631605247278576,
+   "pass": true,
+   "expected": "pass",
+   "as_registered": true
+  },
+  {
+   "id": "deflection_sobral",
+   "what": "starlight bent at the Sun's limb, arcseconds (Sobral, 1919)",
+   "predicted": 0.8730549324136634,
+   "sigma_pred": 0.0,
+   "measured": 1.98,
+   "sigma_meas": 0.12,
+   "z": 9.224542229886138,
+   "pass": false,
+   "expected": "fail",
+   "as_registered": true
+  },
+  {
+   "id": "deflection_principe",
+   "what": "starlight bent at the Sun's limb, arcseconds (Principe, 1919)",
+   "predicted": 0.8730549324136634,
+   "sigma_pred": 0.0,
+   "measured": 1.61,
+   "sigma_meas": 0.3,
+   "z": 2.4564835586211227,
+   "pass": false,
+   "expected": "fail",
+   "as_registered": true
+  },
+  {
+   "id": "deflection_cassini",
+   "what": "PPN gamma, the space-curvature part of light bending (Cassini 2003)",
+   "predicted": 0.0,
+   "sigma_pred": 0.0,
+   "measured": 1.000021,
+   "sigma_meas": 2.3e-05,
+   "z": 43479.17391304348,
+   "pass": false,
+   "expected": "fail",
+   "as_registered": true
+  },
+  {
+   "id": "mercury",
+   "what": "Mercury's extra 43 arcseconds per century",
+   "predicted": "unexplained",
+   "measured": "the curvature of general relativity: 42.98 arcseconds per century",
+   "z": null,
+   "pass": false,
+   "expected": "fail",
+   "as_registered": true
+  },
+  {
+   "id": "lambda",
+   "what": "cosmological constant, per square metre (Planck 2018)",
+   "predicted": "below 1.24e-36",
+   "measured": 1.0891388337006832e-52,
+   "sigma_meas": 2.097080275555202e-54,
+   "z": null,
+   "pass": true,
+   "expected": "pass",
+   "orders_of_magnitude_below_bound": 16.056520983400862,
+   "as_registered": true
+  }
+ ],
+ "sensitivity_without_dispersion": [
+  {
+   "id": "muon+",
+   "what": "lifetime of circulating mu+ over its rest lifetime (CERN 1977)",
+   "predicted": 29.43941530886984,
+   "sigma_pred": 0.5195308700166964,
+   "measured": 29.321599534925447,
+   "sigma_meas": 0.02639987930372963,
+   "z": -0.22648116942293775,
+   "pass": true,
+   "expected": "pass",
+   "galilei": 1.0,
+   "as_registered": true
+  },
+  {
+   "id": "muon-",
+   "what": "lifetime of circulating mu- over its rest lifetime (CERN 1977)",
+   "predicted": 29.43941530886984,
+   "sigma_pred": 0.5195308700166964,
+   "measured": 29.298385862308965,
+   "sigma_meas": 0.01319996409233054,
+   "z": -0.2713677986988458,
+   "pass": true,
+   "expected": "pass",
+   "galilei": 1.0,
+   "as_registered": true
+  },
+  {
+   "id": "rest_energy",
+   "what": "loss of mass times c^2 over the gamma-ray energy (Rainville et al. 2005)",
+   "predicted": 1.00748,
+   "sigma_pred": 0.0356,
+   "measured": 1.00000014,
+   "sigma_meas": 4.4e-07,
+   "z": -0.21010842695024123,
+   "pass": true,
+   "expected": "pass",
+   "electromagnetic_mass": 1.3333333333333333,
+   "as_registered": true
+  }
+ ],
+ "as_registered": true,
+ "passed": [
+  "muon+",
+  "muon-",
+  "rest_energy",
+  "redshift",
+  "lambda"
+ ],
+ "failed": [
+  "deflection_sobral",
+  "deflection_principe",
+  "deflection_cassini",
+  "mercury"
+ ]
+}

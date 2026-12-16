@@ -89,6 +89,9 @@ experiments, not tools for any other task.
   the process, not the dates of that data.
 - **Simulated labs.** The Era Labs data are generated from known laws, with era-accurate
   ranges and noise, and are labelled as simulated.
+- **The jump engine is not one of these models.** `hindsight/jump/` is a symbolic program
+  with no learned weights. Its results on 1899 data (section 7 of the blueprint) say nothing
+  about what these language models, or any language model, can do.
 
 ## Reproduce
 

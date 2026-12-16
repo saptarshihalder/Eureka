@@ -434,8 +434,129 @@ search would be suspected of being built to find answers we already know.
    1000 pairs hold 12 times the base rate of real future links. The language model's own
    similarity of the two words adds nothing (AUC 0.59 alone). This is a benchmark the 0.4B
    core's representations have to beat.
+7. **Jump engine (built, scored).** A search for new axioms in symmetry algebras instead of
+   sentences, run on 1899 data and scored against later measurements. Below.
 
-Items 1 to 5 are designed; item 6 is built.
+Items 1 to 5 are designed; items 6 and 7 are built.
+
+### The jump test: 1899 data, later measurements (built, scored)
+
+Zahavy's position paper *LLMs can't jump* (ICML 2026) argues that language models can run
+the deductive half of discovery but not the abductive jump from experience to new axioms,
+with Einstein's road to general relativity as its case study. The jump engine
+(`hindsight/jump/`) tries two jumps on that road as a mechanical search: the kinematics of
+special relativity and the equivalence principle. It is a separate symbolic program,
+linear algebra and sympy with no learned weights, not the language model.
+
+**Inputs.** Sixteen items dated 1899 or earlier (`configs/jump_inputs_1899.json`), each with
+its date and source, five with the sentence they are quoted from; `load_inputs` refuses
+anything dated later. The ones that decide: Newton's Corollaries V and VI (1687); Michelson
+and Morley's drag of light by moving water, 0.434 ± 0.02 of the velocity added (1886);
+Fraunhofer's refractive indices of water (1817, read from a later edition of Lommel's
+textbook), for the dispersion term of Lorentz (1895); Michelson's 299,944 ± 51 km/s (1879); the 1887 null result, "certainly less
+than the twentieth part" of the expected 0.4 fringe "and probably less than the fortieth
+part"; Eötvös's 1 part in 20 million (1890); Newcomb's 43″ a century for Mercury (1882); the
+aberration constant, 20.47″ (Paris, 1896), and Auwers's solar semidiameter, 959.63″ (1891).
+The questions (`configs/jump_questions.json`) name what to predict without any outcome.
+
+**Rule one: bend the symmetry.** The engine writes down every bracket of a ten-dimensional
+algebra of time translation H, space translations P, boosts K and rotations J that rotations,
+parity and time reversal allow (5 free coefficients; 16 without parity and time reversal),
+solves the Jacobi identity with a Gröbner basis (two relations, three free constants), and
+computes each algebra's second cohomology with values in itself, which counts the ways it
+can bend (Gerstenhaber 1964; Nijenhuis and Richardson 1967; Figueroa-O'Farrill 2018). It
+finds the family Bacry and Lévy-Leblond classified in 1968:
+
+| Algebra | Ways to bend | Without parity and time reversal |
+|---|---|---|
+| static | 3 | 9 |
+| Galilei | 2 | 4 |
+| Carroll | 2 | 3 |
+| para-Galilei | 2 | 4 |
+| Newton–Hooke (both signs) | 1 | 2 |
+| Poincaré, Euclidean, para-Poincaré | 1 | 1 |
+| de Sitter, anti de Sitter | 0 | 0 |
+
+At Galilei, two brackets bend it. [H,P] → K adds a constant with the units of 1/time², a
+cosmological time scale (Newton–Hooke). [P,K] → H adds one with the units of 1/speed², an
+invariant speed c\* = κ^(−1/2) (Poincaré). The third free bracket is a change of basis. The
+units are read off the brackets. Exponentiating the bent algebra's boost gives,
+symbolically, the time dilation 1/√(1 − κv²), the addition of velocities
+(v₁ + v₂)/(1 + κv₁v₂), the drag of light in a moving medium of index n,
+1 − κc²/n² − (λ/n) dn/dλ, which is Lorentz's formula of 1895 when κc² = 1, and the
+Michelson–Morley fringe ratio 1 − κc².
+
+The rule bends the algebra only when one experiment puts the new constant at least 5σ
+from zero and an independent experiment agrees with its value within 2σ. The water drag,
+with dispersion, gives κc² = 1.033 ± 0.036, 29σ from Galilei. The 1887 null result agrees:
+the predicted fringe ratio is −0.03 ± 0.04 against an observed 0 ± 0.025 (z = 0.75), while
+a resting ether with Galilean kinematics misses it by 40σ. So the engine takes the step to
+Poincaré. Its invariant speed is 295,156 ± 5,086 km/s; Michelson had measured 299,944 km/s
+for light, and the engine is never told that the two are the same. Only Mercury bears on the
+cosmological time scale. It bounds it (α < 3.7×10⁻²⁰ s⁻², so Λ < 1.24×10⁻³⁶ m⁻²), and one
+experiment cannot meet the rule, so that step is not taken. The same algebra gives Thomas's
+factor of one half (0.50000001 from the composed boosts, with the exact Wigner angle
+tan(θ/2) = tanh(η₁/2) tanh(η₂/2)), and its central extension gives a rest energy of exactly
+mc\*², where the electromagnetic theories of the electron of 1902–1905 gave m = (4/3)E/c².
+
+**Rule two: enlarge the symmetry.** The engine searches the changes of frame x → x + s(t)
+of Newton's equations for bodies with inertial masses mᵢ and gravitational charges qᵢ.
+Uniform motion is always a symmetry. Any accelerated change of frame is one exactly when
+mᵢ/qᵢ is the same for every body. The rule promotes an enlarged symmetry when that is its
+only condition and it has been tested without a violation; Eötvös had, to 5×10⁻⁸. Promoted
+to light and clocks, this is the equivalence principle. It gives a redshift of gh/c² and a
+deflection of light at the Sun's limb of 0.873″, from the aberration constant and the
+solar semidiameter alone: the Newtonian value that Soldner found in 1801 and Einstein in 1911.
+
+**Counterfactual worlds.** The same pipeline, run on 400 simulated data sets per setting at
+the error bars of 1886 and 1887, takes the step in 0% of Galilean worlds and in 95%, 95% and
+94% of worlds with κc² = 0.5, 1 and 2. When it does, its 2σ interval for the muon's time
+dilation holds the true value 98%, 97% and 97% of the time. In a world whose bodies differ in
+m/q by 10⁻³, the second rule sees the violation and promotes nothing.
+
+**Registered, then scored.** `scripts/jump_test.py register` wrote
+`configs/prereg_jump.json`: hashes of the inputs, the questions, the engine's code and its
+predictions (`reports/jump_predictions.json`), the thresholds, and six hypotheses, two of
+them registered as expected failures. It was pushed before the later measurements
+(`configs/jump_checks.json`) were added; `hindsight/jump/score.py` is the only module that
+reads them. `scripts/jump_test.py score` reruns the engine, checks every hash and every
+number against the registration, and scores. A prediction passes within 2σ.
+
+| Question (later measurement) | Engine, from 1899 inputs | Measured | z | Verdict |
+|---|---|---|---|---|
+| Time dilation of muons circulating at p = 29.3 mc (Bailey et al. 1977) | 29.8 ± 0.5 | 29.32 (μ⁺), 29.30 (μ⁻) | −0.94, −0.99 | pass |
+| Mass lost times c², over the gamma-ray energy (Rainville et al. 2005) | 1.033 ± 0.036 | 1.00000014 ± 0.00000044 | −0.92 | pass |
+| Redshift of gamma rays falling 22.5 m (Pound and Rebka 1960) | 2.45×10⁻¹⁵ | (2.56 ± 0.25)×10⁻¹⁵ | +0.44 | pass |
+| Starlight bent at the limb, Sobral (1919) | 0.873″ | 1.98 ± 0.12″ | +9.2 | fails, as registered |
+| Starlight bent at the limb, Príncipe (1919) | 0.873″ | 1.61 ± 0.30″ | +2.5 | fails, as registered |
+| Space curvature, PPN γ (Cassini; Bertotti, Iess and Tortora 2003) | 0 | 1.000021 ± 0.000023 | 4×10⁴ | fails, as registered |
+| Mercury's 43″ a century | unexplained | 42.98″ from general relativity | | fails, as registered |
+| The cosmological constant (Planck 2018) | below 1.24×10⁻³⁶ m⁻² | 1.09×10⁻⁵² m⁻² | | pass, by 16 orders of magnitude |
+
+The muon rows and the rest-energy row share one κ, so they are one test, not three. The
+registered sensitivity analysis drops dispersion and uses the index Michelson and Morley
+used (n² = 1.78): κc² = 1.007 ± 0.036, the muon's time dilation 29.44 (z = −0.23 and −0.27),
+the rest-energy ratio 1.007 (z = −0.21).
+
+**What it shows, and what it does not.** For these two jumps, the step from the evidence of
+1899 to new axioms can be made by a mechanical search with a stated rule, and what the new
+axioms predict holds up against measurements made between 1960 and 2005. It does not show
+that the language model, or any language model, can jump; the engine is another program.
+Its search space and rules were chosen in 2026 by someone who knew relativity, and the later
+measurements were known when it was registered, so the registration fixes its predictions
+but cannot make the test blind; the counterfactual worlds show that the rule follows the
+data, not that anyone in 1899 would have written it. Its ingredients are old: Lorentz's ether
+theory fits the same data; von Laue showed in 1907 that the water drag is relativistic
+velocity addition; Ignatowski (1910) and Frank and Rothe (1911) derived the Lorentz
+transformation from the principle of relativity and the group property, with one free
+constant; Newton's Corollary VI already treats a uniform field as a change of frame. Where
+general relativity needed curved space, the engine fails: half the 1919 bending, Cassini's γ,
+all of Mercury. It only bounds the cosmological constant, 16 orders of magnitude loosely.
+And no derivation, by any program, could reach the discoveries since 1899 that needed new
+observations, such as superconductivity (1911), the expanding universe (1929), fission
+(1938) and the cosmic microwave background (1965). The next step would be a third rule
+that lets the symmetry depend on place (gauging the translations), which is where curvature
+comes from; it is not built.
 
 ---
 
@@ -507,6 +628,7 @@ with every figure in `runs/demo/REPORT.md`. These are 2.4M-parameter models trai
 | Swanson engine | AUC 0.81 over 639,118 unlinked concept pairs; the top 1000 hold 12 times the base rate of real 1851-1870 links |
 | Replay audit | Bit-exact on CPU; catches one swapped 128-token sequence among 245,760 and finds its segment, while the replica test gives that cartridge p = 0.29. Across thread counts, with the routing witness, every one-sequence leak lands at least 8,000 times above the honest floor (without it, 2.5 times) |
 | Attribution (H5) | For 17 of 23 discoveries, the idea's gradient points at the future books that mention its subject (p = 0.017) |
+| Jump engine (symbolic, not the language model) | From 16 inputs dated 1899 or earlier: the Galilei algebra bends two ways; the 1886 water drag (29σ) and the 1887 null result (agreeing at 0.75σ) take it to Poincaré, and Eötvös's bound promotes the equivalence principle. Registered predictions pass for the CERN muons (z = −0.94, −0.99), E = mc² (−0.92) and the Pound–Rebka redshift (+0.44) |
 
 Memorise, then forget. A 5-digit secret is planted in a copy of the 1870 cartridge, raising
 its exposure from 1.3 to 5.4 bits (9.0 is the maximum: first of 500 candidates). Then it is
@@ -566,6 +688,14 @@ removed:
     the four hypotheses about the judges failed (best AUC 0.58, p = 0.20) and the check on
     the negations passed. Fads no longer beat discoveries, but nothing significant replaced
     the inversion.
+11. **The jump engine cannot curve space** (section 7). Its equivalence principle gives
+    half the 1919 bending (z = +9.2 at Sobral, +2.5 at Príncipe), γ = 0 against Cassini's 1,
+    and nothing for Mercury, all registered as expected failures. Its bound on the
+    cosmological constant is 16 orders of magnitude above the measured value.
+12. **The jump test is not blind.** Its search space and rules were chosen by someone who
+    knew relativity, and the later measurements were known when it was registered. The
+    counterfactual worlds show that the rule follows the data, not that anyone in 1899
+    would have written it.
 
 ### What building it taught us
 
@@ -617,6 +747,15 @@ Each of these is now a fix in the code:
     the order of a set of strings, which Python shuffles in every new process: two pairs in
     the top list swapped places and one AUC moved in the sixth decimal. Fix: break ties by
     the word, and test the selection under three hash seeds.
+16. **Numbers drift between sources, and primary sources have slips.** Michelson's 1879
+    speed of light is often quoted as 299,910 ± 50 km/s; his report gives 299,944 ± 51 in
+    vacuo. Michelson and Morley's 1886 paper gives the wavelength as ".00057 cm", ten times
+    the 570 nm their own numbers need. Fix: every input of the jump test names its source,
+    quotes the sentence where a number is taken from one, and notes how it was read.
+17. **Answers hide in convenience code.** The first jump engine typed in a boost matrix and
+    the two directions to bend. Fix: the boost is the exponential of the algebra's own
+    bracket, the directions are the cocycles that are not coboundaries, and a test checks
+    that the engine finds both directions by itself.
 
 ### What this changes for the 0.4B run
 
@@ -646,11 +785,12 @@ Each of these is now a fix in the code:
 | `hindsight/audit/` | Contingency canaries, exposure, memorise-then-forget; leak power and replica tests (`leak_power.py`); replay audit, segment replay and the routing witness (`replay.py`) |
 | `hindsight/labs/` | Law DSL and MDL, 14 era worlds, Microverse, neural proposer, search; structured search, paradigm repair and the hybrid search (`structured.py`) |
 | `hindsight/links/` | The Swanson engine |
-| `hindsight/cli.py` | The `hindsight` command: `judge`, `links`, `lab`, `demo`, `confirm`, `page` |
+| `hindsight/jump/` | The jump engine: kinematical algebras, their deformations and cohomology (`algebra.py`), kinematics derived from a bent algebra (`kinematics.py`), the equivalence principle and its consequences (`gravity.py`), the two rules and the run (`engine.py`), the scorer, the only reader of later measurements (`score.py`) |
+| `hindsight/cli.py` | The `hindsight` command: `judge`, `links`, `lab`, `demo`, `confirm`, `jump`, `page` |
 | `hindsight/arena/`, `hindsight/oracle/` | Einstein Arena, Sealed Oracle |
-| `scripts/` | `fetch_corpus.py`, `run_firewall.py`, `train_clock.py`, `train_proposer.py`, `run_demo.py`, `compare_panels.py` (reward stability between runs), `build_page.py` (the one-page explainer), `pi_select.py` (choosing the judge's settings), `confirm_panel.py` (the pre-registered test), `stance_panel.py` (the pre-registered stance test), `confirm_hybrid.py` (the pre-registered test of the hybrid search), `segment_replay.py` (the replay floor and the routing witness) |
-| `configs/` | The 0.4B config, the confirmation panel and its pre-registration |
-| `reports/` | The judge's selection runs and the confirmation's results |
+| `scripts/` | `fetch_corpus.py`, `run_firewall.py`, `train_clock.py`, `train_proposer.py`, `run_demo.py`, `compare_panels.py` (reward stability between runs), `build_page.py` (the one-page explainer), `pi_select.py` (choosing the judge's settings), `confirm_panel.py` (the pre-registered test), `stance_panel.py` (the pre-registered stance test), `confirm_hybrid.py` (the pre-registered test of the hybrid search), `segment_replay.py` (the replay floor and the routing witness), `jump_test.py` (registers and scores the jump test) |
+| `configs/` | The 0.4B config, the confirmation panel and its pre-registration; the jump test's dated inputs, questions, later measurements and pre-registration (`jump_*.json`, `prereg_jump.json`) |
+| `reports/` | The judge's selection runs and the confirmation's results; the jump test's predictions and score (`jump_predictions.json`, `jump_1899.json`) |
 | `runs/` | `clock/` and `proposer/` (trained models), `demo/` (report, results, page), `first_run/` (the first reward panel), `clock_lowlr/` (cartridges before the memory-value fix, used by the ablation), `logs/`, `debug/` |
 
 ---
@@ -680,3 +820,17 @@ Each of these is now a fix in the code:
 - Description length: Blier and Ollivier, The Description Length of Deep Learning Models
   (2018); Dawid, prequential analysis (1984).
 - Forecasting science: Luo et al., BrainBench (2024).
+- Jumps: Zahavy, Position: LLMs Can't Jump (ICML 2026); Einstein's letter to Solovine (1952).
+- Kinematics as deformation: Inönü and Wigner, On the Contraction of Groups and Their
+  Representations (1953); Gerstenhaber, On the Deformation of Rings and Algebras (1964);
+  Nijenhuis and Richardson, Deformations of Lie Algebra Structures (1967); Bacry and
+  Lévy-Leblond, Possible Kinematics (1968); Dyson, Missed Opportunities (1972);
+  Figueroa-O'Farrill, Kinematical Lie Algebras via Deformation Theory (2018).
+- Relativity from symmetry: Ignatowski (1910); Frank and Rothe (1911); Lévy-Leblond, One More
+  Derivation of the Lorentz Transformation (1976); von Laue on Fresnel's drag (1907); Thomas,
+  The Motion of the Spinning Electron (1926); Einstein on the equivalence principle (1907,
+  1911); Soldner on the deflection of light (1801).
+- The jump test's data: Newton, Principia (1687); Fraunhofer (1817); Michelson (1880);
+  Newcomb (1882); Michelson and Morley (1886, 1887); Eötvös (1890); Lorentz (1895); Bailey
+  et al. (1977); Rainville et al. (2005); Pound and Rebka (1960); Dyson, Eddington and
+  Davidson (1920); Bertotti, Iess and Tortora (2003); Planck Collaboration (2020).

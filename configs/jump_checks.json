@@ -1,0 +1,46 @@
+{
+ "about": "Measurements made after 1899. Only the scorer opens this file, and only after the predictions are registered in prereg_jump.json.",
+ "checks": {
+  "muon": {
+   "date": 1977,
+   "tau_plus_us": [64.419, 0.058],
+   "tau_minus_us": [64.368, 0.029],
+   "rest_tau_us": [2.1969811, 0.0000022],
+   "source": "Bailey et al., Measurements of relativistic time dilatation for positive and negative muons in a circular orbit, Nature 268, 301 (1977); rest lifetime from the Particle Data Group"
+  },
+  "rest_energy": {
+   "date": 2005,
+   "one_minus_ratio": [-1.4e-7, 4.4e-7],
+   "source": "Rainville et al., A direct test of E=mc2, Nature 438, 1096 (2005)"
+  },
+  "redshift": {
+   "date": 1960,
+   "shift": [2.56e-15, 0.25e-15],
+   "source": "Pound and Rebka, Apparent weight of photons, Phys. Rev. Lett. 4, 337 (1960)",
+   "note": "Published as -(2.56 ± 0.25) × 10^-15 in the authors' sign convention, in agreement with the predicted value within its 10% error."
+  },
+  "deflection": {
+   "date": 1919,
+   "sobral_arcsec": [1.98, 0.12],
+   "principe_arcsec": [1.61, 0.30],
+   "source": "Dyson, Eddington and Davidson, Phil. Trans. R. Soc. A 220, 291 (1920)"
+  },
+  "ppn_gamma": {
+   "date": 2003,
+   "gamma_minus_one": [2.1e-5, 2.3e-5],
+   "source": "Bertotti, Iess and Tortora, A test of general relativity using radio links with the Cassini spacecraft, Nature 425, 374 (2003)",
+   "note": "Light bending scales as (1 + gamma)/2; light falling like a body is gamma = 0."
+  },
+  "mercury": {
+   "date": 1915,
+   "explained_by": "the curvature of general relativity: 42.98 arcseconds per century",
+   "source": "Einstein (1915); modern value from the tests of general relativity"
+  },
+  "lambda": {
+   "date": 2018,
+   "omega_lambda": [0.6847, 0.0073],
+   "H0_km_s_Mpc": [67.36, 0.54],
+   "source": "Planck 2018 results VI, Cosmological parameters"
+  }
+ }
+}
