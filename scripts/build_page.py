@@ -189,11 +189,12 @@ FIXES = [
         ("Law heads have read the answers", "Microverse Gym: trained on invented universes only", "built"),
         ("Test ideas give away their answers", "Period-vocabulary rule, a blind word-count baseline, and pre-registration", "built, measured"),
         ("The in-context reward is unstable", "Prospective Influence: the idea's gradient against the future books', knowable directions removed", "built; failed its test"),
-        ("Being talked about is not being right", "Stance contrast: score an idea against its own negation", "designed"),
-        ("Loss probes cannot rule out a leak", "Replay audit: hashed recipe, data and weights; anyone can rerun it", "built, measured"),
+        ("Being talked about is not being right", "Stance contrast: score an idea against its own negation", "built; failed its test"),
+        ("Loss probes cannot rule out a leak", "Replay audit: hashed recipe, data, weights and checkpoints; anyone can rerun it, segment by segment", "built, measured"),
         ("Search misses laws that repair old ones", "Structured search with paradigm repair", "built, measured"),
         ("A search prior built from hindsight", "Prior check on random laws of equal length; a hybrid search that leaves the simple families when the era's own data reject them", "built, measured"),
         ("Only ideas were graded, not connections", "Swanson engine: which concepts will meet", "built, measured"),
+        ("Rounding noise hides small leaks across hardware", "Routing witness: the memory's slot choices are recorded, checked by the auditor and replayed", "built, measured"),
 ]
 
 
@@ -347,6 +348,18 @@ def arena_controls_txt() -> str:
                    "to extrapolate, and no test on the era's data can see that." if hy["flagged"] else
                    "At this sample size the gap closes."))
         out.append(f"<p>{e(txt)}</p>")
+    hc = R.get("hybrid_confirmation")
+    if hc:
+        sv, H, n = hc["solved"], hc["H"], hc["n_laws"]
+        txt = (f"The switch level was chosen after looking at these controls, so the hybrid was then tested again, "
+               f"pre-registered, on {n} fresh random laws. It solves {sv['hybrid']} of them and the structured search "
+               f"alone {sv['structured']}: {hc['discordant']['hybrid_only']} gained, {hc['discordant']['structured_only']} "
+               f"lost (p = {H['HC1']['p']:.0e}). The gap with history "
+               + (f"remains ({hc['history'][0]} of {hc['history'][1]} against {sv['hybrid']} of {n}, p = {H['HC2']['p']:.0e}): "
+                  "the search still finds the laws we know more often than laws nobody knows, so gate G2 is not met."
+                  if H["HC2"]["passed"] else
+                  f"is no longer significant ({hc['history'][0]} of {hc['history'][1]} against {sv['hybrid']} of {n})."))
+        out.append(f"<p>{e(txt)}</p>")
     return "\n".join(out)
 
 
@@ -433,12 +446,36 @@ def judge_section() -> str:
     if mb["fad"] > mb["discovery"]:
         why += (f"Fads score well above discoveries (mean z {mb['fad']:+.2f} against {mb['discovery']:+.2f}): the "
                 "books after 1850 discuss the hollow earth and the canals of Mars at length, and a reward for "
-                "predicting the future's text pays for being talked about. The fix is a stance contrast, scoring "
-                "each idea against its own negation so that the topic cancels; it is the first hypothesis of the "
-                "0.4B run.")
-    return (f'<h2>The judge, tested before it was trusted</h2><p>{e(lead)}</p>'
-            f'<div class="scroll"><table class="stack"><thead><tr><th>Pre-registered hypothesis</th><th>Measured</th>'
-            f'<th>Result</th></tr></thead><tbody>{body}</tbody></table></div><p>{e(why)}</p>')
+                "predicting the future's text pays for being talked about. The fix tried next is a stance "
+                "contrast: score each idea against its own negation, so that the topic cancels.")
+    out = (f'<h2>The judge, tested before it was trusted</h2><p>{e(lead)}</p>'
+           f'<div class="scroll"><table class="stack"><thead><tr><th>Pre-registered hypothesis</th><th>Measured</th>'
+           f'<th>Result</th></tr></thead><tbody>{body}</tbody></table></div><p>{e(why)}</p>')
+    sc = R.get("stance_confirmation")
+    if sc:
+        HS, mbs = sc["H"], sc["mean_by_label"]["pi_stance"]
+        rows2 = [("Stance, gradient judge: good ideas above bad", f"AUC {HS['HS1']['auc']:.2f}, p = {HS['HS1']['p']:.2f}", HS["HS1"]["passed"]),
+                 ("Stance, gradient judge: discoveries above fads", f"AUC {HS['HS2']['auc']:.2f}, p = {HS['HS2']['p']:.2f}", HS["HS2"]["passed"]),
+                 ("Stance, in-context judge: good ideas above bad", f"AUC {HS['HS3']['auc']:.2f}, p = {HS['HS3']['p']:.2f}", HS["HS3"]["passed"]),
+                 ("Stance beats the word-count stance", f"{HS['HS4']['auc_pi']:.2f} against {HS['HS4']['auc_lexical']:.2f}", HS["HS4"]["passed"]),
+                 ("Check on the negations: word counts cannot tell them apart", f"AUC {HS['HS5']['auc']:.2f}, p = {HS['HS5']['p']:.2f}", HS["HS5"]["passed"])]
+        body2 = "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td><span class="chip{"" if ok else " d"}">{"passed" if ok else "failed"}</span></td></tr>'
+                        for a, b, ok in rows2)
+        n2 = sum(HS[k]["passed"] for k in ("HS1", "HS2", "HS3", "HS4"))
+        lead2 = ("So each idea was paired with a negation that changes as few words as possible, and the judges scored "
+                 "the difference. The negations were written after the first results were known, on the same panel, so "
+                 "this second test is weaker than the first; it was pre-registered all the same.")
+        verdict = (f"{n2} of the 4 hypotheses about the judges passed. "
+                   + (f"Discoveries now score above fads (mean {mbs['discovery']:+.4f} against {mbs['fad']:+.4f}). "
+                      if mbs["discovery"] > mbs["fad"] else
+                      f"Fads still score at or above discoveries (mean {mbs['fad']:+.4f} against {mbs['discovery']:+.4f}). ")
+                   + ("Cancelling the topic was the missing step, at least on this panel."
+                      if HS["HS1"]["passed"] and HS["HS2"]["passed"] else
+                      "Cancelling the topic does not rescue the judge at this size: a 2.4M-parameter model keeps "
+                      "little of whether an idea was asserted or denied. The 0.4B plan repeats the test on a fresh panel."))
+        out += (f'<p>{e(lead2)}</p><div class="scroll"><table class="stack"><thead><tr><th>Pre-registered hypothesis</th>'
+                f'<th>Measured</th><th>Result</th></tr></thead><tbody>{body2}</tbody></table></div><p>{e(verdict)}</p>')
+    return out
 
 
 def links_section() -> str:
@@ -462,6 +499,15 @@ def links_section() -> str:
             f'(* = linked by 1870): {e(top)}.</p>')
 
 
+_SUP = str.maketrans("0123456789-", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207b")
+
+
+def sci(v: float) -> str:
+    """6e-07 -> 6\u00d710\u207b\u2077"""
+    m, ex = f"{v:.0e}".split("e")
+    return f"{m}\u00d710{str(int(ex)).translate(_SUP)}"
+
+
 def replay_section() -> str:
     la = R.get("leak_audit_after_training")
     if not la:
@@ -472,22 +518,52 @@ def replay_section() -> str:
     plac = [t for t in tr if t["kind"] == "placebo"]
     fa = sum(t["p_future"] < 0.05 for t in clean) + sum(x["p_future"] < 0.05 for x in la["loo"])
     n_null = len(clean) + len(la["loo"])
-    missed = [t["exposure_tokens"] for t in fut if t["p_future"] >= 0.05]
-    sb = la["short_book"]
+    sizes = sorted({t["exposure_tokens"] for t in fut})
+    n_at = {e: sum(t["exposure_tokens"] == e for t in fut) for e in sizes}
+    miss_at = {e: sum(t["exposure_tokens"] == e and t["p_future"] >= 0.05 for t in fut) for e in sizes}
+    missed = ", ".join((f"{miss_at[e]} of {n_at[e]} leaks of {e:,} tokens" if miss_at[e] < n_at[e] else
+                        f"leaks of {e:,} tokens") for e in sizes if miss_at[e])
+    one, sg = la["one_sequence"], la["segments"]
+    k = one["step"] // sg["every"]
+    floor = max(x["rel_dist"] for x in sg["honest_1_thread"])
+    leak1 = sg["leaked_1_thread"][0]["rel_dist"]
     txt = (f"Can a test on the trained model show that it never saw the future? We planted leaks in the 1850 "
            f"cartridge and tried. Loss-based tests, calibrated against {len(la['replicas'])} cartridges retrained "
            f"with fresh seeds, catch big leaks but "
-           + (f"miss leaks of {', '.join(f'{m:,}' for m in missed)} tokens, " if missed else "")
+           + (f"miss {missed}, " if missed else "")
            + f"raise {fa} false alarm{'s' if fa != 1 else ''} in {n_null} audits of clean cartridges, and "
            + ("flag unseen books from 1807-1830 as readily as books from 1851-1870. " if any(t["p_future"] < 0.05 or t["p_contrast"] < 0.05 for t in plac)
               else "cannot tell books from just before the cutoff from books just after it. ")
-           + "So the firewall checks the process instead. Each training run records its recipe and the hashes of its "
-           "dated data and of the weights it produced. Rerunning it on the same software is bit-exact: the honest "
-           f"cartridge {'passes' if la['replay_honest']['passed'] else 'FAILS'}, and a cartridge that saw one short "
-           f"book from 1851-1870 (about {sb['exposure_tokens']:,} leaked tokens) "
-           f"{'fails' if not la['replay_forged']['passed'] else 'PASSES'}, while the loss test gives it "
-           f"p = {sb['p_future']:.2f}.")
-    return f"<h3>A time lock you can check</h3><p>{e(txt)}</p>"
+           + "So the firewall checks the process instead. Each training run records its recipe, the hashes of its "
+           f"dated data and of the weights it produced, and a hashed checkpoint every {sg['every']} steps. Rerunning it "
+           f"on the same software is bit-exact: the honest cartridge {'passes' if la['replay_honest']['passed'] else 'FAILS'}. "
+           f"A cartridge whose training differed in a single sequence of {one['tokens']} tokens from a book of "
+           f"{one['year']}, out of {one['of_tokens']:,}, with every random draw the same, "
+           f"{'fails' if not la['replay_forged']['passed'] else 'PASSES'}"
+           + (", and replaying segment by segment points to the segment that holds it"
+              if all((x["rel_dist"] == 0.0) == (n != k) for n, x in enumerate(sg["leaked_same_threads"])) else "")
+           + f"; the loss test gives it p = {one['p_future']:.2f}.")
+    wfloor = max(x["rel_dist"] for x in sg["witness_honest_1_thread"])
+    wleak = sg["witness_leaked_1_thread"][0]["rel_dist"]
+    txt2 = (f"Different hardware rounds differently, so a replay elsewhere lands near the checkpoints, not on them. "
+            f"Replayed on one thread instead of {sg['threads']}, honest segments land up to {sci(floor)} of their "
+            f"movement away and the one-sequence leak {sci(leak1)}"
+            + (": too close to tell apart. " if leak1 < 10 * floor else ". ")
+            + ("The culprit is the memory: each token reads its top 16 slots, and a rounding difference can flip a "
+               "near-tie. " if floor > 10 * wfloor else "")
+            + f"So the trainer also publishes every slot choice, a routing witness, and the auditor replays with it after "
+            f"checking that each choice was a near-tie under its own arithmetic. Then honest segments land within "
+            f"{sci(wfloor)} and the leak lands {wleak / max(wfloor, 1e-30):,.0f} times further, although its forger "
+            "published a clean-looking witness. A tolerance is still a gap a forger can use (Fang et al. 2023), so it "
+            "is recorded with the proof and set from the measured floor of the hardware that runs the audit.")
+    sr = R.get("segment_replay")
+    if sr:
+        one_l = [x for x in sr["leaks"] if x["sequences"] == 1]
+        txt2 += (f" Over {sr['noise_floor_witness']['n']} honest segment replays on other thread counts the witnessed "
+                 f"floor is {sci(sr['noise_floor_witness']['max'])} (plain: {sci(sr['noise_floor_plain']['max'])}), and "
+                 f"every one-sequence leak, at the first, middle or last step of its segment, lands at least "
+                 f"{min(x['witness']['margin_over_floor'] for x in one_l):,.0f} times above it.")
+    return f"<h3>A time lock you can check</h3><p>{e(txt)}</p><p>{e(txt2)}</p>"
 
 
 def limits_txt() -> str:
@@ -522,6 +598,17 @@ def limits_txt() -> str:
         if failed:
             items.append(f"The judge failed {len(failed)} of its 5 pre-registered hypotheses ({', '.join(failed)}). At "
                          "2.4M parameters, no judge here tells a discovery from a fad.")
+    sc = R.get("stance_confirmation")
+    if sc:
+        failed = [k for k in ("HS1", "HS2", "HS3", "HS4") if not sc["H"][k]["passed"]]
+        if failed:
+            items.append(f"The stance contrast, meant to fix that, failed {len(failed)} of its 4 pre-registered "
+                         f"hypotheses about the judges ({', '.join(failed)}).")
+    hc = R.get("hybrid_confirmation")
+    if hc and hc["H"]["HC2"]["passed"]:
+        items.append(f"Even the hybrid law search finds history more easily than fresh random laws "
+                     f"({hc['history'][0]} of {hc['history'][1]} against {hc['solved']['hybrid']} of {hc['n_laws']}, "
+                     "pre-registered): gate G2 is not met.")
     st = R.get("prior_check", {}).get("structured")
     if st and st["flagged"]:
         items.append(f"The structured law search solves {st['history'][0]} of {st['history'][1]} historical laws but "

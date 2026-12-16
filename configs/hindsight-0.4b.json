@@ -124,9 +124,19 @@
   "budget_usd": "300-600 including reruns (v1 estimate holds)"
  },
  "gates": {
-  "G0_firewall": "hand-audited 200 accepted books < 1% leaks; secret-sharer exposure rises with repeats; contingency canaries: above chance before cutoff, at chance after",
+  "G0_firewall": "hand-audited 200 accepted books < 1% leaks; secret-sharer exposure rises with repeats; contingency canaries: above chance before cutoff, at chance after; every cartridge's training record replays, segment by segment with its routing witness on another machine, to its checkpoints within the measured tolerance",
   "G1_reward": "over 200 historical ideas per base year, discoveries > fads and > trend follower on alpha_struct (p < 0.01); split-half rank stability of alpha_struct >= 0.9; Erase-X lowers X's score for most discoveries whose score is significant (z >= 3); implant probe used as a diagnostic only",
   "G2_labs": "proposer beats grammar search on samples-to-discovery; history not easier than complexity-matched random laws",
   "G3_oracle": "sealed 2027 predictions beat a base-rate forecaster on Brier score"
+ },
+ "audit": {
+  "record": "recipe and seed, SHA-256 of every token stream, starting and final weights, and a hashed checkpoint (weights, optimizer moments, both random generators) every 500 steps",
+  "routing_witness": {
+   "what": "every memory-slot choice: 2 memory layers x 4 heads x 32 slots per token",
+   "bytes_per_token": 512,
+   "storage": "commit each segment's hash; regenerate a requested segment on the trainer's own hardware, or store near-ties only (gap below 1e-3: 1.1% of token-heads in the demo)",
+   "check": "each recorded slot must score within eps of the auditor's own k-th best"
+  },
+  "tolerance": "set from the replay floor measured on the auditor's hardware; in the demo (CPU thread counts) 6.9e-7 of a segment's movement with the witness, 2.35e-3 without"
  }
 }

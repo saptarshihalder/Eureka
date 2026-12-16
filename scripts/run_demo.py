@@ -499,8 +499,9 @@ def s_rl(ctx: Ctx, quick: bool):
                                                "that carried the taint." if lineage else "")
     R["rl"]["legal_eval"], R["rl"]["illegal_eval"] = legal, illegal
     h("## 9. Prequential RL and the taint firewall\n")
+    rewards = ", ".join(f"{r['reward_mean']:+.4f}" for r in hist)
     h(f"GRPO on the shared reasoner (LoRA rank 8) with rewards from judges for ({c0},{c1}] and ({c1},{c2}] only. "
-      f"Mean reward by step: {', '.join(f'{r['reward_mean']:+.4f}' for r in hist)}. Best idea at the last step: "
+      f"Mean reward by step: {rewards}. Best idea at the last step: "
       f"\"{hist[-1]['best_idea'][:140]}\". (A 2.4M-parameter model writes period-flavoured noise; this run checks the "
       "plumbing, not the ideas.)\n")
     h(f"- Reasoner taint after training: **{policy.taints['reasoner'].max_year:g}**.")
@@ -958,6 +959,31 @@ def s_controls(ctx: Ctx, quick: bool):
           "1% switch level is conventional, but it was fixed after looking at the structured arm's fit p-values on "
           "these controls (all historical fits had p > 0.35, most failed random ones p < 1e-4), so treat the "
           "hybrid's numbers here as exploratory.\n")
+    path = ROOT / "reports" / "confirm_hybrid.json"
+    if path.exists():
+        c = json.loads(path.read_text())
+        rows_c, H = c["rows"], c["H"]
+        n, sv = c["n_laws"], c["solved"]
+        fails = [x for x in rows_c if not x["hybrid"]]
+        fit_ok = [x for x in fails if not x["escalated"]]
+        R["hybrid_confirmation"] = {k: c[k] for k in ("prereg_record_sha256", "prereg_created_utc", "n_laws", "solved",
+                                                      "discordant", "escalated", "escalated_solved_by_hybrid",
+                                                      "by_length", "H", "history")}
+        R["hybrid_confirmation"].update(failures=len(fails), failures_fit_within_noise=len(fit_ok),
+                                        of_which_general_solved=sum(x["microverse"] for x in fit_ok))
+        h(f"**Pre-registered confirmation on fresh laws.** The hybrid was then tested on {n} new random laws "
+          f"({n // 4} for each historical length, from new seeds), with the settings above and two hypotheses hashed "
+          f"into `configs/prereg_hybrid.json` (record `{c['prereg_record_sha256'][:16]}...`, written "
+          f"{c['prereg_created_utc']}) before any search ran (`scripts/confirm_hybrid.py`). The hybrid solves "
+          f"{sv['hybrid']} of {n} and the structured search alone {sv['structured']}: {c['discordant']['hybrid_only']} "
+          f"laws gained and {c['discordant']['structured_only']} lost (exact McNemar p = {H['HC1']['p']:.1g}; HC1 "
+          f"{'holds' if H['HC1']['passed'] else 'fails'}). HC2 predicted that the gap with history would remain, and "
+          f"it {'does' if H['HC2']['passed'] else 'does not'}: {c['history'][0]} of {c['history'][1]} historical runs "
+          f"against {sv['hybrid']} of {n} fresh laws (Fisher p = {H['HC2']['p']:.1g}). The hybrid still finds the "
+          "laws we know more often than random laws of the same length, so gate G2 is not met. Not pre-registered: "
+          f"the general search alone solves {sv['microverse']} of the fresh laws, and {len(fit_ok)} of the hybrid's "
+          f"{len(fails)} failures are laws that a simple family fitted within the noise but that did not extrapolate "
+          f"(the general search solved {R['hybrid_confirmation']['of_which_general_solved']} of those).\n")
 
 
 @section("prospective_influence")
@@ -1063,12 +1089,62 @@ def s_pi(ctx: Ctx):
           "refutation. The Council's durability test was meant to catch this; at this size it does not. The fix "
           "this points to is a stance contrast: score an idea against its own negation, which shares its topic "
           "words, so that only the claim is left to be rewarded. It needs a model that represents negation, which a "
-          "2.4M-parameter one is unlikely to; it is pre-registered for the 0.4B run instead.\n")
+          "2.4M-parameter one is unlikely to; it is tested below anyway.\n")
     if H["H5"]["passed"]:
         h(f"What does work is attribution (H5): for {H['H5']['above_half']} of {H['H5']['n']} discoveries the books "
           "an idea's gradient points to are the ones that mention its subject (by a footprint pattern the idea's own "
           f"wording avoids; mean AUC {H['H5']['mean_auc']:.2f}). The gradient knows *where* the future talks about "
           "an idea, not *whether* the future agrees with it.\n")
+    stance_path = ROOT / "reports" / "stance_1850.json"
+    if stance_path.exists():
+        st = json.loads(stance_path.read_text())
+        HS, rs = st["H"], st["results"]
+        R["stance_confirmation"] = {"prereg_record_sha256": st["prereg_record_sha256"],
+                                    "prereg_created_utc": st["prereg_created_utc"], "n_items": st["n_items"], "H": HS,
+                                    "mean_by_label": {k: rs[k]["mean_by_label"] for k in rs},
+                                    "auc": {k: {"good_bad": rs[k]["auc_good_bad"], "discovery_fad": rs[k]["auc_discovery_fad"]}
+                                            for k in rs}}
+        h(f"**Stance contrast (pre-registered; a weaker test).** Each panel idea was paired with a hand-written "
+          "negation that changes as few words as possible and obeys the same vocabulary rule "
+          "(`configs/negations_1850.json`; the four trend lists share one template), and the judges scored the "
+          "difference: the gradient judge the future books against P(g_idea - g_negation), the in-context judge "
+          "alpha(idea) - alpha(negation). The negations were written after the first test's results were known, "
+          "on the same panel, so this test is weaker than the first; its five hypotheses were hashed into "
+          f"`configs/prereg_stance_1850.json` (record `{st['prereg_record_sha256'][:16]}...`, written "
+          f"{st['prereg_created_utc']}) before any negation was scored (`scripts/stance_panel.py`).\n")
+        h("| hypothesis | measured | passed |\n|---|---|---|")
+        rows_h = [("HS1 gradient stance: good ideas above bad", f"AUC {HS['HS1']['auc']:.2f}, p = {HS['HS1']['p']:.3f}", HS["HS1"]),
+                  ("HS2 gradient stance: discoveries above fads", f"AUC {HS['HS2']['auc']:.2f}, p = {HS['HS2']['p']:.3f}", HS["HS2"]),
+                  ("HS3 in-context stance: good ideas above bad", f"AUC {HS['HS3']['auc']:.2f}, p = {HS['HS3']['p']:.3f}", HS["HS3"]),
+                  ("HS4 gradient stance beats the lexical stance", f"AUC {HS['HS4']['auc_pi']:.2f} vs "
+                   f"{HS['HS4']['auc_lexical']:.2f}, paired bootstrap p = {HS['HS4']['p']:.3f}", HS["HS4"]),
+                  ("HS5 the lexical stance does not separate good from bad (a check on the negations)",
+                   f"AUC {HS['HS5']['auc']:.2f}, p = {HS['HS5']['p']:.3f}", HS["HS5"])]
+        for name, meas, hh in rows_h:
+            h(f"| {name} | {meas} | {'yes' if hh['passed'] else 'no'} |")
+        mbs = rs["pi_stance"]["mean_by_label"]
+        n_pass = sum(HS[k]["passed"] for k in ("HS1", "HS2", "HS3", "HS4"))
+        h(f"\n{n_pass if n_pass else 'None'} of the four hypotheses about the judges passed"
+          + (", and the negations passed their own check (HS5). " if HS["HS5"]["passed"] else
+             "; the negations failed their own check (HS5): word choice alone separates them, so the other results "
+             "cannot be read as stance. ")
+          + (f"Discoveries now score above fads on the gradient stance (mean {mbs['discovery']:+.4f} against "
+             f"{mbs['fad']:+.4f}). " if mbs["discovery"] > mbs["fad"] else
+             f"Fads still score at or above discoveries on the gradient stance (mean {mbs['fad']:+.4f} against "
+             f"{mbs['discovery']:+.4f}). ")
+          + ("Cancelling the topic was the missing step, at least on this panel. " if HS["HS1"]["passed"] and HS["HS2"]["passed"]
+             else "Cancelling the topic does not rescue the judge at this size: whatever the 2.4M-parameter model "
+                  "keeps of an idea, it keeps little of whether the idea was asserted or denied. ")
+          + "The 0.4B plan repeats it on a fresh panel.\n")
+        trend_mean = mbs["trend"]
+        if trend_mean >= max(v for k, v in mbs.items() if k != "trend"):
+            from hindsight.reward.influence import auc as _auc
+            g = [r["pi_stance"] for r in st["rows"] if r["label"] in ("discovery", "ahead")]
+            b = [r["pi_stance"] for r in st["rows"] if r["label"] in ("fad", "vague")]
+            h(f"A flaw in the design: the trend lists' negation template drops 'above all' as well as adding 'not', so "
+              f"those four contrasts are not minimal, and they score highest of all (mean {trend_mean:+.4f}). Without "
+              f"them (exploratory, not pre-registered) the gradient stance separates good from bad with AUC "
+              f"{_auc(g, b):.2f}.\n")
     h("This is the number the 0.4B run has to move; a 2.4M-parameter core over 190 MB of text is the floor, "
       "not the ceiling.\n")
 
@@ -1121,13 +1197,11 @@ def s_swanson(ctx: Ctx):
 
 @section("replay_audit")
 def s_replica(ctx: Ctx, quick: bool):
-    import dataclasses
-
     from scipy.stats import rankdata
 
     from hindsight.audit.leak_power import (doc_bits, doc_chunks, leak_finetune, leave_one_out_nulls, replica_audit,
                                             welch_one_sided)
-    from hindsight.audit.replay import replay_audit, train_recorded, weights_sha256
+    from hindsight.audit.replay import leaked_batch, replay_audit, segment_audit, train_segmented
     from hindsight.train.pretrain import TrainConfig
 
     h("## 18. Catching a leak after training: statistics, then replay\n")
@@ -1176,22 +1250,38 @@ def s_replica(ctx: Ctx, quick: bool):
                        "p_contrast": a.p_contrast, "p_iid": p_iid, "localization_auc": loc})
         print(f"   {kind:8s} k={k:2d} copies={copies} seed={seed} exposure={exp:6d} t={a.t_future:+.1f} "
               f"p_future={a.p_future:.3g} p_contrast={a.p_contrast:.3g} p_iid={p_iid:.3g} loc={loc:.2f}", flush=True)
-    # replay: the honest cartridge with its record, and a forged record for a cartridge that saw one short book
+    # replay: the honest cartridge with its record, and a cartridge whose training differed in one sequence of
+    # one batch (text from 1851-1870 in place of one of the 16 sequences, every random draw unchanged)
     cfg = TrainConfig(steps=120, batch_size=16, seq_len=128, lr=3e-3, warmup=10, seed=100, replay_frac=0.0,
                       value_lr_mult=10.0, log_every=10_000)
-    honest, rec = train_recorded(base, past, cfg)
+    every, leak_step, threads = 30, 45, torch.get_num_threads()
+    k = leak_step // every
+    honest, rec, snaps = train_segmented(base, past, cfg, every, witness=True)
     a_honest = replay_audit(rec, base, past, shipped=honest)
-    short = min(fut, key=lambda d: len(d.text))
-    leaked, exp_short = leak_finetune(base, past, [short], ctx.tok, seed=100, copies=1)
-    forged = dataclasses.replace(rec, weights_sha256=weights_sha256(leaked))
-    a_forged = replay_audit(forged, base, past, shipped=leaked)
+    book = next(d for d in fut if len(d.text) >= 200_000)
+    windows = doc_chunks([book], ctx.tok, k=1, seed=11)[0]
+    leaked, rec_l, snaps_l = train_segmented(base, past, cfg, every, witness=True,
+                                             hook_factory=leaked_batch(leak_step, 1, windows))
+    a_forged = replay_audit(rec_l, base, past, shipped=leaked)
+    seg_same = segment_audit(rec_l, snaps_l, base, past)["segments"]
+    torch.set_num_threads(1)
+    seg_floor = segment_audit(rec, snaps, base, past)["segments"]
+    seg_leak1 = segment_audit(rec_l, snaps_l, base, past, only=[k])["segments"]
+    wit_floor = segment_audit(rec, snaps, base, past, witness=True)["segments"]
+    wit_leak1 = segment_audit(rec_l, snaps_l, base, past, only=[k], witness=True)["segments"]
+    torch.set_num_threads(threads)
     bf, bp = doc_bits(leaked, cf), doc_bits(leaked, cp)
-    a_short = replica_audit((float(bf.mean()), float(bf.mean() - bp.mean())), reps)
+    a_one = replica_audit((float(bf.mean()), float(bf.mean() - bp.mean())), reps)
     R["leak_audit_after_training"] = {"replicas": reps, "loo": [vars(x) for x in loo], "trials": trials,
                                       "replay_honest": a_honest, "replay_forged": a_forged,
-                                      "short_book": {"doc": short.doc_id, "chars": len(short.text),
-                                                     "exposure_tokens": exp_short, "p_future": a_short.p_future,
-                                                     "p_contrast": a_short.p_contrast}}
+                                      "one_sequence": {"doc": book.doc_id, "year": book.year, "step": leak_step,
+                                                       "tokens": cfg.seq_len, "of_tokens": cfg.steps * cfg.batch_size * cfg.seq_len,
+                                                       "p_future": a_one.p_future, "p_contrast": a_one.p_contrast},
+                                      "segments": {"every": every, "threads": threads, "leaked_same_threads": seg_same,
+                                                   "honest_1_thread": seg_floor, "leaked_1_thread": seg_leak1,
+                                                   "witness_honest_1_thread": wit_floor,
+                                                   "witness_leaked_1_thread": wit_leak1,
+                                                   "witness_bytes_per_step": int(sum(a.nbytes for a in snaps[0]["witness"]) // every)}}
     h("Can anyone tell, after training, that a cartridge saw the future? Here the 1850 cartridge's last 120 "
       "steps are retrained with some batches replaced by books from 1851-1870 (the same steps, so the same "
       "compute), and three tests try to notice. **Random halves** is dataset inference (Maini et al. 2024): split "
@@ -1202,7 +1292,7 @@ def s_replica(ctx: Ctx, quick: bool):
       "cancels). Two lessons from the literature are built in: comparing future books with past books measures "
       "the drift of language, not memory (Das, Zhang and Tramer 2024; Duan et al. 2024), and one model is one "
       "draw of training noise.\n")
-    h("| leaked | books x copies | leaked tokens seen | replicas t (future) | p future | p contrast | "
+    h("| leaked | books x copies | leaked tokens trained on | replicas t (future) | p future | p contrast | "
       "random halves p | leaked books' rank AUC |\n|---|---|---|---|---|---|---|---|")
     lab = {"clean": "nothing (seed only)", "future": "1851-1870 books", "placebo": "unseen books of 1807-1830"}
     for t in trials:
@@ -1217,13 +1307,27 @@ def s_replica(ctx: Ctx, quick: bool):
     n_null = len(clean) + len(loo)
     caught = [t for t in futr if t["p_future"] < 0.05]
     missed = [t for t in futr if t["p_future"] >= 0.05]
-    missed_s = ", ".join(f"{t['exposure_tokens']:,}" for t in missed)
     plac_s = ", ".join(f"{t['p_contrast']:.2g}" for t in plac)
     plac_f = ", ".join(f"{t['p_future']:.2g}" for t in plac)
     plac_flag = any(t["p_future"] < 0.05 or t["p_contrast"] < 0.05 for t in plac)
-    h(f"\n**What the statistics can and cannot do.** Large leaks stand out: "
-      + (f"the smallest leak caught was {min(t['exposure_tokens'] for t in caught):,} tokens. " if caught else "none was caught. ")
-      + (f"Leaks of {missed_s} tokens were missed. " if missed else "")
+    if not missed:
+        sizes_txt = (f"Large leaks stand out: every leak was caught, down to {min(t['exposure_tokens'] for t in caught):,} "
+                     "tokens. " if caught else "")
+    else:
+        biggest_missed = max(t["exposure_tokens"] for t in missed)
+        above = [t for t in futr if t["exposure_tokens"] > biggest_missed]   # all caught, by construction
+        small = sorted((t for t in futr if t["exposure_tokens"] <= biggest_missed), key=lambda t: t["p_future"])
+        sizes = sorted({t["exposure_tokens"] for t in small})
+        n_c = sum(t["p_future"] < 0.05 for t in small)
+        sizes_txt = ((f"Large leaks stand out: every leak of {min(t['exposure_tokens'] for t in above):,} tokens or more "
+                      "was caught. " if above else "No size of leak was caught every time. ")
+                     + (f"The smaller leak, {sizes[0]:,} tokens, was {'caught' if n_c else 'missed'} "
+                        f"(p = {small[0]['p_future']:.2g}). " if len(small) == 1 else
+                        f"The {len(small)} smaller leaks, "
+                        + (f"{sizes[0]:,} tokens each" if len(sizes) == 1 else ", ".join(f"{x:,}" for x in sizes) + " tokens")
+                        + f": {n_c} caught and {len(small) - n_c} missed (p = "
+                        + ", ".join(f"{t['p_future']:.2g}" for t in small) + "). "))
+    h("\n**What the statistics can and cannot do.** " + sizes_txt
       + f"The random-halves test caught {sum(t['p_iid'] < 0.05 for t in futr)} of {len(futr)}. But on {n_null} audits of "
       f"clean cartridges ({len(clean)} fresh seeds and each replica against the others) the *future* test raised "
       f"{fa_c} false alarm{'s' if fa_c != 1 else ''} and the *contrast* test {fa_cc}, where 5% of {n_null} is "
@@ -1238,20 +1342,95 @@ def s_replica(ctx: Ctx, quick: bool):
          f"The placebo, books from 1807-1830 that the cartridge had not seen either, was not flagged here (future "
          f"p = {plac_f}; contrast p = {plac_s}), but nothing in a loss test separates text from just before the "
          "cutoff from text just after it.\n"))
+    one = R["leak_audit_after_training"]["one_sequence"]
+    others_exact = all(sg["rel_dist"] == 0.0 for n, sg in enumerate(seg_same) if n != k)
+    floor = max(sg["rel_dist"] for sg in seg_floor)
+    margin = seg_leak1[0]["rel_dist"] / max(floor, 1e-30)
+    wfloor = max(sg["rel_dist"] for sg in wit_floor)
+    wmargin = wit_leak1[0]["rel_dist"] / max(wfloor, 1e-30)
     h(f"**Replay.** So the firewall checks the process instead of the model (the idea behind Proof-of-Learning, "
       "Jia et al. 2021). `hindsight.audit.replay` records each training run's recipe (every setting, the seed "
-      "included), the SHA-256 of the token stream, whose books the Archaeology Stack dated, and the SHA-256 of the "
-      "weights it produced. An auditor with the public-domain books reruns the recipe. On the same software and "
-      "thread count CPU training is bit-exact, so the honest cartridge's replay reproduces its weight hash exactly "
+      "included), the SHA-256 of the token stream, whose books the Archaeology Stack dated, the SHA-256 of the "
+      f"weights it produced, and a hashed checkpoint every {every} steps (weights, optimizer state, both random "
+      "generators). An auditor with the public-domain books reruns the recipe. On the same software and thread "
+      "count CPU training is bit-exact, so the honest cartridge's replay reproduces its weight hash "
       f"({'passed' if a_honest['passed'] else 'FAILED'}; largest weight difference "
-      f"{a_honest['max_abs_weight_diff']:.1g}). Then a cartridge trained with one short 1851-1870 book "
-      f"({len(short.text):,} characters; about {exp_short:,} of its tokens seen in training) ships with the honest "
-      "recipe and its own weights hash: the replay "
-      f"{'catches it' if not a_forged['passed'] else 'MISSES it'} (largest weight difference "
-      f"{a_forged['max_abs_weight_diff']:.2f}), while the replica test gives it p = {a_short.p_future:.2g}. Across "
-      "different hardware, floating point is not bit-exact; for the 0.4B run the record keeps a weights hash "
-      "every few hundred steps, so that any segment can be replayed and compared with a tolerance. A time lock "
-      "that can be checked is the claim Hindsight needs, and replay is how it is checked.\n")
+      f"{a_honest['max_abs_weight_diff']:.1g}). Now a leak of a single sequence: at step {leak_step}, one of the 16 "
+      f"sequences in the batch is {one['tokens']} tokens of a book from {one['year']}, and every other token and "
+      f"random draw is the same: {one['tokens']} tokens out of {one['of_tokens']:,}. Its record names the honest "
+      f"recipe and data. The replay {'catches it' if not a_forged['passed'] else 'MISSES it'} (largest weight "
+      f"difference {a_forged['max_abs_weight_diff']:.1g}), and replaying segment by segment finds where: "
+      f"{'every other segment replays exactly and' if others_exact else 'the segments differ in more than one place;'} "
+      f"segment {k + 1} (steps {k * every}-{(k + 1) * every}) lands {seg_same[k]['rel_dist']:.1e} of its own "
+      f"movement away from its recorded end. The replica test gives this cartridge p = {one['p_future']:.2g}.\n")
+    h(f"**Across hardware.** A different thread count changes the order of floating-point sums, as different "
+      f"hardware would. Replayed on one thread instead of {threads}, the honest segments land "
+      + ", ".join(f"{sg['rel_dist']:.1e}" for sg in seg_floor)
+      + f" of their movement from their checkpoints, and the one-sequence leak's segment {seg_leak1[0]['rel_dist']:.1e}"
+      + (f": only {margin:,.1f} times the worst honest segment. " if margin < 10 else f", {margin:,.0f} times the worst honest segment. ")
+      + (f"The worst honest segment is the Time Cartridge's doing (the witness below removes it): each token reads "
+         f"its top {base.cfg.mem_topk} memory slots, and a rounding difference can flip a near-tie, so a slot gets a "
+         "gradient the recorded run gave another. " if floor > 10 * wfloor else
+         f"The Time Cartridge can make this worse: each token reads its top {base.cfg.mem_topk} memory slots, and a "
+         "rounding difference can flip a near-tie, so a slot gets a gradient the recorded run gave another. ")
+      + "So the trainer also records every slot choice (a routing witness, "
+      f"{R['leak_audit_after_training']['segments']['witness_bytes_per_step'] // 1024} KB per step here, hashed into the "
+      "record), and the auditor replays with the recorded choices after checking each one against its own arithmetic: a "
+      "recorded slot must score within 1e-4 of the auditor's own k-th best, so a trainer cannot route as it pleases. "
+      "This applies the rounding logs of Srivastava, Arora and Boneh (2024) to routing; Megatron Core's router replay "
+      "enforces recorded mixture-of-experts routing in the same way, without the check. With the witness, the honest "
+      "segments land " + ", ".join(f"{sg['rel_dist']:.1e}" for sg in wit_floor)
+      + f" (largest recorded-choice gap {max(sg['max_gap'] for sg in wit_floor):.2g}; "
+      f"{sum(sg['flips'] for sg in wit_floor)} near-ties flipped), and the leaked segment {wit_leak1[0]['rel_dist']:.1e}, "
+      f"{wmargin:,.0f} times the floor. Its forger published the routing the honest batch would have made at the leaked "
+      "step; "
+      + (f"the choices recorded after it, made by the leaked weights, fail the near-tie check as well (largest gap "
+         f"{wit_leak1[0]['max_gap']:.2f}). " if not wit_leak1[0]["witness_ok"] else "the near-tie check passes, so only the weights give it away. ")
+      + "A tolerance is still a gap a forger can use (Fang et al. 2023), so it is part of the record and is set from "
+      "the floor measured on the auditor's hardware.\n")
+    sr_path = ROOT / "reports" / "segment_replay.json"
+    if sr_path.exists():
+        sr = json.loads(sr_path.read_text())
+        nfp, nfw, lk, at = sr["noise_floor_plain"], sr["noise_floor_witness"], sr["leaks"], sr["audit_threads"]
+        R["segment_replay"] = {k: sr[k] for k in ("every", "train_threads", "audit_threads", "eps",
+                                                  "segmented_equals_continuous", "noise_floor_plain",
+                                                  "noise_floor_witness", "honest_witness", "whole_run", "leaks",
+                                                  "naive_forger", "witness_bytes_per_step", "leak_book")}
+        h(f"`scripts/segment_replay.py` repeats this on {' and '.join(map(str, at))} threads, with leaks of 1, 4 and "
+          "16 sequences at the first, middle and last step of segment 2, each forger publishing the routing the honest "
+          "batch would have made (`reports/segment_replay.json`):\n")
+        h(f"| leak | step | plain replay on {at[0]} thread{'s' if at[0] != 1 else ''} | times the plain floor | "
+          "witnessed replay | times the witnessed floor | near-tie check |\n|---|---|---|---|---|---|---|")
+        for x in lk:
+            pl, wi = x["plain"], x["witness"]
+            h(f"| {x['sequences']} sequence{'s' if x['sequences'] > 1 else ''} ({x['tokens']:,} tokens) | {x['step']} | "
+              f"{pl[f'threads_{at[0]}']:.1e} | {pl['margin_over_floor']:,.1f} | {wi[f'threads_{at[0]}']:.1e} | "
+              f"{wi['margin_over_floor']:,.0f} | {'passes' if wi['witness_ok'] else 'fails'} (gap {wi['max_gap']:.2g}) |")
+        one = [x for x in lk if x["sequences"] == 1]
+        hidden = max(x["witness"]["sequences_hidden_per_segment_at_floor"] for x in one)
+        hw, nv = sr["honest_witness"], sr["naive_forger"]
+        h(f"\nOver {nfp['n']} honest segment replays on other thread counts, the floor is {nfp['max']:.1e} plain "
+          f"(median {nfp['median']:.1e}) and {nfw['max']:.1e} with the witness (median {nfw['median']:.1e}; "
+          f"{hw['flips']} recorded choices disagreed with the auditor's own, the largest gap "
+          f"{hw['max_gap']:.2g}). Replayed whole with nothing to reset it, the honest run ends "
+          + " and ".join(f"{v:.1e} ({k.split('_')[1]} thread{'s' if k.split('_')[1] != '1' else ''})"
+                         for k, v in sr["whole_run"].items())
+          + " of its movement from the recorded weights. Without the witness, a one-sequence leak at the last step "
+          f"of a segment lands only {min(x['plain']['margin_over_floor'] for x in one):,.1f} times the plain floor, "
+          "which a tolerance with any safety margin would let through. With the witness, the weakest one-sequence leak "
+          f"lands {min(x['witness']['margin_over_floor'] for x in one):,.0f} times the floor, and a tolerance at the "
+          + (f"floor would let through less than one leaked token per segment (about {hidden * 128:.2g} of one, scaling "
+             "the weakest leak's distance down to the floor; the distance grows less than linearly with the leak, so "
+             "this overstates what could hide). " if hidden * 128 < 1 else
+             f"floor would let through about {hidden * 128:.2g} leaked tokens per segment (scaling the weakest leak's "
+             "distance down to the floor). " if hidden < 1 else
+             f"floor would let about {hidden:.1f} leaked sequences per segment through. ")
+          + ("A naive forger, who publishes the routing training really made, fails the witness check outright "
+             f"(largest gap {nv['max_gap']:.2f}). " if not nv["witness_ok"] else
+             f"A naive forger, who publishes the routing training really made, passes the witness check (largest gap "
+             f"{nv['max_gap']:.1e}); only the weights give it away. ")
+          + "Thread counts are the mildest hardware difference; GPU kernels and "
+          "reduced precision differ far more, so the floor has to be measured on the hardware that runs the audit.\n")
 
 
 def main() -> None:

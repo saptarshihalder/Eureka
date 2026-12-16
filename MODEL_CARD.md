@@ -51,15 +51,18 @@ What the models can and cannot do, from `runs/demo/REPORT.md` and `reports/`:
 
 - **Judging ideas: no.** In a pre-registered test on 70 ideas written in period vocabulary,
   neither judge built on the 1850 model ranks later-vindicated discoveries above fads, vague
-  statements or trend lists (AUC 0.41 and 0.44; chance is 0.5). The per-book attribution of
-  the gradient judge does point at the right future books (17 of 23 discoveries, p = 0.017).
+  statements or trend lists (AUC 0.41 and 0.44; chance is 0.5). Scoring each idea against its
+  own negation, in a second and weaker pre-registered test, does not help either (AUC 0.51 and
+  0.56). The per-book attribution of the gradient judge does point at the right future books
+  (17 of 23 discoveries, p = 0.017).
 - **Concept links: the graph, not the model.** Predicting which concept pairs first meet in
   1851-1870 from the books up to 1850 reaches AUC 0.81 with graph statistics. The model's
   own similarity between the two words scores 0.59.
 - **Proposing laws: faster, not better.** The microverse proposer solves 23 of 39 Era Labs runs
   (grammar search: 23), in fewer tries. It solves 83% of random laws and 70% of
   historical ones, so its prior shows no sign of hindsight. As the second stage of the hybrid
-  search it lifts the random-law score from 24 to 33 of 48.
+  search it lifts the random-law score from 24 to 33 of 48, and in a pre-registered test on
+  96 fresh random laws from 56 to 74.
 - **Generating text: no.** At this size the samples are not sentences.
 - **Memorisation:** a 5-digit secret repeated 256 times in an era's training text reaches
   2.9 bits of exposure out of 9.0; repeated less often, it stays near chance.
@@ -81,7 +84,9 @@ experiments, not tools for any other task.
   often dangerous.
 - **Dating.** The firewall reduces leaks but cannot prove their absence. The replay audit
   (`hindsight/audit/replay.py`) verifies that a cartridge was trained exactly as its record
-  says, on the data the record names. It verifies the process, not the dates of that data.
+  says, on the data the record names: bit for bit on the same software, and within a measured
+  tolerance elsewhere, segment by segment with the recorded memory-slot choices. It verifies
+  the process, not the dates of that data.
 - **Simulated labs.** The Era Labs data are generated from known laws, with era-accurate
   ranges and noise, and are labelled as simulated.
 

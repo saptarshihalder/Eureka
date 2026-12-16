@@ -1,6 +1,6 @@
 # Hindsight demo report
 
-Generated 2026-12-15 16:22 UTC on CPU. Tiny models on a ~190 MB corpus: every number below is real and reproducible with `python scripts/run_demo.py`, and none of it should be read as what a 0.4B model would do.
+Generated 2026-12-15 21:06 UTC on CPU. Tiny models on a ~190 MB corpus: every number below is real and reproducible with `python scripts/run_demo.py`, and none of it should be read as what a 0.4B model would do.
 
 ## 1. The Archaeology Stack on real books
 
@@ -281,7 +281,7 @@ Law tasks score the fraction of seeds whose selected law extrapolates; unaided s
 
 ## 14. Sealed Oracle (backtest of the mechanism)
 
-11 predictions sealed under Merkle root `169edf3d4cba6914b864890d...`; each revealed with its salt and path and verified against the root; a tampered probability is rejected (yes). Scored against history: Brier 0.200, log2 score -0.85 over 11 resolved claims. For 2027-2030 forecasts, only the root is published; the vault stays private until each resolution date.
+11 predictions sealed under Merkle root `1ec17b7a22fb1a6b7ed4b687...`; each revealed with its salt and path and verified against the root; a tampered probability is rejected (yes). Scored against history: Brier 0.200, log2 score -0.85 over 11 resolved claims. For 2027-2030 forecasts, only the root is published; the vault stays private until each resolution date.
 
 ## 15. Is history easier than chance? (pre-registered prior check)
 
@@ -318,6 +318,8 @@ Verdict (one-sided Fisher exact test that history is solved more often than rand
 **The structured arm fails its own prior check.** It solves 33 of 33 historical laws but 24 of 48 random laws of the same length. Its families (power laws, exponentials, straight lines in transformed coordinates) are the shapes physicists already knew laws take, and random laws with sines, nested powers or shifted arguments fall outside them. So part of its Era Labs score is built into its families: it shows what a physics-shaped prior can do, not discovery from nothing.
 
 The hybrid escalated on 19 of 48 random laws and on 0 of 33 historical runs, and solves 33 random laws (structured alone: 24). That narrows the gap but does not close it (p above). What is left is the problem of induction: some random laws are fitted by a simple family within the noise of the era's data and still fail to extrapolate, and no test on the era's data can see that. The 1% switch level is conventional, but it was fixed after looking at the structured arm's fit p-values on these controls (all historical fits had p > 0.35, most failed random ones p < 1e-4), so treat the hybrid's numbers here as exploratory.
+
+**Pre-registered confirmation on fresh laws.** The hybrid was then tested on 96 new random laws (24 for each historical length, from new seeds), with the settings above and two hypotheses hashed into `configs/prereg_hybrid.json` (record `05c4fd14d8928904...`, written 2026-12-15T19:31:08Z) before any search ran (`scripts/confirm_hybrid.py`). The hybrid solves 74 of 96 and the structured search alone 56: 18 laws gained and 0 lost (exact McNemar p = 4e-06; HC1 holds). HC2 predicted that the gap with history would remain, and it does: 33 of 33 historical runs against 74 of 96 fresh laws (Fisher p = 0.0007). The hybrid still finds the laws we know more often than random laws of the same length, so gate G2 is not met. Not pre-registered: the general search alone solves 78 of the fresh laws, and 8 of the hybrid's 22 failures are laws that a simple family fitted within the noise but that did not extrapolate (the general search solved 5 of those).
 
 ## 16. Prospective Influence: a pre-registered test of the idea judge
 
@@ -377,9 +379,23 @@ Highest and lowest by the primary score:
 
 1 of 5 pre-registered hypotheses passed (H5). On a panel it was not tuned on, the judge does not separate later-vindicated ideas from fads and empty talk better than chance, and neither does the in-context judge of section 6 (AUC 0.44). It does not beat the word-frequency baseline. The vocabulary rule did its job: the blind baseline, perfect on the development panel (AUC 1.00), falls to 0.58 here. So the development panel's apparent successes were largely vocabulary.
 
-Fads score *higher* than discoveries (mean structural z +0.85 against +0.29). The books after 1850 discuss the hollow earth, odic force and the canals of Mars at length, and a reward for helping predict the future's text pays for being talked about, whether the talk is assent or refutation. The Council's durability test was meant to catch this; at this size it does not. The fix this points to is a stance contrast: score an idea against its own negation, which shares its topic words, so that only the claim is left to be rewarded. It needs a model that represents negation, which a 2.4M-parameter one is unlikely to; it is pre-registered for the 0.4B run instead.
+Fads score *higher* than discoveries (mean structural z +0.85 against +0.29). The books after 1850 discuss the hollow earth, odic force and the canals of Mars at length, and a reward for helping predict the future's text pays for being talked about, whether the talk is assent or refutation. The Council's durability test was meant to catch this; at this size it does not. The fix this points to is a stance contrast: score an idea against its own negation, which shares its topic words, so that only the claim is left to be rewarded. It needs a model that represents negation, which a 2.4M-parameter one is unlikely to; it is tested below anyway.
 
 What does work is attribution (H5): for 17 of 23 discoveries the books an idea's gradient points to are the ones that mention its subject (by a footprint pattern the idea's own wording avoids; mean AUC 0.57). The gradient knows *where* the future talks about an idea, not *whether* the future agrees with it.
+
+**Stance contrast (pre-registered; a weaker test).** Each panel idea was paired with a hand-written negation that changes as few words as possible and obeys the same vocabulary rule (`configs/negations_1850.json`; the four trend lists share one template), and the judges scored the difference: the gradient judge the future books against P(g_idea - g_negation), the in-context judge alpha(idea) - alpha(negation). The negations were written after the first test's results were known, on the same panel, so this test is weaker than the first; its five hypotheses were hashed into `configs/prereg_stance_1850.json` (record `279a559be34589bf...`, written 2026-12-15T19:40:30Z) before any negation was scored (`scripts/stance_panel.py`).
+
+| hypothesis | measured | passed |
+|---|---|---|
+| HS1 gradient stance: good ideas above bad | AUC 0.51, p = 0.428 | no |
+| HS2 gradient stance: discoveries above fads | AUC 0.58, p = 0.199 | no |
+| HS3 in-context stance: good ideas above bad | AUC 0.56, p = 0.231 | no |
+| HS4 gradient stance beats the lexical stance | AUC 0.51 vs 0.46, paired bootstrap p = 0.313 | no |
+| HS5 the lexical stance does not separate good from bad (a check on the negations) | AUC 0.46, p = 0.711 | yes |
+
+None of the four hypotheses about the judges passed, and the negations passed their own check (HS5). Discoveries now score above fads on the gradient stance (mean +0.0047 against +0.0029). Cancelling the topic does not rescue the judge at this size: whatever the 2.4M-parameter model keeps of an idea, it keeps little of whether the idea was asserted or denied. The 0.4B plan repeats it on a fresh panel.
+
+A flaw in the design: the trend lists' negation template drops 'above all' as well as adding 'not', so those four contrasts are not minimal, and they score highest of all (mean +0.0106). Without them (exploratory, not pre-registered) the gradient stance separates good from bad with AUC 0.56.
 
 This is the number the 0.4B run has to move; a 2.4M-parameter core over 190 MB of text is the floor, not the ceiling.
 
@@ -398,31 +414,45 @@ Literature-based discovery (Swanson 1986), graded by time slicing (Yetisgen-Yild
 | model similarity | 0.591 | 0.02 | 0.028 |
 | combiner (trained on 1830 -> 1850) | 0.807 | 0.14 | 0.210 |
 
-The frozen combiner ranks future links with AUC 0.81, and its top 1000 are 12 times richer in real future links than chance. The model's own similarity (AUC 0.59) adds nothing the graph does not know: at this size the language model has not learned which ideas belong together, and the counting of Swanson's ABC paths does the work. Top predictions (* = linked by 1870): oxide + muriatic, oxide + chlorine, sulphate + silica, nitrogen + silica, oxide + phenomena, oxide + phosphorus, combination + carbonate, nitric + silica, chlorine + silica, manganese + silica, empirical + speculative, oxide + phosphoric.
+The frozen combiner ranks future links with AUC 0.81, and its top 1000 are 12 times richer in real future links than chance. The model's own similarity (AUC 0.59) adds nothing the graph does not know: at this size the language model has not learned which ideas belong together, and the counting of Swanson's ABC paths does the work. Top predictions (* = linked by 1870): oxide + muriatic, oxide + chlorine, sulphate + silica, nitrogen + silica, oxide + phenomena, oxide + phosphorus, combination + carbonate, nitric + silica, chlorine + silica, empirical + speculative, manganese + silica, oxide + phosphoric.
 
 ## 18. Catching a leak after training: statistics, then replay
 
 Can anyone tell, after training, that a cartridge saw the future? Here the 1850 cartridge's last 120 steps are retrained with some batches replaced by books from 1851-1870 (the same steps, so the same compute), and three tests try to notice. **Random halves** is dataset inference (Maini et al. 2024): split the 56 suspect books in two at random and ask whether the half holding the leaked books got easier. **Replicas** retrains the cartridge from its recorded recipe 8 times with fresh seeds and asks whether the audited cartridge finds the future books easier than every replica does (prediction-interval t-test, df = replicas - 1; *contrast* subtracts held-out past books, so that a seed's shift of every book cancels). Two lessons from the literature are built in: comparing future books with past books measures the drift of language, not memory (Das, Zhang and Tramer 2024; Duan et al. 2024), and one model is one draw of training noise.
 
-| leaked | books x copies | leaked tokens seen | replicas t (future) | p future | p contrast | random halves p | leaked books' rank AUC |
+| leaked | books x copies | leaked tokens trained on | replicas t (future) | p future | p contrast | random halves p | leaked books' rank AUC |
 |---|---|---|---|---|---|---|---|
 | nothing (seed only) | 0 x 1 | 0 | +0.1 | 0.55 | 0.89 | 0.89 | - |
 | nothing (seed only) | 0 x 1 | 0 | -3.8 | 0.0033 | 0.02 | 0.66 | - |
 | nothing (seed only) | 0 x 1 | 0 | -0.3 | 0.38 | 0.035 | 0.48 | - |
 | nothing (seed only) | 0 x 1 | 0 | -1.1 | 0.15 | 0.39 | 0.07 | - |
-| 1851-1870 books | 4 x 1 | 4,500 | -0.8 | 0.21 | 0.76 | 0.69 | 0.55 |
-| 1851-1870 books | 4 x 1 | 3,810 | -4.6 | 0.0012 | 0.0069 | 0.55 | 0.62 |
-| 1851-1870 books | 4 x 8 | 31,908 | -4.9 | 0.00086 | 0.065 | 0.15 | 1.00 |
-| 1851-1870 books | 4 x 8 | 27,498 | -7.7 | 6e-05 | 0.004 | 0.15 | 0.97 |
-| 1851-1870 books | 16 x 1 | 27,643 | -6.6 | 0.00015 | 0.003 | 0.34 | 0.60 |
-| 1851-1870 books | 16 x 1 | 29,861 | -11.3 | 4.8e-06 | 0.00015 | 0.09 | 0.70 |
-| unseen books of 1807-1830 | 4 x 8 | 63,837 | -1.6 | 0.08 | 0.064 | 0.95 | - |
-| unseen books of 1807-1830 | 4 x 8 | 63,837 | -4.2 | 0.0021 | 0.0071 | 0.30 | - |
+| 1851-1870 books | 4 x 1 | 6,144 | -0.8 | 0.21 | 0.76 | 0.69 | 0.55 |
+| 1851-1870 books | 4 x 1 | 6,144 | -4.6 | 0.0012 | 0.0069 | 0.55 | 0.62 |
+| 1851-1870 books | 4 x 8 | 38,912 | -4.9 | 0.00086 | 0.065 | 0.15 | 1.00 |
+| 1851-1870 books | 4 x 8 | 30,720 | -7.7 | 6e-05 | 0.004 | 0.15 | 0.97 |
+| 1851-1870 books | 16 x 1 | 30,720 | -6.6 | 0.00015 | 0.003 | 0.34 | 0.60 |
+| 1851-1870 books | 16 x 1 | 32,768 | -11.3 | 4.8e-06 | 0.00015 | 0.09 | 0.70 |
+| unseen books of 1807-1830 | 4 x 8 | 63,488 | -1.6 | 0.08 | 0.064 | 0.95 | - |
+| unseen books of 1807-1830 | 4 x 8 | 67,584 | -4.2 | 0.0021 | 0.0071 | 0.30 | - |
 
-**What the statistics can and cannot do.** Large leaks stand out: the smallest leak caught was 3,810 tokens. Leaks of 4,500 tokens were missed. The random-halves test caught 0 of 6. But on 12 audits of clean cartridges (4 fresh seeds and each replica against the others) the *future* test raised 1 false alarm and the *contrast* test 2, where 5% of 12 is 0.6. The most extreme clean seed came out 3.8 replica standard deviations from the replicas: training noise has heavier tails than a t-test assumes (plausibly, some seeds' random batches hold more late text). The exact rank test against the replicas is valid whatever the tails, but with 8 replicas its smallest possible p is 0.11. And the placebo, books from 1807-1830 that the cartridge had not seen either, is flagged too (future p = 0.08, 0.0021; contrast p = 0.064, 0.0071): any extra text from near the cutoff makes the next decades easier, so a loss test can say 'trained on something extra' but not 'trained on the future'.
+**What the statistics can and cannot do.** Large leaks stand out: every leak of 30,720 tokens or more was caught. The 2 smaller leaks, 6,144 tokens each: 1 caught and 1 missed (p = 0.0012, 0.21). The random-halves test caught 0 of 6. But on 12 audits of clean cartridges (4 fresh seeds and each replica against the others) the *future* test raised 1 false alarm and the *contrast* test 2, where 5% of 12 is 0.6. The most extreme clean seed came out 3.8 replica standard deviations from the replicas: training noise has heavier tails than a t-test assumes (plausibly, some seeds' random batches hold more late text). The exact rank test against the replicas is valid whatever the tails, but with 8 replicas its smallest possible p is 0.11. And the placebo, books from 1807-1830 that the cartridge had not seen either, is flagged too (future p = 0.08, 0.0021; contrast p = 0.064, 0.0071): any extra text from near the cutoff makes the next decades easier, so a loss test can say 'trained on something extra' but not 'trained on the future'.
 
-**Replay.** So the firewall checks the process instead of the model (the idea behind Proof-of-Learning, Jia et al. 2021). `hindsight.audit.replay` records each training run's recipe (every setting, the seed included), the SHA-256 of the token stream, whose books the Archaeology Stack dated, and the SHA-256 of the weights it produced. An auditor with the public-domain books reruns the recipe. On the same software and thread count CPU training is bit-exact, so the honest cartridge's replay reproduces its weight hash exactly (passed; largest weight difference 0). Then a cartridge trained with one short 1851-1870 book (19,290 characters; about 113 of its tokens seen in training) ships with the honest recipe and its own weights hash: the replay catches it (largest weight difference 0.62), while the replica test gives it p = 0.32. Across different hardware, floating point is not bit-exact; for the 0.4B run the record keeps a weights hash every few hundred steps, so that any segment can be replayed and compared with a tolerance. A time lock that can be checked is the claim Hindsight needs, and replay is how it is checked.
+**Replay.** So the firewall checks the process instead of the model (the idea behind Proof-of-Learning, Jia et al. 2021). `hindsight.audit.replay` records each training run's recipe (every setting, the seed included), the SHA-256 of the token stream, whose books the Archaeology Stack dated, the SHA-256 of the weights it produced, and a hashed checkpoint every 30 steps (weights, optimizer state, both random generators). An auditor with the public-domain books reruns the recipe. On the same software and thread count CPU training is bit-exact, so the honest cartridge's replay reproduces its weight hash (passed; largest weight difference 0). Now a leak of a single sequence: at step 45, one of the 16 sequences in the batch is 128 tokens of a book from 1859, and every other token and random draw is the same: 128 tokens out of 245,760. Its record names the honest recipe and data. The replay catches it (largest weight difference 0.2), and replaying segment by segment finds where: every other segment replays exactly and segment 2 (steps 30-60) lands 5.7e-02 of its own movement away from its recorded end. The replica test gives this cartridge p = 0.29.
+
+**Across hardware.** A different thread count changes the order of floating-point sums, as different hardware would. Replayed on one thread instead of 4, the honest segments land 6.1e-07, 1.9e-05, 2.3e-03, 6.9e-07 of their movement from their checkpoints, and the one-sequence leak's segment 5.7e-02, 24 times the worst honest segment. The worst honest segment is the Time Cartridge's doing (the witness below removes it): each token reads its top 16 memory slots, and a rounding difference can flip a near-tie, so a slot gets a gradient the recorded run gave another. So the trainer also records every slot choice (a routing witness, 128 KB per step here, hashed into the record), and the auditor replays with the recorded choices after checking each one against its own arithmetic: a recorded slot must score within 1e-4 of the auditor's own k-th best, so a trainer cannot route as it pleases. This applies the rounding logs of Srivastava, Arora and Boneh (2024) to routing; Megatron Core's router replay enforces recorded mixture-of-experts routing in the same way, without the check. With the witness, the honest segments land 6.1e-07, 5.6e-07, 5.8e-07, 6.9e-07 (largest recorded-choice gap 0; 2 near-ties flipped), and the leaked segment 4.7e-02, 68,348 times the floor. Its forger published the routing the honest batch would have made at the leaked step; the choices recorded after it, made by the leaked weights, fail the near-tie check as well (largest gap 0.11). A tolerance is still a gap a forger can use (Fang et al. 2023), so it is part of the record and is set from the floor measured on the auditor's hardware.
+
+`scripts/segment_replay.py` repeats this on 1 and 2 threads, with leaks of 1, 4 and 16 sequences at the first, middle and last step of segment 2, each forger publishing the routing the honest batch would have made (`reports/segment_replay.json`):
+
+| leak | step | plain replay on 1 thread | times the plain floor | witnessed replay | times the witnessed floor | near-tie check |
+|---|---|---|---|---|---|---|
+| 1 sequence (128 tokens) | 45 | 5.7e-02 | 24.1 | 4.7e-02 | 68,348 | fails (gap 0.11) |
+| 4 sequences (512 tokens) | 45 | 1.5e-01 | 63.2 | 1.4e-01 | 201,327 | fails (gap 0.55) |
+| 16 sequences (2,048 tokens) | 45 | 2.5e-01 | 107.0 | 2.4e-01 | 350,484 | fails (gap 0.54) |
+| 1 sequence (128 tokens) | 30 | 1.2e-01 | 52.3 | 7.8e-02 | 113,586 | fails (gap 0.14) |
+| 1 sequence (128 tokens) | 59 | 5.8e-03 | 2.5 | 5.8e-03 | 8,354 | passes (gap 0) |
+
+Over 8 honest segment replays on other thread counts, the floor is 2.3e-03 plain (median 1.9e-05) and 6.9e-07 with the witness (median 5.7e-07; 5 recorded choices disagreed with the auditor's own, the largest gap 0). Replayed whole with nothing to reset it, the honest run ends 6.6e-07 (1 thread) and 6.8e-03 (2 threads) of its movement from the recorded weights. Without the witness, a one-sequence leak at the last step of a segment lands only 2.5 times the plain floor, which a tolerance with any safety margin would let through. With the witness, the weakest one-sequence leak lands 8,354 times the floor, and a tolerance at the floor would let through less than one leaked token per segment (about 0.015 of one, scaling the weakest leak's distance down to the floor; the distance grows less than linearly with the leak, so this overstates what could hide). A naive forger, who publishes the routing training really made, fails the witness check outright (largest gap 24.45). Thread counts are the mildest hardware difference; GPU kernels and reduced precision differ far more, so the floor has to be measured on the hardware that runs the audit.
 
 
 ---
-Total runtime 1861 s. Section timings: firewall 0.0s, tokenizer 0.0s, clock 0.2s, surprise_matrix 6.7s, delta_maps 2.3s, foresight_panel 216.5s, counterfactual_ablation 37.8s, leak_audit 21.7s, prequential_rl 23.7s, era_labs 454.5s, existence 0.0s, graveyard 12.6s, arena 0.0s, sealed_oracle 0.0s, microverse_controls 675.7s, prospective_influence 0.0s, swanson 49.1s, replay_audit 359.4s
+Total runtime 1623 s. Section timings: firewall 0.0s, tokenizer 0.0s, clock 0.1s, surprise_matrix 5.2s, delta_maps 1.7s, foresight_panel 142.5s, counterfactual_ablation 27.9s, leak_audit 17.4s, prequential_rl 17.9s, era_labs 421.1s, existence 0.0s, graveyard 11.2s, arena 0.0s, sealed_oracle 0.0s, microverse_controls 596.6s, prospective_influence 0.0s, swanson 34.6s, replay_audit 346.3s

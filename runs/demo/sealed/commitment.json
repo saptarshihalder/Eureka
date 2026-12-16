@@ -1,6 +1,6 @@
 {
-  "root": "169edf3d4cba6914b864890d9f7d81249bd275cfb6052ff2f51ba0575eb7baff",
+  "root": "1ec17b7a22fb1a6b7ed4b6872d4e33d38baa595d4ed89879cc384002be55d289",
   "count": 11,
-  "created_utc": "2026-12-15T16:34:58Z",
+  "created_utc": "2026-12-15T21:17:32Z",
   "scheme": "sha256-merkle-v1 (leaf=H(0x00|salt|json), node=H(0x01|l|r))"
 }

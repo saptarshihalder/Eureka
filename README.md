@@ -37,7 +37,10 @@ first:
 pip install -e .                 # or: pip install -r requirements.txt
 python scripts/fetch_corpus.py --out data/raw/pg19_demo.jsonl          # ~190 MB of PG-19 books
 python scripts/run_firewall.py data/raw/pg19_demo.jsonl data/clean/pg19_demo_dated.jsonl
-python scripts/run_demo.py                                             # ~22 min on 4 CPU cores
+python scripts/confirm_hybrid.py run        # optional, ~25 min: pre-registered test of the hybrid law search
+python scripts/stance_panel.py run          # optional, ~30 min: pre-registered stance-contrast test of the judges
+python scripts/segment_replay.py            # optional, ~6 min: replay noise floor across thread counts, and leaks
+python scripts/run_demo.py                                             # ~27 min on 4 CPU cores
 python scripts/compare_panels.py                                       # reward stability against the first run
 python scripts/build_page.py                                           # one-page explainer: runs/demo/hindsight.html
 pytest -q tests
@@ -110,14 +113,21 @@ is missing, and the numbers from our run are in `runs/demo/REPORT.md`.
   the answers. Ours solved every historical law and half of the random laws of the same
   length. So it keeps its simple families only while they fit the era's own data within the
   noise, and hands the rest of its budget to a general search when they don't. Random-law
-  solves go from 24 to 33 of 48; history stays at 39 of 39.
+  solves go from 24 to 33 of 48; history stays at 39 of 39. Pre-registered on 96 fresh random
+  laws: 74 solved against 56 (p = 4e-6). History is still easier (33 of 33, p = 7e-4), so the
+  search still knows some answers in advance.
 - **Swanson engine**: from the concept graph of the books up to 1850, predict which concept
   pairs will first meet by 1870. AUC 0.81 over 639,118 pairs, with weights frozen on the
   1830-1850 slice.
-- **Replay audit**: a time lock you can check. Each training run records its recipe and the
-  hashes of its dated data and of its weights. A rerun is bit-exact on CPU, so a cartridge
-  that secretly saw one short book from 1851-1870 fails the audit; the loss-based statistical tests
-  miss leaks of thousands of tokens.
+- **Replay audit with a routing witness**: a time lock you can check. Each training run
+  records its recipe, the hashes of its dated data and of its weights, a hashed checkpoint
+  every few steps, and every memory-slot choice. A rerun is bit-exact on CPU, so a cartridge
+  whose training differed in one 128-token sequence out of 245,760 fails the audit, and the
+  segment that holds it is found. Across thread counts a plain replay is noisy, because a
+  memory near-tie can flip, and a leak at the end of a segment lands only 2.5 times the honest
+  floor. Replaying with the recorded slot choices, each checked by the auditor, lowers the
+  floor 3,400-fold, and every one-sequence leak lands at least 8,000 times above it. The
+  loss-based statistical tests miss leaks of thousands of tokens.
 
 ## Caveats
 
@@ -130,7 +140,11 @@ The judge failed its pre-registered test. On 70 period-worded items, neither Pro
 Influence (AUC 0.41) nor the in-context reward (0.44) put discoveries above fads, vague
 statements and trend lists, and fads scored well above discoveries: the books after 1850
 talk about the hollow earth a lot. Only the per-book attribution passed (17 of 23 discoveries, p = 0.017).
-Section 4 of the blueprint has the table and the fix this points to, a stance contrast.
+The fix this points to, a stance contrast that scores each idea against its own negation so
+that the topic cancels, failed its own pre-registered test too (AUC 0.51 good against bad,
+0.58 discoveries against fads; neither significant). The inversion is gone, but nothing
+significant replaced it. That test is weaker than the first, because its negations were
+written after the first results were known. Section 4 of the blueprint has both tables.
 
 Other things did not work either. The reward's ranking of the same 15 ideas changed between two runs
 (rank correlation 0.60 raw, 0.64 with the Word-Salad control). Erase-X raised Darwin's score

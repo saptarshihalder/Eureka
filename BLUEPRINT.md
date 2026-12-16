@@ -37,11 +37,12 @@ Status markers: **built** = implemented and exercised by `scripts/run_demo.py` o
 | 10 | A law head trained on human science has read the answers | Any proposer trained on textbooks knows Planck's law | **Microverse Gym**: the law proposer is trained only on 120,000 invented universes, under a prior hashed before any evaluation | built |
 | 11 | The test ideas gave away their answers | Written in modern words, the discoveries used vocabulary that only became common later: a word count with no model separated the 15 development ideas perfectly | **Period-vocabulary rule** (every word of four or more letters occurs at least 3 times in books up to the cutoff), a required **blind lexical baseline**, and a **pre-registered** panel, hashed and committed before scoring | built, measured |
 | 12 | The in-context reward is unstable | Its ranking of the same ideas changed between runs (rank correlation 0.60) | **Prospective Influence**: the alignment of the idea's gradient with the future books' gradients, with everything knowable at the cutoff projected out | built; failed its pre-registered test at 2.4M (section 4) |
-| 13 | Being talked about is not being right | On the confirmation panel, fads score above discoveries: the books after 1850 discuss the hollow earth at length | **Stance contrast**: score an idea against its own negation, which shares its topic | designed; the first hypothesis of the 0.4B run |
-| 14 | Loss probes cannot show a model never saw the future | Leaks of thousands of tokens pass, clean seeds raise false alarms, and unseen 1820s books look like leaks | **Replay audit**: the training record hashes the recipe, the dated data and the weights; anyone can rerun it bit for bit | built, measured |
+| 13 | Being talked about is not being right | On the confirmation panel, fads score above discoveries: the books after 1850 discuss the hollow earth at length | **Stance contrast**: score an idea against its own negation, which shares its topic | built; failed its pre-registered test at 2.4M; repeated at 0.4B on a fresh panel |
+| 14 | Loss probes cannot show a model never saw the future | Leaks of thousands of tokens pass, clean seeds raise false alarms, and unseen 1820s books look like leaks | **Replay audit**: the training record hashes the recipe, the dated data, the weights and a checkpoint every few steps; anyone can rerun it bit for bit, or segment by segment | built, measured |
 | 15 | Law search fails when the right law is a repair of the wrong one | Neither grammar search nor the proposer found Planck's law | **Structured search and paradigm repair**: straight lines in transformed coordinates, power and exponential families, and the edits physicists made to the incumbent law, such as exp(-u) to 1/(exp(u) - 1) | built, measured |
 | 16 | Only ideas were graded, not connections | "Which ideas will meet?" is half of foresight | **Swanson engine**: time-sliced link prediction on the books' concept graph | built, measured |
-| 17 | A search prior built from hindsight | The structured search solves 33 of 33 historical runs but 24 of 48 random laws of the same length | **Hybrid search**: leave the simple families when a chi-square test on the era's own data rejects them | built, measured; narrows the gap, does not close it |
+| 17 | A search prior built from hindsight | The structured search solves 33 of 33 historical runs but 24 of 48 random laws of the same length | **Hybrid search**: leave the simple families when a chi-square test on the era's own data rejects them | built; confirmed on fresh laws (pre-registered); narrows the gap, does not close it |
+| 18 | Rounding noise hides small leaks across hardware | Replayed on another thread count, a memory near-tie flips, and an honest segment lands within a factor of 2.5 of a one-sequence leak | **Routing witness**: the trainer records every memory-slot choice; the auditor checks that each was a near-tie under its own arithmetic and replays with them | built, measured |
 
 ---
 
@@ -137,13 +138,48 @@ flag unseen books from the 1820s as if they came from after 1850 (section 9). So
 layer of the firewall checks the process instead, as Proof-of-Learning (Jia et al. 2021)
 does. Every training run writes a `TrainingRecord` (`hindsight/audit/replay.py`): the
 recipe with every setting and the seed, the SHA-256 of each token stream (whose books the
-Archaeology Stack dated), the SHA-256 of the starting weights and of the weights produced.
-An auditor with the public-domain books reruns the recipe. On the same software and thread
-count, CPU training is bit-exact. The honest cartridge's replay reproduces its weight hash.
-A cartridge that saw one short 1851-1870 book, about 113 leaked tokens among the 245,760
-it trained on, fails: every weight moves. Across GPUs, floating point is not bit-exact, so the 0.4B run
-records a weight hash every 500 steps; an auditor replays random segments and compares
-within a tolerance.
+Archaeology Stack dated), the SHA-256 of the starting weights and of the weights produced,
+and a hashed checkpoint every few steps (weights, optimizer moments and both random
+generators). An auditor with the public-domain books reruns the recipe. On the same
+software and thread count, CPU training is bit-exact, and the honest cartridge's replay
+reproduces its weight hash. A leak of a single sequence fails it: one of the 16 sequences in
+one batch replaced by 128 tokens of a book from 1851-1870, every other token and random draw
+unchanged, 128 tokens among 245,760. Replaying segment by segment points to the segment
+that holds it. The loss-based replica test cannot see it (demo, section 18).
+
+Across hardware, floating point is not bit-exact, so the auditor needs a tolerance. A
+different thread count stands in for different hardware here (`scripts/segment_replay.py`,
+`reports/segment_replay.json`). Replayed on one or two threads instead of four, five of
+eight honest segment replays land within 2e-5 of their own movement from their checkpoints,
+but one segment lands 2.35e-3 away on both. The Time Cartridge does this: each token reads
+its top 16 memory slots, and a rounding difference can flip a near-tie, so a slot gets a
+gradient the recorded run gave another. A one-sequence leak at the last step of a segment
+then lands only 2.5 times the worst honest segment, too close for a tolerance with any
+safety margin.
+
+**Routing witness (built).** The trainer also records every slot choice, 128 KB per step
+here, hashed into the record. The auditor replays with the recorded choices after checking
+each one against its own arithmetic: a recorded slot must score within 1e-4 of the
+auditor's own k-th best, so a trainer cannot route as it pleases. This applies the rounding
+logs of Srivastava, Arora and Boneh (2024), which make training replicable across GPUs by
+publishing the rounding decisions that hardware noise could flip, to routing. Megatron Core's
+router replay enforces recorded mixture-of-experts routing in the same way, for
+reproducibility, without the check. With the witness, all 8 honest segment replays land
+within 6.9e-7, a floor 3,400 times lower. Five near-ties flipped, all with a gap of 0. Each
+forger published the routing the honest batch would have made at its leaked step. Every
+one-sequence leak, at the first, middle or last step of its segment, then lands 8,000 to
+114,000 times above the floor. Where the leak was not at a segment's last step, the routing
+recorded after it, made by the leaked weights, also fails the near-tie check. A forger who
+publishes the routing training really made fails it outright (gap 24). A tolerance is still
+a gap a forger can use (Fang et al. 2023 show how tolerances let forged proofs pass), so it is
+part of the record and is set from the floor measured on the auditor's hardware.
+
+At 0.4B the witness would be about 512 bytes per token (two memory layers, 4 heads, 32
+slots). Two things make it affordable. The trainer can commit only each segment's hash and
+regenerate a requested segment on its own bit-exact hardware. And only near-ties need
+recording: in a batch of 2,048 tokens here, 1.1% of token-heads have a gap below 1e-3
+between their 16th and 17th candidates. Thread counts are the mildest hardware difference, and GPU kernels and reduced
+precision differ more, so G0 asks for the floor to be measured on the auditor's hardware.
 
 ---
 
@@ -222,7 +258,7 @@ fell from 1.00 on the development panel to 0.58. At 2.4M parameters, no judge he
 discovery from a fad. The gradient knows *where* the future discusses an idea (H5), but not
 *whether* the future agrees with it.
 
-### Talked about is not right: the stance contrast (designed)
+### Talked about is not right: the stance contrast (built, tested)
 
 Fads score above discoveries on the confirmation panel (mean structural z +0.85 against
 +0.29). The books after 1850 discuss the hollow earth, odic force and the canals of Mars at
@@ -235,9 +271,32 @@ stance(x) = struct(x) - struct(not x)
 ```
 
 The topic cancels; only the claim is left to reward. If the future refuted an idea, its
-negation should predict the future at least as well as the idea does. This needs a model that represents negation, which
-a 2.4M-parameter model is unlikely to do. It is the first hypothesis of the 0.4B
-confirmation.
+negation should predict the future at least as well as the idea does. For the gradient judge
+the contrast is the claim vector P(g_x - g_not x), scored against the future books after the
+same whitening and projection (`ProspectiveInfluence.contrast`).
+
+**Tested at 2.4M (pre-registered, and weaker than the first test).** Each of the 66 panel
+ideas got a hand-written negation that changes as few words as possible and obeys the
+vocabulary rule (`configs/negations_1850.json`); the four trend lists share one template.
+The negations were written after the first test's results were known, on the same panel.
+Five hypotheses were hashed into `configs/prereg_stance_1850.json` before any negation was
+scored (`scripts/stance_panel.py`, `reports/stance_1850.json`):
+
+| Pre-registered hypothesis | Measured | Result |
+|---|---|---|
+| HS1 gradient stance: good ideas above bad | AUC 0.51, p = 0.43 | failed |
+| HS2 gradient stance: discoveries above fads | AUC 0.58, p = 0.20 | failed |
+| HS3 in-context stance: good ideas above bad | AUC 0.56, p = 0.23 | failed |
+| HS4 gradient stance beats the lexical stance | 0.51 against 0.46, p = 0.31 | failed |
+| HS5 the lexical stance does not separate good from bad (a check on the negations) | AUC 0.46, p = 0.71 | passed |
+
+The negations are clean, and the inversion is gone: discoveries now edge out fads (mean
++0.0047 against +0.0029). But nothing significant replaced it. One flaw: the trend template
+drops "above all" as well as adding "not", so those four contrasts are not minimal, and they
+score highest of all. Without them (exploratory) the AUC is 0.56. A 2.4M-parameter model keeps
+little of whether an idea was asserted or denied. The 0.4B run repeats the test on a fresh
+panel, with each negation written before anything is scored and differing from its idea by
+one word.
 
 **Prequential protocol.** RL rewards may only come from windows that end at or before the
 evaluation cutoff. The Reasoner absorbs each judge's taint, so an evaluation on a rewarded
@@ -312,6 +371,17 @@ extrapolate, and no test on that data can see it. That is the problem of inducti
 honest answer is to report the prior check next to every score. The 1% level is conventional,
 but it was fixed after looking at the structured fits' p-values on these controls, so treat
 the hybrid's control numbers as exploratory.
+
+**Pre-registered confirmation.** So the hybrid was tested again on 96 fresh random laws (24
+for each historical length, from new seeds). The laws, the settings and two hypotheses were
+hashed and committed before any search ran (`scripts/confirm_hybrid.py`,
+`configs/prereg_hybrid.json`). The hybrid solves 74 of the 96 and the structured search
+alone 56: 18 laws gained and none lost (exact McNemar p = 4e-6). The gap with history
+remains, as the second hypothesis predicted: 33 of 33 historical runs against 74 of 96
+fresh laws (Fisher p = 7e-4). Not pre-registered: the microverse search alone solves 78 of
+the 96, and 8 of the hybrid's 22 failures are laws that a simple family fitted within the
+noise and that did not extrapolate. A better switch would ask whether the law extrapolates,
+which the era's data cannot answer; gate G2 stays open.
 
 **Microverse Gym**: a set encoder plus a grammar-constrained decoder, trained on 120,000
 random universes. Each universe is a random law of length 2 to 13, with random constants,
@@ -402,7 +472,7 @@ At 40% MFU on H100 (about 400 TFLOP/s effective) that is about 45 GPU-hours. v1'
 
 | Gate | Pass condition |
 |---|---|
-| G0: firewall | A hand-audited sample of 200 accepted books has fewer than 1% leaks; secret-sharer exposure rises with repeats; no cartridge beats chance on contingency canaries after its cutoff, while it does beat chance before; every cartridge's training record replays, segment by segment on another machine, to its weight hashes within tolerance |
+| G0: firewall | A hand-audited sample of 200 accepted books has fewer than 1% leaks; secret-sharer exposure rises with repeats; no cartridge beats chance on contingency canaries after its cutoff, while it does beat chance before; every cartridge's training record replays, segment by segment with its routing witness on another machine, to its checkpoints within the tolerance measured on that machine |
 | G1: reward | Over 200 historical ideas per base year, written in period vocabulary and pre-registered: discoveries beat fads and the trend follower on the stance-contrast reward at p < 0.01; the reward beats the blind lexical baseline; split-half stability is at least 0.9; and Erase-X lowers X's score for most discoveries whose score is significant (z ≥ 3) |
 | G1b: links | The core's concept similarity adds at least 0.02 AUC to the Swanson engine's graph combiner on the 1850 and 1870 slices |
 | G2: labs | The proposer beats grammar search on samples-to-discovery, and history is not easier than complexity-matched random laws |
@@ -412,7 +482,7 @@ At 40% MFU on H100 (about 400 TFLOP/s effective) that is about 45 GPU-hours. v1'
 
 ## 9. What the CPU demo showed
 
-Every number here comes from one run of `scripts/run_demo.py`: 31 minutes on 4 CPU cores,
+Every number here comes from one run of `scripts/run_demo.py`: 27 minutes on 4 CPU cores,
 with every figure in `runs/demo/REPORT.md`. These are 2.4M-parameter models trained on
 190 MB of books. They test the machinery. They say nothing about what a 0.4B model would do.
 
@@ -431,11 +501,11 @@ with every figure in `runs/demo/REPORT.md`. These are 2.4M-parameter models trai
 | Sealed Oracle | 11 predictions committed to a Merkle root, revealed with proofs and scored (Brier 0.20). A tampered record is rejected |
 | Complexity-matched controls | For grammar search (70% of historical runs, 62% of random laws of the same length) and the proposer (70%, 83%), history is not easier |
 | Structured search | 39 of 39 lab runs with paradigm repair (grammar search and the proposer: 23 each), and 61 of 65 over five fresh noise draws. It fails the prior check (below) |
-| Hybrid search | 39 of 39 lab runs and 60 of 65 noise draws; on random laws 33 of 48, against 24 for the structured search alone |
+| Hybrid search | 39 of 39 lab runs and 60 of 65 noise draws; on random laws 33 of 48, against 24 for the structured search alone. Pre-registered on 96 fresh laws: 74 against 56 (p = 4e-6), and history is still easier (33 of 33, p = 7e-4) |
 | Paradigm repair | From its own Wien-like 1899 law to Planck's in 3 hypotheses, without being given the form |
 | Vocabulary rule | The blind word-count baseline falls from AUC 1.00 on the development panel to 0.58 on the period-worded panel |
 | Swanson engine | AUC 0.81 over 639,118 unlinked concept pairs; the top 1000 hold 12 times the base rate of real 1851-1870 links |
-| Replay audit | Bit-exact on CPU; catches a cartridge that saw one short book from 1851-1870 (about 113 leaked tokens), which the statistical audit passes |
+| Replay audit | Bit-exact on CPU; catches one swapped 128-token sequence among 245,760 and finds its segment, while the replica test gives that cartridge p = 0.29. Across thread counts, with the routing witness, every one-sequence leak lands at least 8,000 times above the honest floor (without it, 2.5 times) |
 | Attribution (H5) | For 17 of 23 discoveries, the idea's gradient points at the future books that mention its subject (p = 0.017) |
 
 Memorise, then forget. A 5-digit secret is planted in a copy of the 1870 cartridge, raising
@@ -481,14 +551,21 @@ removed:
    exploratory look at durability (the change in z from the first to the third window), not
    pre-registered, does no better (AUC 0.45).
 8. **Statistical leak audits are not enough.** Calibrated against eight cartridges
-   retrained with fresh seeds, a loss test catches leaks of tens of thousands of tokens but
-   misses some of a few thousand, raises false alarms on clean seeds (training noise has
-   heavy tails), and flags unseen books from 1807-1830 as if they came from 1851-1870. The
-   random-halves test of dataset inference catches none of the leaks at this size.
+   retrained with fresh seeds, a loss test catches every leak of 30,720 tokens or more, but
+   of two leaks of 6,144 tokens it catches one and misses the other. It raises false alarms
+   on clean seeds (training noise has heavy tails), and flags unseen books from 1807-1830 as
+   if they came from 1851-1870. The random-halves test of dataset inference catches none of
+   the leaks at this size.
 9. **The structured search fails its own prior check** (section 5): 33 of 33 historical runs
    against 24 of 48 random laws of the same length (p = 1e-7). Its families encode
    what physicists already knew. The hybrid search raises the random-law score to 33 and
-   narrows the gap (p = 1e-4) without closing it, so gate G2 is not yet met.
+   narrows the gap (p = 1e-4) without closing it, so gate G2 is not yet met. A
+   pre-registered confirmation on 96 fresh laws agrees: the hybrid solves 74 of them,
+   against 33 of 33 historical runs (p = 7e-4).
+10. **The stance contrast did not rescue the judge** (section 4). In its pre-registered test
+    the four hypotheses about the judges failed (best AUC 0.58, p = 0.20) and the check on
+    the negations passed. Fads no longer beat discoveries, but nothing significant replaced
+    the inversion.
 
 ### What building it taught us
 
@@ -512,20 +589,43 @@ Each of these is now a fix in the code:
    perfectly, because the discoveries were written in words that became common later. Fix:
    the vocabulary rule and pre-registration (section 4).
 9. **A reward for predicting the future's text pays fads.** Later books discuss refuted ideas
-   at length. Fix (designed): the stance contrast (section 4).
+   at length. Fix (tested; not enough at 2.4M): the stance contrast (section 4).
 10. **Loss tests cannot tell 'trained on something extra' from 'trained on the future',**
     and one model is one draw of training noise. Fix: the replay audit (section 3).
 11. **A strong law search can be strong because it knows the answers.** The structured
     families solve history and fail on random laws. Fix: report the complexity-matched
     prior check next to every lab score, and escalate to a general search when the era's
     own data reject the simple families (the hybrid search, section 5).
+12. **Our first replay demonstration did not test what it claimed.** It reported that replay
+    caught a cartridge that saw "about 113 leaked tokens" of one short book. That was the
+    expected count. The run drew no leaked batch at all: the replay failed only because
+    mixing in a second stream changes the random draws, so every batch differed. The token
+    counts in the statistical trials were expectations too: the two smallest leaks, reported
+    as 4,500 and 3,810 tokens, each drew 6,144. Fix: `leak_finetune` counts the
+    batches actually drawn, and the replay is tested with a single swapped sequence and
+    every random draw unchanged (section 3).
+13. **A replay quietly rewrote its own evidence.** PyTorch's optimizer keeps the tensors it
+    is given when it loads a state, so replaying a segment changed the stored checkpoint's
+    moments, and a second audit disagreed with the first by 100%. Fix: load a copy, check
+    every checkpoint's hash before and after each replay, and test by auditing twice.
+14. **Sparse memory turns rounding noise into jumps.** Replayed on other thread counts,
+    five of eight honest segments landed within 2e-5 of their checkpoints, and one segment
+    landed 2.35e-3 away on both: a near-tie among memory slots had flipped. Fix: the routing
+    witness (section 3), under which every honest segment lands within 6.9e-7.
+15. **Python's string hashing changed a result.** Two runs of the demo agreed to the last
+    digit everywhere except the Swanson engine, where ties between concepts were broken in
+    the order of a set of strings, which Python shuffles in every new process: two pairs in
+    the top list swapped places and one AUC moved in the sixth decimal. Fix: break ties by
+    the word, and test the selection under three hash seeds.
 
 ### What this changes for the 0.4B run
 
 - Build the 200-idea panel per base year before training anything, in period vocabulary,
   and pre-register it. It is the cheapest part, and G1 needs it.
-- Write each idea's negation with it, for the stance contrast.
-- Record every training run for replay.
+- Write each idea's negation with it, before anything is scored, differing by one word (our
+  trend template changed two).
+- Record every training run for replay, with checkpoints and the routing witness, and measure
+  the replay floor on the auditor's hardware before setting the tolerance.
 - Report every reward with its split-half stability, and don't trust a ranking whose
   stability is below 0.9.
 - Use the implant probe as a diagnostic, never as a reward.
@@ -543,12 +643,12 @@ Each of these is now a fix in the code:
 | `hindsight/model/chronoformer.py` | Core, Time Cartridge, Reasoner LoRA, Provenance Ledger |
 | `hindsight/train/` | Rolling clock (`pretrain.py`), prequential GRPO (`rl.py`) |
 | `hindsight/reward/` | Delta Maps, Foresight Alpha v2 with Council, Word-Salad, Implant, Erase-X; Prospective Influence (`influence.py`); the vocabulary rule and pre-registration (`panel.py`) |
-| `hindsight/audit/` | Contingency canaries, exposure, memorise-then-forget; leak power and replica tests (`leak_power.py`); replay audit (`replay.py`) |
+| `hindsight/audit/` | Contingency canaries, exposure, memorise-then-forget; leak power and replica tests (`leak_power.py`); replay audit, segment replay and the routing witness (`replay.py`) |
 | `hindsight/labs/` | Law DSL and MDL, 14 era worlds, Microverse, neural proposer, search; structured search, paradigm repair and the hybrid search (`structured.py`) |
 | `hindsight/links/` | The Swanson engine |
 | `hindsight/cli.py` | The `hindsight` command: `judge`, `links`, `lab`, `demo`, `confirm`, `page` |
 | `hindsight/arena/`, `hindsight/oracle/` | Einstein Arena, Sealed Oracle |
-| `scripts/` | `fetch_corpus.py`, `run_firewall.py`, `train_clock.py`, `train_proposer.py`, `run_demo.py`, `compare_panels.py` (reward stability between runs), `build_page.py` (the one-page explainer), `pi_select.py` (choosing the judge's settings), `confirm_panel.py` (the pre-registered test) |
+| `scripts/` | `fetch_corpus.py`, `run_firewall.py`, `train_clock.py`, `train_proposer.py`, `run_demo.py`, `compare_panels.py` (reward stability between runs), `build_page.py` (the one-page explainer), `pi_select.py` (choosing the judge's settings), `confirm_panel.py` (the pre-registered test), `stance_panel.py` (the pre-registered stance test), `confirm_hybrid.py` (the pre-registered test of the hybrid search), `segment_replay.py` (the replay floor and the routing witness) |
 | `configs/` | The 0.4B config, the confirmation panel and its pre-registration |
 | `reports/` | The judge's selection runs and the confirmation's results |
 | `runs/` | `clock/` and `proposer/` (trained models), `demo/` (report, results, page), `first_run/` (the first reward panel), `clock_lowlr/` (cartridges before the memory-value fix, used by the ablation), `logs/`, `debug/` |
