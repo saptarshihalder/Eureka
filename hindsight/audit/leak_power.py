@@ -78,8 +78,9 @@ def leak_finetune(base: Chronoformer, past: TokenStream, leaked: list[Document],
     if leaked:
         ls = build_stream(leaked, tok)
         cfg.replay_frac = min(0.9, copies * len(ls) / (copies * len(ls) + len(past)))
-        train_lm(m, past, cfg, trainable="cartridge", replay=[ls], log=lambda *_: None)
-        exposure = int(round(cfg.replay_frac * steps * batch * seq))
+        drawn: dict = {}
+        train_lm(m, past, cfg, trainable="cartridge", replay=[ls], log=lambda *_: None, counter=drawn)
+        exposure = drawn.get("replay_batches", 0) * batch * seq      # tokens actually drawn, not the expectation
     else:
         train_lm(m, past, cfg, trainable="cartridge", log=lambda *_: None)
         exposure = 0

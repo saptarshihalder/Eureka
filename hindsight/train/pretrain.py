@@ -9,6 +9,7 @@ which slots.
 """
 from __future__ import annotations
 
+import copy
 import json
 import math
 import time
@@ -69,7 +70,24 @@ def train_lm(
     ledger: ProvenanceLedger | None = None,
     eval_streams: dict[str, TokenStream] | None = None,
     log=print,
+    counter: dict | None = None,
+    batch_hook=None,
+    start_step: int = 0,
+    stop_step: int | None = None,
+    state: dict | None = None,
+    checkpoint_every: int = 0,
+    on_checkpoint=None,
 ) -> list[dict]:
+    """Train `model` on `stream` (plus `replay` sources) for cfg.steps steps.
+
+    Optional, for audits:
+    counter: dict that receives the number of batches drawn from the stream and from replay sources.
+    batch_hook(step, x, y) -> (x, y): lets a test tamper with a batch without touching the random draws.
+    start_step / stop_step / state: run only steps [start_step, stop_step), resuming the optimizer and
+        both random generators from `state` (the model's weights are loaded by the caller).
+    checkpoint_every / on_checkpoint(step, snapshot): call back at every multiple of checkpoint_every
+        and at stop_step with weights, optimizer and generator states, for segment-by-segment replay.
+    """
     rng = np.random.default_rng(cfg.seed)
     torch.manual_seed(cfg.seed)
     params = model.set_trainable(trainable)
@@ -80,16 +98,35 @@ def train_lm(
               {"params": [p for p in rest if p.dim() < 2], "weight_decay": 0.0, "mult": 1.0},
               {"params": values, "weight_decay": cfg.weight_decay, "mult": cfg.value_lr_mult}]
     opt = torch.optim.AdamW([g for g in groups if g["params"]], lr=cfg.lr, betas=(0.9, 0.95))
-    sources = [stream] + list(replay or [])
     history = []
     t0 = time.time()
     tokens = 0
+    if state is not None:
+        # a deep copy: load_state_dict keeps the tensors it is given, and training would rewrite the checkpoint
+        opt.load_state_dict(copy.deepcopy(state["opt"]))
+        rng.bit_generator.state = state["rng"]
+        torch.set_rng_state(state["torch_rng"])
+    stop = cfg.steps if stop_step is None else stop_step
+
+    def snapshot(step: int) -> None:
+        if on_checkpoint is not None:
+            on_checkpoint(step, {"step": step, "model": {k: v.detach().clone() for k, v in model.state_dict().items()},
+                                 "opt": copy.deepcopy(opt.state_dict()), "rng": copy.deepcopy(rng.bit_generator.state),
+                                 "torch_rng": torch.get_rng_state().clone()})
+
     model.train()
-    for step in range(cfg.steps):
+    for step in range(start_step, stop):
+        if checkpoint_every and step % checkpoint_every == 0:
+            snapshot(step)
         for g in opt.param_groups:
             g["lr"] = lr_at(step, cfg) * g["mult"]
         src = stream if (not replay or rng.random() >= cfg.replay_frac) else replay[rng.integers(len(replay))]
         x, y, yrs, dix = src.sample(cfg.batch_size, cfg.seq_len, rng)
+        if counter is not None:
+            k = "stream_batches" if src is stream else "replay_batches"
+            counter[k] = counter.get(k, 0) + 1
+        if batch_hook is not None:
+            x, y = batch_hook(step, x, y)
         if ledger is not None:
             ledger.set_context(yrs, dix, src.doc_ids)
         loss = model(x, y)
@@ -108,6 +145,8 @@ def train_lm(
                     rec[f"eval_{name}"] = round(eval_loss(model, es, cfg.seq_len, max_chunks=32), 4)
             history.append(rec)
             log(json.dumps(rec))
+    if checkpoint_every:
+        snapshot(stop)
     model.set_trainable("all")
     return history
 

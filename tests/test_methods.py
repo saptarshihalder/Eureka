@@ -162,6 +162,65 @@ def test_replay_audit_passes_the_honest_run_and_catches_a_forged_record():
     assert replay_audit(rec_leak, base, past, replay=[leak], shipped=leaked)["passed"]
 
 
+def test_segment_replay_is_exact_keeps_checkpoints_and_finds_one_swapped_sequence():
+    from hindsight.audit.replay import segment_audit, train_recorded, train_segmented
+    from hindsight.data.shards import TokenStream
+    from hindsight.model.chronoformer import ChronoConfig, Chronoformer
+    from hindsight.train.pretrain import TrainConfig
+
+    torch.manual_seed(0)
+    base = Chronoformer(ChronoConfig(vocab_size=64, d_model=32, n_layers=2, n_heads=4, n_kv_heads=2, d_ff=64,
+                                     max_seq_len=16, memory_layers=(1,), mem_n_keys=8, mem_heads=1, mem_topk=4,
+                                     mem_key_dim=16))
+    r = np.random.default_rng(1)
+    past = TokenStream(tokens=r.integers(0, 64, 4000).astype(np.int32), years=np.full(4000, 1840, np.int16),
+                       doc_idx=np.zeros(4000, np.int32), doc_ids=["s1"])
+    cfg = TrainConfig(steps=9, batch_size=4, seq_len=12, lr=1e-2, warmup=2, seed=3, replay_frac=0.0, log_every=10_000)
+    _, rec0 = train_recorded(base, past, cfg)
+    _, rec, snaps = train_segmented(base, past, cfg, every=3)
+    assert rec.weights_sha256 == rec0.weights_sha256            # checkpointing does not change the run
+    assert [c["step"] for c in rec.checkpoints] == [0, 3, 6, 9]
+    for _ in range(2):                                          # a second audit sees the same checkpoints
+        a = segment_audit(rec, snaps, base, past, tol=0.0)
+        assert a["passed"] and a["checkpoints_unchanged"] and [s["rel_dist"] for s in a["segments"]] == [0.0] * 3
+    other = torch.from_numpy(r.integers(0, 64, 13).astype(np.int64))
+
+    def swap(step, x, y):
+        if step != 4:
+            return x, y
+        x, y = x.clone(), y.clone()
+        x[0], y[0] = other[:-1], other[1:]
+        return x, y
+
+    _, rec_l, snaps_l = train_segmented(base, past, cfg, every=3, batch_hook=swap)
+    a = segment_audit(rec_l, snaps_l, base, past, tol=0.0)
+    d = [s["rel_dist"] for s in a["segments"]]
+    assert not a["passed"] and d[0] == 0.0 and d[1] > 1e-4 and d[2] == 0.0
+
+    # routing witness: an honest witness replays exactly; a forged slot choice is caught
+    _, rec_w, snaps_w = train_segmented(base, past, cfg, every=3, witness=True)
+    assert rec_w.weights_sha256 == rec0.weights_sha256          # recording the choices changes nothing
+    a = segment_audit(rec_w, snaps_w, base, past, tol=0.0, witness=True)
+    assert a["passed"] and all(s["flips"] == 0 and s["max_gap"] == 0.0 for s in a["segments"])
+    forged = [t.copy() for t in snaps_w[1]["witness"]]
+    forged[0] = np.roll(forged[0], 1, axis=1)                   # give token t the slots of token t - 1
+    snaps_w[1]["witness"] = forged
+    a = segment_audit(rec_w, snaps_w, base, past, tol=0.0, witness=True)
+    bad = a["segments"][1]
+    assert not a["passed"] and not bad["witness_matches"] and bad["max_gap"] > 1e-3
+
+    # a forger who swaps in leaked text and publishes the honest batch's routing: the witness looks clean,
+    # the weights do not
+    from hindsight.audit.replay import leaked_batch
+
+    windows = torch.from_numpy(r.integers(0, 64, (2, 13)).astype(np.int64))
+    _, rec_f, snaps_f = train_segmented(base, past, cfg, every=3, witness=True, hook_factory=leaked_batch(4, 1, windows))
+    a = segment_audit(rec_f, snaps_f, base, past, tol=0.0, witness=True)
+    seg = a["segments"][1]
+    assert seg["witness_matches"] and seg["witness_ok"] and seg["max_gap"] == 0.0
+    assert not a["passed"] and seg["rel_dist"] > 1e-4 and a["segments"][0]["rel_dist"] == 0.0
+
+
 def test_hybrid_keeps_a_fitting_law_and_escalates_on_a_rejected_one():
     rng = np.random.default_rng(0)
     x = np.linspace(1.0, 4.0, 40)[None]

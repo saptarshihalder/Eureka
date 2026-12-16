@@ -160,6 +160,7 @@ class TimeCartridge(nn.Module):
         self.keys = nn.Parameter(torch.randn(self.heads, 2, self.n_keys, half) / math.sqrt(half))
         self.values = nn.Parameter(torch.randn(self.n_keys ** 2, cfg.d_model) * 0.02)
         self.recorder = None  # set by the ProvenanceLedger during cartridge training
+        self.route = None     # set by a RoutingWitness (hindsight.audit.replay) to record or replay slot choices
 
     def lookup(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         B, T, _ = x.shape
@@ -173,7 +174,10 @@ class TimeCartridge(nn.Module):
         cand = (v1.unsqueeze(-1) + v2.unsqueeze(-2)).flatten(-2)
         cidx = (i1.unsqueeze(-1) * self.n_keys + i2.unsqueeze(-2)).flatten(-2)
         top, pos = cand.topk(self.k, dim=-1)
-        return cidx.gather(-1, pos), F.softmax(top, dim=-1)  # (B,T,H,k) each
+        idx = cidx.gather(-1, pos)
+        if self.route is not None:
+            idx, top = self.route(idx, top, s1, s2, self.n_keys)
+        return idx, F.softmax(top, dim=-1)  # (B,T,H,k) each
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, T, D = x.shape
