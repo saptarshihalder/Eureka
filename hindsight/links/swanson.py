@@ -109,9 +109,10 @@ def build_slice(docs: list[Document], t: int, horizon: int, n_concepts: int = 15
         df.update(set(ws))
         cap.update(w.lower() for w in _CAP.findall(d.text[:max_chars]))
     common = {w for w, _ in tf.most_common(skip_top)}
-    # names are not concepts: drop words written with a capital in most of their uses
-    cands = [w for w, c in df.most_common() if c >= min_book_df and w not in common and w not in STOP
-             and cap[w] <= 0.5 * tf[w]]
+    # names are not concepts: drop words written with a capital in most of their uses. Ties in book
+    # frequency are broken by the word, so the list does not depend on Python's string hashing.
+    cands = [w for w, c in sorted(df.items(), key=lambda kv: (-kv[1], kv[0])) if c >= min_book_df
+             and w not in common and w not in STOP and cap[w] <= 0.5 * tf[w]]
     if select == "bursty":
         cands.sort(key=lambda w: -(tf[w] / df[w]) * math.log(df[w]))
     concepts = cands[:n_concepts]

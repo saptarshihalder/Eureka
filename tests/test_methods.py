@@ -110,6 +110,26 @@ def test_swanson_slice_counts_abc_paths_and_future_links():
     assert y[k_ac] and f["common neighbours"][k_ac] == 1 and f["common neighbours"][k_ad] == 0
 
 
+def _concepts_under_hash_seed(root: str, seed: int) -> str:
+    import os
+    import subprocess
+    code = (f"import sys; sys.path.insert(0, {root!r})\n"
+            "from hindsight.data.document import Document\n"
+            "from hindsight.links.swanson import build_slice\n"
+            "words = 'apple berry cherry dates elder figs grape hazel'.split()\n"
+            "docs = [Document(f'd{i}', ' '.join(words) + '.', claimed_year=1840, year=1840) for i in range(3)]\n"
+            "print(build_slice(docs, 1850, 20, n_concepts=5, skip_top=0, min_book_df=1).concepts)\n")
+    env = {**os.environ, "PYTHONHASHSEED": str(seed)}
+    return subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True).stdout
+
+
+def test_swanson_concepts_do_not_depend_on_string_hashing():
+    # every word ties on every count, so only the tie-break decides which five become concepts
+    root = str(Path(__file__).resolve().parents[1])
+    outs = {_concepts_under_hash_seed(root, s) for s in (1, 2, 3)}
+    assert len(outs) == 1
+
+
 # ------------------------------------------------------------------------------ leak audit
 def test_replica_audit_flags_an_outlier_and_not_a_replica():
     rng = np.random.default_rng(0)
